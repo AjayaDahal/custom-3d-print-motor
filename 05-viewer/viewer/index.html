@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Drone Motor Lab · Engineering Viewer</title>
+<link rel="stylesheet" href="kit/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wordmark"><i></i>DRONE<span>–</span>MOTOR <b>LAB</b></div>
+  <div class="titlebar" id="hdr-summary"></div>
+  <div class="hdr-actions">
+    <button id="quick-labels" class="hdr-btn active" title="Toggle the part labels">Labels: ON</button>
+    <a id="dl-firmware" href="../../04-firmware/coil_winder/coil_winder.ino" download>Download firmware</a>
+  </div>
+</header>
+
+<main>
+  <div id="stage" aria-label="Drone Motor Lab 3D viewer">
+    <div id="scene"></div>
+    <canvas id="overlay"></canvas>
+    <div id="callout-layer"></div>
+    <div class="stage-title">
+      <small id="eyebrow"></small>
+      <h1 id="stage-title"></h1>
+    </div>
+    <div id="dimension"></div>
+    <div id="sim-hud" hidden></div>
+    <div id="inspect-hud" hidden></div>
+    <div id="tip" hidden></div>
+    <div id="stage-foot">
+      <span id="view-label">Front three-quarter</span>
+      <span></span>
+    </div>
+    <div id="media" hidden>
+      <button id="media-close" aria-label="Close media">✕</button>
+      <img id="studio-img" src="" alt="" />
+      <div id="caption"></div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="aside-head">
+      <small>DRONE-MOTOR LAB / V1</small>
+      <h2>Engineering Inspector</h2>
+      <button id="collapse" aria-expanded="true">Hide</button>
+    </div>
+
+    <div id="controls">
+      <nav aria-label="Inspector tabs" id="tabs"></nav>
+
+      <section id="model">
+        <h3>Assembly</h3>
+        <div class="buttons" id="assemblies"></div>
+        <h3>Camera view</h3>
+        <div class="buttons" id="views"></div>
+        <h3>Color mode</h3>
+        <div class="buttons" id="colors"></div>
+        <h3>Look inside &amp; overlays</h3>
+        <label class="range">Explode <output id="amount">0%</output><input type="range" id="explode" min="0" max="100" value="0" /></label>
+        <label class="range">Section cut <select id="section-sel"><option value="none">No cut</option><option value="y0">Centreline (y = 0)</option><option value="x0">Cross-section (x = 0)</option><option value="z20">Horizontal (z = 20)</option></select></label>
+        <div class="switches">
+          <label><input type="checkbox" id="labels" checked /> Part labels</label>
+          <label><input type="checkbox" id="xray" /> X-ray</label>
+          <label><input type="checkbox" id="spin" /> Turntable</label>
+          <label><input type="checkbox" id="show-all-btn" checked /> All parts visible</label>
+        </div>
+        <button class="reset" id="reset">Reset view</button>
+      </section>
+
+      <section id="parts" hidden>
+        <h3>Parts (<span id="part-count">0</span>)</h3>
+        <input type="search" id="filter" placeholder="Filter by name, AF-6212, AF-4408, winder, PETG..." />
+        <div class="filter-pills" id="part-filters"></div>
+        <div id="part-list" class="scroll-list tall"></div>
+        <div id="detail" class="card">Click any part in the 3-D model or in the list to inspect it.</div>
+      </section>
+
+      <section id="checks" hidden>
+        <h3>Headline numbers</h3>
+        <dl id="headline-dl"></dl>
+        <h3>Motor sizing &amp; design gate</h3>
+        <div id="gate-summary" class="badges"></div>
+        <div id="gate-list"></div>
+      </section>
+
+      <section id="winder" hidden>
+        <h3>1-Motor Geared Axial-Cam Multi-Bay Winder</h3>
+        <div class="winder-bar">
+          <span class="badge" id="w-mode-badge">Simulator</span>
+          <button id="w-connect">Connect Arduino USB</button>
+          <button id="w-mode">Use Simulator</button>
+          <span class="badge" id="w-state">IDLE</span>
+        </div>
+        <div class="buttons" id="w-presets">
+          <button data-preset="AF-6212-VTOL">AF-6212-VTOL</button>
+          <button data-preset="AF-4408-QUAD">AF-4408-QUAD</button>
+          <button data-preset="Custom">Custom</button>
+        </div>
+        <div class="config-grid">
+          <label>Target Turns <input type="number" id="w-turns" value="10" min="1" /></label>
+          <label>Wire Pitch mm <input type="number" id="w-wire" value="1.2192" step="0.0001" /></label>
+          <label>Cam Stroke mm <input type="number" id="w-width" value="6.2" step="0.1" /></label>
+          <label>Spindle PWM <input type="number" id="w-spwm" value="190" min="0" max="255" /></label>
+          <label>Cam Gear Ratio <input type="number" id="w-cam-ratio" value="10" min="2" step="1" /></label>
+          <label>Encoder Slots <input type="number" id="w-slots" value="20" min="1" /></label>
+          <label>Sim Speed <select id="w-sim-speed"><option value="0.5">0.5× (Slow)</option><option value="1" selected>1× (Real)</option><option value="2">2× (Fast)</option><option value="4">4× (Turbo)</option></select></label>
+        </div>
+        <div class="buttons">
+          <button id="w-apply">Apply Config</button>
+          <button id="w-home">Zero Turns</button>
+          <button id="w-start">Start</button>
+          <button id="w-pause">Pause</button>
+          <button id="w-stop">E-Stop</button>
+          <button id="w-jog-r">Pulse Motor ▶</button>
+        </div>
+        <div class="winder-progress"><div id="w-prog-bar"></div></div>
+        <div id="w-telemetry"></div>
+        <canvas id="w-canvas" width="380" height="190"></canvas>
+        <details open>
+          <summary>Geared Y-Bays Manager (Zero Extra Motors!)</summary>
+          <ul id="w-arms-list"></ul>
+          <div class="winder-bar">
+            <label>Bay Type <select id="w-arm-mode"><option value="geared">Meshed 24T (+Y)</option></select></label>
+            <button id="w-add-arm">+ Add Geared Bay</button>
+          </div>
+        </details>
+        <details open>
+          <summary>Serial JSON Console</summary>
+          <pre id="w-console"></pre>
+          <button id="w-clear-log">Clear Log</button>
+        </details>
+        <a class="hud-btn" href="../../04-firmware/WIRING.md" download>Wiring &amp; BOM</a>
+      </section>
+
+      <section id="checklist" hidden>
+        <h3>Design Checklist</h3>
+        <div class="checklist-header">
+          <span id="chk-count"></span>
+          <span id="chk-flagged-count"></span>
+          <div id="chk-progress-bar"></div>
+        </div>
+        <div class="checklist-actions">
+          <button id="chk-copy">Copy results</button>
+          <button id="chk-reset">Reset all</button>
+        </div>
+        <div id="chk-copy-box" hidden><textarea id="chk-copy-text" readonly></textarea></div>
+        <div id="checklist-list"></div>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

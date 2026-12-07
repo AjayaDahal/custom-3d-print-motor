@@ -1,0 +1,1503 @@
+{
+  "project": "drone-motor-lab",
+  "title": "Drone Motor Lab",
+  "eyebrow": "DRONE-MOTOR LAB \u00b7 9N12P CORELESS MOTORS & 1-MOTOR GEARED CAM WINDER",
+  "summary": "AF-6212 (648 Kv) \u00b7 AF-4408 (1232 Kv) \u00b7 1-Motor Geared Axial-Cam Winder (0 Leadscrews, 48 mm Y-Bays)",
+  "assemblies": [
+    {
+      "id": "all",
+      "label": "All (Bench)"
+    },
+    {
+      "id": "af6212",
+      "label": "AF-6212 VTOL"
+    },
+    {
+      "id": "af4408",
+      "label": "AF-4408 Quad"
+    },
+    {
+      "id": "winder",
+      "label": "Coil Winder Jig"
+    }
+  ],
+  "winder_origin": [
+    75.0,
+    0.0,
+    0.0
+  ],
+  "winder_coords": {
+    "bay_pitch_mm": 48.0,
+    "base_h": 8.0,
+    "spindle_z": 48.0,
+    "y_bay1": 0.0,
+    "y_motor": -40.0,
+    "y_l1": -45.0,
+    "y_c2": -87.0,
+    "x_gear_main": 9.0,
+    "x_front_tower": 18.0,
+    "x_red1": 27.0,
+    "x_red2": 36.0,
+    "x_wind": 56.0,
+    "x_tail_tower": 76.0,
+    "x_encoder": 84.0,
+    "gang_bar_z": 88.0,
+    "nozzle_top_z": 97.0,
+    "nozzle_tip_z": 61.5,
+    "gear_ratios": {
+      "motor_to_bay1": 1.5,
+      "bay1_to_l1": 4.0,
+      "l1_to_c2_vtol": 2.5,
+      "cam_total_vtol": 10.0,
+      "l1_to_c2_quad": 3.0,
+      "cam_total_quad": 12.0
+    }
+  },
+  "parts": [
+    {
+      "name": "af6212_rotor_bottom",
+      "label": "Bottom Rotor Cup",
+      "assembly": "af6212",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_rotor_bottom.stl",
+      "download": "../../02-cad-motors/stl/af6212_rotor_bottom.stl",
+      "pos": [
+        -135,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        -28
+      ],
+      "color": "#64748b",
+      "mass_g": 14.8,
+      "volume_cm3": 11.64,
+      "triangles": 5866,
+      "bbox_mm": [
+        68.0,
+        68.0,
+        5.78
+      ],
+      "note": "Lower dual-rotor cup: 12x N52 \u00d810x4 magnets + M5 hub collar"
+    },
+    {
+      "name": "af6212_flux_ring",
+      "label": "Magnet Indexing Flux Ring",
+      "assembly": "af6212",
+      "kind": "printed",
+      "material": "Steel / PETG Jig",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_flux_ring.stl",
+      "download": "../../02-cad-motors/stl/af6212_flux_ring.stl",
+      "pos": [
+        -135,
+        0,
+        1.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        -16
+      ],
+      "color": "#94a3b8",
+      "mass_g": 2.5,
+      "volume_cm3": 1.99,
+      "triangles": 2048,
+      "bbox_mm": [
+        56.8,
+        56.8,
+        1.2
+      ],
+      "note": "12-pole N52 alignment ring & magnetic flux return seat"
+    },
+    {
+      "name": "af6212_stator_carrier",
+      "label": "9N Coreless Stator Carrier",
+      "assembly": "af6212",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_stator_carrier.stl",
+      "download": "../../02-cad-motors/stl/af6212_stator_carrier.stl",
+      "pos": [
+        -135,
+        0,
+        6.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "color": "#3b82f6",
+      "mass_g": 15.6,
+      "volume_cm3": 12.24,
+      "triangles": 3280,
+      "bbox_mm": [
+        72.73,
+        74.39,
+        10.4
+      ],
+      "note": "9-pocket epoxy coil carrier + dual 685ZZ bearings + M3 frame lugs"
+    },
+    {
+      "name": "af6212_winding_coil_pack",
+      "label": "9-Coil Bifilar AWG 25 Pack",
+      "assembly": "af6212",
+      "kind": "printed",
+      "material": "Copper (Enamel)",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_winding_coil_pack.stl",
+      "download": "../../02-cad-motors/stl/af6212_winding_coil_pack.stl",
+      "pos": [
+        -135,
+        0,
+        6.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        14
+      ],
+      "color": "#d97724",
+      "mass_g": 38.3,
+      "volume_cm3": 4.3,
+      "triangles": 868,
+      "bbox_mm": [
+        57.44,
+        58.33,
+        5.8
+      ],
+      "note": "9x trapezoidal air-core coils (10 turns, 2-strand bifilar AWG 25, Wye)"
+    },
+    {
+      "name": "af6212_rotor_top",
+      "label": "Top Rotor Cup",
+      "assembly": "af6212",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_rotor_top.stl",
+      "download": "../../02-cad-motors/stl/af6212_rotor_top.stl",
+      "pos": [
+        -135,
+        0,
+        19.55
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        32
+      ],
+      "color": "#64748b",
+      "mass_g": 14.8,
+      "volume_cm3": 11.67,
+      "triangles": 5866,
+      "bbox_mm": [
+        68.0,
+        68.0,
+        5.98
+      ],
+      "note": "Upper dual-rotor cup: 12x N52 magnets facing coils across 0.75 mm airgap"
+    },
+    {
+      "name": "af4408_rotor_bottom",
+      "label": "Bottom Rotor Cup",
+      "assembly": "af4408",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_rotor_bottom.stl",
+      "download": "../../02-cad-motors/stl/af4408_rotor_bottom.stl",
+      "pos": [
+        -55,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        -22
+      ],
+      "color": "#64748b",
+      "mass_g": 6.8,
+      "volume_cm3": 5.38,
+      "triangles": 5852,
+      "bbox_mm": [
+        48.0,
+        48.0,
+        4.86
+      ],
+      "note": "Lower cup: 12x N52 \u00d87x3 mm magnets + M5 shaft boss"
+    },
+    {
+      "name": "af4408_flux_ring",
+      "label": "Magnet Indexing Ring",
+      "assembly": "af4408",
+      "kind": "printed",
+      "material": "Steel / PETG Jig",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_flux_ring.stl",
+      "download": "../../02-cad-motors/stl/af4408_flux_ring.stl",
+      "pos": [
+        -55,
+        0,
+        1.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        -12
+      ],
+      "color": "#94a3b8",
+      "mass_g": 1.4,
+      "volume_cm3": 1.09,
+      "triangles": 2112,
+      "bbox_mm": [
+        41.8,
+        41.8,
+        1.2
+      ],
+      "note": "12-pole radial magnet indexing washer"
+    },
+    {
+      "name": "af4408_stator_carrier",
+      "label": "9N Coreless Stator Carrier",
+      "assembly": "af4408",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_stator_carrier.stl",
+      "download": "../../02-cad-motors/stl/af4408_stator_carrier.stl",
+      "pos": [
+        -55,
+        0,
+        4.8
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "color": "#3b82f6",
+      "mass_g": 6.9,
+      "volume_cm3": 5.46,
+      "triangles": 3280,
+      "bbox_mm": [
+        53.6,
+        54.3,
+        7.6
+      ],
+      "note": "48 mm 9-pocket stator carrier + dual MR105ZZ (5x10x4) bearings"
+    },
+    {
+      "name": "af4408_winding_coil_pack",
+      "label": "9-Coil AWG 25 Pack",
+      "assembly": "af4408",
+      "kind": "printed",
+      "material": "Copper (Enamel)",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_winding_coil_pack.stl",
+      "download": "../../02-cad-motors/stl/af4408_winding_coil_pack.stl",
+      "pos": [
+        -55,
+        0,
+        5.1
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        11
+      ],
+      "color": "#d97724",
+      "mass_g": 14.2,
+      "volume_cm3": 1.59,
+      "triangles": 874,
+      "bbox_mm": [
+        41.76,
+        42.4,
+        3.9
+      ],
+      "note": "9x trapezoidal air-core coils (12 turns AWG 25, Wye)"
+    },
+    {
+      "name": "af4408_rotor_top",
+      "label": "Top Rotor Cup",
+      "assembly": "af4408",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_rotor_top.stl",
+      "download": "../../02-cad-motors/stl/af4408_rotor_top.stl",
+      "pos": [
+        -55,
+        0,
+        14.95
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        26
+      ],
+      "color": "#64748b",
+      "mass_g": 6.9,
+      "volume_cm3": 5.4,
+      "triangles": 5852,
+      "bbox_mm": [
+        48.0,
+        48.0,
+        5.06
+      ],
+      "note": "Upper rotor cup facing stator coils across 0.65 mm airgap"
+    },
+    {
+      "name": "winder_master_base",
+      "label": "Master Geared Drive Base",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_master_drive_base.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_master_drive_base.stl",
+      "pos": [
+        75.0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "color": "#334155",
+      "mass_g": 299.9,
+      "volume_cm3": 236.14,
+      "triangles": 3292,
+      "bbox_mm": [
+        116.0,
+        154.5,
+        61.5
+      ],
+      "note": "Holds the 1 single Yellow TT motor, L1 layshaft, C2 cam pedestal, X-dovetail rail & Bay #1"
+    },
+    {
+      "name": "winder_addon_bay_2",
+      "label": "Bay #2 Motorless Base (48 mm)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_addon_bay_base.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_addon_bay_base.stl",
+      "pos": [
+        75.0,
+        48,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        22,
+        0
+      ],
+      "color": "#334155",
+      "mass_g": 50.3,
+      "volume_cm3": 39.57,
+      "triangles": 1220,
+      "bbox_mm": [
+        80.0,
+        54.5,
+        57.0
+      ],
+      "note": "Compact 48 mm motorless dovetail bay (~69% less plastic; expands along +Y)"
+    },
+    {
+      "name": "winder_tt_master",
+      "label": "Single Yellow TT Motor (Only 1!)",
+      "assembly": "winder",
+      "kind": "hardware",
+      "material": "Hardware Proxy",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_motor_proxy_tt.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_motor_proxy_tt.stl",
+      "pos": [
+        64.5,
+        -40,
+        36.8
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -24,
+        -14,
+        12
+      ],
+      "color": "#eab308",
+      "mass_g": 29.7,
+      "volume_cm3": 25.83,
+      "triangles": 996,
+      "bbox_mm": [
+        33.5,
+        64.5,
+        22.4
+      ],
+      "note": "Sole Yellow TT drive motor: powers all geared bays + cam traverse with 1.5:1 torque boost"
+    },
+    {
+      "name": "winder_gear_tt_16t",
+      "label": "16T Motor Pinion (m=2.0)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_gear_tt_16t.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_gear_tt_16t.stl",
+      "pos": [
+        80.0,
+        -40,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        -14,
+        -14,
+        12
+      ],
+      "color": "#f59e0b",
+      "mass_g": 8.1,
+      "volume_cm3": 6.39,
+      "triangles": 638,
+      "bbox_mm": [
+        35.33,
+        35.33,
+        11.0
+      ],
+      "note": "16T pinion on TT dual-flat shaft boosting torque 1.5x into Bay #1 24T gear"
+    },
+    {
+      "name": "winder_gear_bay_1",
+      "label": "Bay #1 Spur Gear (24T, m=2.0)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_gear_spindle_24t.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_gear_spindle_24t.stl",
+      "pos": [
+        80.0,
+        0,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        -12,
+        0,
+        12
+      ],
+      "color": "#38bdf8",
+      "mass_g": 18.2,
+      "volume_cm3": 14.36,
+      "triangles": 836,
+      "bbox_mm": [
+        51.35,
+        51.35,
+        11.0
+      ],
+      "note": "24T Bay #1 main gear (Dp = 48 mm) meshing directly with 16T motor & Bay #2 24T"
+    },
+    {
+      "name": "winder_gear_bay_2",
+      "label": "Bay #2 Spur Gear (24T, m=2.0)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_gear_spindle_24t.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_gear_spindle_24t.stl",
+      "pos": [
+        80.0,
+        48,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        -12,
+        22,
+        12
+      ],
+      "color": "#0ea5e9",
+      "mass_g": 18.2,
+      "volume_cm3": 14.36,
+      "triangles": 836,
+      "bbox_mm": [
+        51.35,
+        51.35,
+        11.0
+      ],
+      "note": "24T Bay #2 gear driven tooth-for-tooth from Bay #1 (zero motor needed)"
+    },
+    {
+      "name": "winder_gear_red1_12t",
+      "label": "Stage-1 12T Pinion (4:1)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_gear_red1_12t.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_gear_red1_12t.stl",
+      "pos": [
+        98.5,
+        0,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        -6,
+        0,
+        14
+      ],
+      "color": "#14b8a6",
+      "mass_g": 2.1,
+      "volume_cm3": 1.68,
+      "triangles": 662,
+      "bbox_mm": [
+        20.48,
+        20.48,
+        9.0
+      ],
+      "note": "12T m=1.5 Stage-1 pinion on Bay #1 driving L1 48T compound gear"
+    },
+    {
+      "name": "winder_gear_cluster_l1",
+      "label": "Compound L1 48T+16T Cluster",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_gear_cluster_48t_16t.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_gear_cluster_48t_16t.stl",
+      "pos": [
+        98.5,
+        -45,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        0,
+        -18,
+        16
+      ],
+      "color": "#2dd4bf",
+      "mass_g": 39.7,
+      "volume_cm3": 31.22,
+      "triangles": 1598,
+      "bbox_mm": [
+        74.53,
+        74.53,
+        16.0
+      ],
+      "note": "48T Stage-1 (4:1) + 16T Stage-2 compound cluster at Y=-45 (swaps with 48T+14T for QUAD)"
+    },
+    {
+      "name": "winder_cam_gear_c2",
+      "label": "40T Gear + 6.2 mm Axial Face Cam",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_cam_gear_vtol_40t.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_cam_gear_vtol_40t.stl",
+      "pos": [
+        107.5,
+        -87,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        8,
+        -28,
+        18
+      ],
+      "color": "#a855f7",
+      "mass_g": 30.0,
+      "volume_cm3": 23.62,
+      "triangles": 1526,
+      "bbox_mm": [
+        62.53,
+        62.53,
+        15.2
+      ],
+      "note": "10:1 exact VTOL cam gear (1 rev = 5 turns L->R + 5 turns R->L); replaces leadscrew & motor #2"
+    },
+    {
+      "name": "winder_cam_carriage",
+      "label": "Dovetail Cam-Follower Carriage",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_cam_follower_carriage.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_cam_follower_carriage.stl",
+      "pos": [
+        131.0,
+        0,
+        8.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        -24,
+        24
+      ],
+      "color": "#ef4444",
+      "mass_g": 43.3,
+      "volume_cm3": 34.11,
+      "triangles": 670,
+      "bbox_mm": [
+        35.0,
+        32.0,
+        79.8
+      ],
+      "note": "Printed 45-deg X-dovetail linear slide + follower arm riding on axial face cam"
+    },
+    {
+      "name": "winder_gang_bar_master",
+      "label": "Master Overhead Gang Bar",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_gang_bar_master.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_gang_bar_master.stl",
+      "pos": [
+        131.0,
+        0,
+        88
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        38
+      ],
+      "color": "#64748b",
+      "mass_g": 17.3,
+      "volume_cm3": 13.6,
+      "triangles": 924,
+      "bbox_mm": [
+        16.4,
+        120.0,
+        10.0
+      ],
+      "note": "Links cam follower carriage (Y=-87) over to Bay #1 nozzle turret (Y=0)"
+    },
+    {
+      "name": "winder_gang_bar_2",
+      "label": "Bay #2 Gang Bar Arm (48 mm)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_gang_bar_arm.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_gang_bar_arm.stl",
+      "pos": [
+        131.0,
+        48,
+        88
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        22,
+        38
+      ],
+      "color": "#64748b",
+      "mass_g": 7.4,
+      "volume_cm3": 5.79,
+      "triangles": 836,
+      "bbox_mm": [
+        16.4,
+        60.0,
+        10.0
+      ],
+      "note": "Modular 48 mm M4 lap-jointed bridge arm reaching Bay #2 nozzle"
+    },
+    {
+      "name": "winder_nozzle_1",
+      "label": "Wire Guide Nozzle #1",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
+      "pos": [
+        131.0,
+        0,
+        97
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        48
+      ],
+      "color": "#ef4444",
+      "mass_g": 1.7,
+      "volume_cm3": 1.34,
+      "triangles": 768,
+      "bbox_mm": [
+        10.4,
+        10.4,
+        35.5
+      ],
+      "note": "Vertical PTFE-lined copper wire nozzle tracking cam stroke over Bay #1"
+    },
+    {
+      "name": "winder_nozzle_2",
+      "label": "Wire Guide Nozzle #2",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
+      "pos": [
+        131.0,
+        48,
+        97
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        22,
+        48
+      ],
+      "color": "#ef4444",
+      "mass_g": 1.7,
+      "volume_cm3": 1.34,
+      "triangles": 768,
+      "bbox_mm": [
+        10.4,
+        10.4,
+        35.5
+      ],
+      "note": "Vertical PTFE-lined copper wire nozzle tracking cam stroke over Bay #2"
+    },
+    {
+      "name": "winder_encoder_1",
+      "label": "20-Slot Optical Encoder",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_encoder_wheel_20slot.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_encoder_wheel_20slot.stl",
+      "pos": [
+        155.5,
+        0,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        18,
+        0,
+        14
+      ],
+      "color": "#38bdf8",
+      "mass_g": 1.7,
+      "volume_cm3": 1.33,
+      "triangles": 816,
+      "bbox_mm": [
+        27.87,
+        27.87,
+        7.0
+      ],
+      "note": "Single \u00d828 mm 20-slot wheel on Bay #1 tailstock counts exact turns (INT0 D2)"
+    },
+    {
+      "name": "winder_mandrel_vtol_l",
+      "label": "VTOL Split Mandrel (Core)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_left.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_left.stl",
+      "pos": [
+        125.4,
+        0,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        -6,
+        0,
+        18
+      ],
+      "color": "#d97706",
+      "mass_g": 2.0,
+      "volume_cm3": 1.58,
+      "triangles": 492,
+      "bbox_mm": [
+        22.0,
+        20.0,
+        11.2
+      ],
+      "note": "Bay #1 fixed cheek + 6.2 mm drafted core for AF-6212-VTOL"
+    },
+    {
+      "name": "winder_mandrel_vtol_r",
+      "label": "VTOL Removable Cheek",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_right.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_right.stl",
+      "pos": [
+        134.1,
+        0,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        8,
+        0,
+        18
+      ],
+      "color": "#f59e0b",
+      "mass_g": 1.3,
+      "volume_cm3": 1.01,
+      "triangles": 572,
+      "bbox_mm": [
+        22.0,
+        20.0,
+        4.0
+      ],
+      "note": "Removable cheek slides off M5 shaft for intact epoxy coil release"
+    },
+    {
+      "name": "winder_mandrel_quad_l",
+      "label": "QUAD Split Mandrel (Core)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_mandrel_quad_left.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_mandrel_quad_left.stl",
+      "pos": [
+        126.5,
+        48,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        -6,
+        22,
+        18
+      ],
+      "color": "#d97706",
+      "mass_g": 1.2,
+      "volume_cm3": 0.96,
+      "triangles": 564,
+      "bbox_mm": [
+        19.0,
+        17.0,
+        9.0
+      ],
+      "note": "Bay #2 fixed cheek + 4.0 mm drafted core for AF-4408-QUAD"
+    },
+    {
+      "name": "winder_mandrel_quad_r",
+      "label": "QUAD Removable Cheek",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_mandrel_quad_right.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_mandrel_quad_right.stl",
+      "pos": [
+        133.0,
+        48,
+        48
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "explode": [
+        8,
+        22,
+        18
+      ],
+      "color": "#f59e0b",
+      "mass_g": 0.9,
+      "volume_cm3": 0.74,
+      "triangles": 540,
+      "bbox_mm": [
+        19.0,
+        17.0,
+        4.0
+      ],
+      "note": "Bay #2 removable slip-off cheek"
+    },
+    {
+      "name": "winder_spool_1",
+      "label": "Spool & Tensioner #1",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
+      "pos": [
+        200.0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -90
+      ],
+      "explode": [
+        26,
+        0,
+        0
+      ],
+      "color": "#475569",
+      "mass_g": 31.4,
+      "volume_cm3": 24.72,
+      "triangles": 840,
+      "bbox_mm": [
+        36.0,
+        42.0,
+        91.0
+      ],
+      "note": "Copper wire spool + felt tensioner stand aligned with gang-bar feed"
+    },
+    {
+      "name": "winder_spool_2",
+      "label": "Spool & Tensioner #2",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
+      "pos": [
+        200.0,
+        48,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -90
+      ],
+      "explode": [
+        26,
+        22,
+        0
+      ],
+      "color": "#475569",
+      "mass_g": 31.4,
+      "volume_cm3": 24.72,
+      "triangles": 840,
+      "bbox_mm": [
+        36.0,
+        42.0,
+        91.0
+      ],
+      "note": "Bay #2 copper wire supply stand"
+    }
+  ],
+  "callouts": [
+    {
+      "part": "af6212_stator_carrier",
+      "text": "AF-6212 Stator (9N12P)"
+    },
+    {
+      "part": "winder_tt_master",
+      "text": "Sole Yellow TT Motor (1 Total)"
+    },
+    {
+      "part": "winder_gear_bay_1",
+      "text": "24T Geared Bay #1 (1.5:1)"
+    },
+    {
+      "part": "winder_gear_bay_2",
+      "text": "Motorless Bay #2 (48 mm)"
+    },
+    {
+      "part": "winder_cam_gear_c2",
+      "text": "40T Axial-Cam Auto-Traverse"
+    },
+    {
+      "part": "winder_cam_carriage",
+      "text": "Printed Dovetail Follower"
+    }
+  ],
+  "motors": {
+    "AF-6212-VTOL": {
+      "motor_spec": {
+        "name": "AF-6212-VTOL",
+        "motor_type": "axial",
+        "poles": 12,
+        "phases": 3,
+        "coils_per_phase": 3,
+        "magnet_count": 12,
+        "magnet_br": 1.44,
+        "magnet_thickness": 4.0,
+        "stator_od": 68.0,
+        "stator_thickness": 6.4,
+        "airgap": 0.75,
+        "coreless": true,
+        "turns_per_coil": 10,
+        "wire_awg": 25,
+        "parallel_strands": 2,
+        "bobbin_width": 6.2,
+        "bobbin_height": 1.6,
+        "winding_build": 1.5,
+        "termination": "wye",
+        "target_voltage": 22.2,
+        "cruise_current": 18.0,
+        "burst_current": 34.0,
+        "prop_diameter_in": 12.0,
+        "k_w": 0.945,
+        "active_inner_radius": 17.5,
+        "active_outer_radius": 27.5,
+        "mandrel_core_span_mm": 14.0,
+        "bearing_spec": "625ZZ (5x16x5mm)",
+        "shaft_diameter_mm": 5.0
+      },
+      "winding_plan": {
+        "motor_name": "AF-6212-VTOL",
+        "turns_per_layer": 5,
+        "layers": 2,
+        "copper_fill_factor": 0.3273844995253708,
+        "enamel_fill_factor": 0.5884344918551585,
+        "mean_turn_length_mm": 39.477874452256714,
+        "wire_length_per_coil_m": 0.7895574890451343,
+        "total_wire_length_m": 7.106017401406209,
+        "r_phase_20c": 0.0630659044374801,
+        "r_phase_85c": 0.07917608972603439,
+        "r_line_to_line": 0.15835217945206878,
+        "b_airgap": 0.666566037735849,
+        "ke_line_to_line": 0.014728868557298824,
+        "kv": 648.3387741811038,
+        "kt": 0.014728868557298823,
+        "no_load_rpm": 14393.120786820504,
+        "loaded_rpm_cruise": 12545.135344353015,
+        "loaded_rpm_burst": 10902.481617715248,
+        "torque_cruise": 0.25407298261340466,
+        "torque_burst": 0.48973487953018585,
+        "copper_loss_cruise": 51.306106142470284,
+        "copper_loss_burst": 183.0551194465915,
+        "mech_power_cruise": 333.78164828013263,
+        "mech_power_burst": 559.1328611294363,
+        "efficiency_cruise": 83.52894101104421,
+        "efficiency_burst": 74.0769556345305,
+        "static_thrust_cruise_g": 2136.6851651877923,
+        "static_thrust_burst_g": 3013.7617011667967,
+        "winding_torque_req_nm": 0.021411337859765414,
+        "tt_torque_margin": 3.736338220617686,
+        "geared_spindle_torque_nm": 0.108,
+        "single_motor_max_parallel_bays": 4,
+        "cam_gear_ratio": 10.0,
+        "cam_stroke_mm": 6.2
+      },
+      "performance": {
+        "motor_name": "AF-6212-VTOL",
+        "kv": 648.3387741811038,
+        "kt": 0.014728868557298823,
+        "b_airgap": 0.666566037735849,
+        "r_line_to_line": 0.15835217945206878,
+        "no_load_rpm": 14393.120786820504,
+        "loaded_rpm_cruise": 12545.135344353015,
+        "torque_cruise": 0.25407298261340466,
+        "copper_loss_cruise": 51.306106142470284,
+        "mech_power_cruise": 333.78164828013263,
+        "efficiency_cruise": 83.52894101104421,
+        "static_thrust_cruise_g": 2136.6851651877923,
+        "static_thrust_burst_g": 3013.7617011667967,
+        "copper_fill_factor": 0.3273844995253708,
+        "enamel_fill_factor": 0.5884344918551585,
+        "total_wire_length_m": 7.106017401406209,
+        "winding_torque_req_nm": 0.021411337859765414,
+        "tt_torque_margin": 3.736338220617686
+      },
+      "winding_jig_preset": {
+        "motor_id": "AF-6212-VTOL",
+        "coils_needed": 9,
+        "target_turns": 10,
+        "wire_awg": 25,
+        "parallel_strands": 2,
+        "wire_od_mm": 0.6096,
+        "effective_pitch_mm": 1.2192,
+        "bobbin_width_mm": 6.2,
+        "expected_layers": 2,
+        "turns_per_layer": 5,
+        "recommended_spindle_rpm": 85,
+        "winding_torque_req_nm": 0.0214,
+        "tt_torque_margin": 3.74,
+        "geared_spindle_torque_nm": 0.108,
+        "single_motor_max_parallel_bays": 4,
+        "cam_gear_ratio": 10.0,
+        "cam_stroke_mm": 6.2
+      }
+    },
+    "AF-4408-QUAD": {
+      "motor_spec": {
+        "name": "AF-4408-QUAD",
+        "motor_type": "axial",
+        "poles": 12,
+        "phases": 3,
+        "coils_per_phase": 3,
+        "magnet_count": 12,
+        "magnet_br": 1.42,
+        "magnet_thickness": 3.0,
+        "stator_od": 48.0,
+        "stator_thickness": 4.5,
+        "airgap": 0.65,
+        "coreless": true,
+        "turns_per_coil": 12,
+        "wire_awg": 25,
+        "parallel_strands": 1,
+        "bobbin_width": 4.0,
+        "bobbin_height": 1.6,
+        "winding_build": 1.4,
+        "termination": "wye",
+        "target_voltage": 14.8,
+        "cruise_current": 12.0,
+        "burst_current": 24.0,
+        "prop_diameter_in": 8.0,
+        "k_w": 0.945,
+        "active_inner_radius": 13.5,
+        "active_outer_radius": 19.5,
+        "mandrel_core_span_mm": 10.5,
+        "bearing_spec": "625ZZ (5x16x5mm)",
+        "shaft_diameter_mm": 5.0
+      },
+      "winding_plan": {
+        "motor_name": "AF-4408-QUAD",
+        "turns_per_layer": 6,
+        "layers": 2,
+        "copper_fill_factor": 0.30446758455859485,
+        "enamel_fill_factor": 0.5472440774252976,
+        "mean_turn_length_mm": 26.283774598321592,
+        "wire_length_per_coil_m": 0.3154052951798591,
+        "total_wire_length_m": 2.8386476566187318,
+        "r_phase_20c": 0.10077199180996499,
+        "r_phase_85c": 0.12651419711782055,
+        "r_line_to_line": 0.2530283942356411,
+        "b_airgap": 0.664271186440678,
+        "ke_line_to_line": 0.007750068510918692,
+        "kv": 1232.1564089478932,
+        "kt": 0.007750068510918692,
+        "no_load_rpm": 18235.91485242882,
+        "loaded_rpm_cruise": 14494.66816118995,
+        "loaded_rpm_burst": 10753.421469951076,
+        "torque_cruise": 0.08718827074783528,
+        "torque_burst": 0.1801890928788596,
+        "copper_loss_cruise": 36.43608876993232,
+        "copper_loss_burst": 145.74435507972927,
+        "mech_power_cruise": 132.34116677818847,
+        "mech_power_burst": 202.9101560165123,
+        "efficiency_cruise": 74.51642273546646,
+        "efficiency_burst": 57.12560698663071,
+        "static_thrust_cruise_g": 880.0378774916306,
+        "static_thrust_burst_g": 1170.1474268283932,
+        "winding_torque_req_nm": 0.010810905692202354,
+        "tt_torque_margin": 7.3999350542574875,
+        "geared_spindle_torque_nm": 0.108,
+        "single_motor_max_parallel_bays": 8,
+        "cam_gear_ratio": 12.0,
+        "cam_stroke_mm": 4.0
+      },
+      "performance": {
+        "motor_name": "AF-4408-QUAD",
+        "kv": 1232.1564089478932,
+        "kt": 0.007750068510918692,
+        "b_airgap": 0.664271186440678,
+        "r_line_to_line": 0.2530283942356411,
+        "no_load_rpm": 18235.91485242882,
+        "loaded_rpm_cruise": 14494.66816118995,
+        "torque_cruise": 0.08718827074783528,
+        "copper_loss_cruise": 36.43608876993232,
+        "mech_power_cruise": 132.34116677818847,
+        "efficiency_cruise": 74.51642273546646,
+        "static_thrust_cruise_g": 880.0378774916306,
+        "static_thrust_burst_g": 1170.1474268283932,
+        "copper_fill_factor": 0.30446758455859485,
+        "enamel_fill_factor": 0.5472440774252976,
+        "total_wire_length_m": 2.8386476566187318,
+        "winding_torque_req_nm": 0.010810905692202354,
+        "tt_torque_margin": 7.3999350542574875
+      },
+      "winding_jig_preset": {
+        "motor_id": "AF-4408-QUAD",
+        "coils_needed": 9,
+        "target_turns": 12,
+        "wire_awg": 25,
+        "parallel_strands": 1,
+        "wire_od_mm": 0.6096,
+        "effective_pitch_mm": 0.6096,
+        "bobbin_width_mm": 4.0,
+        "expected_layers": 2,
+        "turns_per_layer": 6,
+        "recommended_spindle_rpm": 110,
+        "winding_torque_req_nm": 0.0108,
+        "tt_torque_margin": 7.4,
+        "geared_spindle_torque_nm": 0.108,
+        "single_motor_max_parallel_bays": 8,
+        "cam_gear_ratio": 12.0,
+        "cam_stroke_mm": 4.0
+      }
+    }
+  },
+  "headline": [
+    [
+      "AF-6212 / AF-4408",
+      "648 Kv / 1232 Kv"
+    ],
+    [
+      "Drive Motors Needed",
+      "1 Yellow TT Total"
+    ],
+    [
+      "Mechanical Cam Ratio",
+      "10:1 VTOL / 12:1 QUAD"
+    ],
+    [
+      "Add-On Bay Plastic",
+      "39.6 cm3 (48 mm wide, 0 motors)"
+    ]
+  ],
+  "checks": [
+    {
+      "id": "af6212_kv_thrust",
+      "title": "AF-6212-VTOL 6S performance",
+      "pass": true,
+      "detail": "Kv = 648 RPM/V \u00b7 Burst = 3.01 kg (eff 83.5%)"
+    },
+    {
+      "id": "af4408_kv_thrust",
+      "title": "AF-4408-QUAD 4S performance",
+      "pass": true,
+      "detail": "Kv = 1232 RPM/V \u00b7 Burst = 1.17 kg (eff 74.5%)"
+    },
+    {
+      "id": "single_motor_torque",
+      "title": "1-Motor 1.5:1 geared multi-bay capacity",
+      "pass": true,
+      "detail": "0.108 N*m at Bay #1 -> drives up to 4x VTOL or 8x QUAD bays"
+    },
+    {
+      "id": "cam_gear_sync",
+      "title": "Mechanical axial-cam traverse sync (0 sensors)",
+      "pass": true,
+      "detail": "VTOL 10.0:1 (5 turns L->R + 5 R->L, 6.2 mm) \u00b7 QUAD 12.0:1 (4.0 mm) \u00b7 0 leadscrews/LM8UU"
+    },
+    {
+      "id": "coil_fill_factor",
+      "title": "Slot fill factor (<= 0.65)",
+      "pass": true,
+      "detail": "VTOL enamel fill = 0.59 \u00b7 QUAD = 0.55"
+    },
+    {
+      "id": "motor_stl_single_shell",
+      "title": "Motor STLs single-shell & Z=0",
+      "pass": true,
+      "detail": "10/10 STLs watertight, shells == 1, z_min == 0.0"
+    },
+    {
+      "id": "winder_stl_single_shell",
+      "title": "1-Motor Winder STLs single-shell & Z=0",
+      "pass": true,
+      "detail": "20/20 STLs watertight, 48 mm Y-bay pitch (69% less add-on plastic)"
+    }
+  ],
+  "checklist": [
+    {
+      "phase": "1. Print 9N12P Coreless Motors (CF-PETG)",
+      "items": [
+        {
+          "id": "print_vtol",
+          "label": "Print AF-6212-VTOL stator carrier, dual rotor cups & flux ring"
+        },
+        {
+          "id": "print_quad",
+          "label": "Print AF-4408-QUAD stator carrier, dual rotor cups & flux ring"
+        }
+      ]
+    },
+    {
+      "phase": "2. Print 1-Motor Geared Cam Winder (PETG)",
+      "items": [
+        {
+          "id": "print_bases",
+          "label": "Print Master Drive Base + 48 mm Add-On Bays + Dovetail Cam Carriage"
+        },
+        {
+          "id": "print_gears",
+          "label": "Print 16T, 24T bays, 12T, 48T+16T cluster, 40T Axial Cam & split mandrels"
+        }
+      ]
+    },
+    {
+      "phase": "3. Assemble Minimal Hardware & Wire 1 Motor",
+      "items": [
+        {
+          "id": "mount_hardware",
+          "label": "Insert M5 shafts + 685ZZ bearings; drop in the 1 single Yellow TT motor"
+        },
+        {
+          "id": "wire_minimal",
+          "label": "Wire D9 PWM (MOSFET or 1/2 L293D) + D2 20-slot optical sensor + D6 E-Stop"
+        }
+      ]
+    },
+    {
+      "phase": "4. Wind Coils & Assemble Motors",
+      "items": [
+        {
+          "id": "wind_coils",
+          "label": "Wind 9x VTOL & 9x QUAD coils from 1 AWG 25 spool; release split cheeks"
+        },
+        {
+          "id": "bond_magnets",
+          "label": "Epoxy pot coils in stator carriers, glue N52 magnets & ESC bench test"
+        }
+      ]
+    }
+  ]
+}
