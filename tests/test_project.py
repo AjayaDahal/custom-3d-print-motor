@@ -44,6 +44,12 @@ def test_motor_specs_physics():
         assert plan["cam_gear_ratio"] in (10.0, 12.0)
         assert perf["efficiency_cruise"] > 72.0
         assert perf["static_thrust_burst_g"] > thrust_min
+        # Practicality & structural audit gates
+        assert plan["b_iron_t"] < 1.65, f"{key} steel back-iron saturating: {plan['b_iron_t']} T"
+        assert plan["rotor_deflection_mm"] < 0.30 * spec["airgap"], (
+            f"{key} rotor deflection {plan['rotor_deflection_mm']} mm too close to airgap {spec['airgap']} mm"
+        )
+        assert plan["hoop_safety_factor"] >= 5.0, f"{key} centrifugal hoop SF too low: {plan['hoop_safety_factor']}"
 
 
 def _verify_stl_entry(base_dir: str, info: dict) -> None:
@@ -63,11 +69,11 @@ def test_motor_stls_single_shell_and_flat():
     total = 0
     for key in ("AF-6212-VTOL", "AF-4408-QUAD"):
         parts = manifest[key]["parts"]
-        assert len(parts) == 12
+        assert len(parts) == 14
         for info in parts.values():
             _verify_stl_entry("02-cad-motors", info)
             total += 1
-    assert total == 24
+    assert total == 28
 
 
 def test_winder_jig_single_motor_geared_cam_stls():
@@ -123,7 +129,11 @@ def test_viewer_standard_bundle_and_links():
     tt_parts = [p for p in manifest["parts"] if "winder_motor_proxy_tt.stl" in p["stl"]]
     assert len(tt_parts) == 1, f"Expected 1 TT motor proxy, found {len(tt_parts)}"
 
-    assert len(manifest["parts"]) == 51
+    assert len(manifest["parts"]) == 61
+    # All 4 N52 magnet rings must be first-class searchable/clickable parts in manifest.parts!
+    mag_parts = [p for p in manifest["parts"] if "hw_magnets_" in p["name"]]
+    assert len(mag_parts) == 4
+    assert all(p.get("instanced_ring", {}).get("count") == 12 for p in mag_parts)
     assert len(manifest["callouts"]) >= 3
     for p in manifest["parts"]:
         stl_path = os.path.normpath(os.path.join(ROOT, "05-viewer/viewer", p["stl"]))

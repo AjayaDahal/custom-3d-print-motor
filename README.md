@@ -1,19 +1,22 @@
 # Drone Motor Lab
 
-Two complete, bolt-on **9N12P Coreless Dual-Rotor Axial-Flux** BLDC drone motors (`AF-6212-VTOL` & `AF-4408-QUAD`) — printing all structural/aerodynamic parts in CF-PETG while integrating real metal hardware where physics demands (M5 stainless hex shaft bolt + double-D flat, dual shielded ball bearings, dual steel flux-return rings, 24× N52 magnets, M5 spinner locknut, and 3-phase ESC bullet leads) — paired with an ultra-resource-efficient **1-Motor Geared & 45° V-Groove Barrel-Cam Auto-Traversing Multi-Bay Coil Winder**, complete with physics sizing, 49 collision-verified single-shell `manifold3d` STLs (24 motor STLs + 25 winder STLs with **0 bought steel rods and 0 bought winder bearings**), minimal Arduino firmware, mathematical 3D Boolean motion proofs (37 meshes/motor + 25 winder meshes), and a Viewer Standard v1 interactive 3D viewer.
+Two complete, home-manufacturable **9N12P Coreless Dual-Rotor Axial-Flux** BLDC drone motors (`AF-6212-VTOL` & `AF-4408-QUAD`) — printing all structural/aerodynamic parts in CF-PETG (or PA6-CF/PC-CF for high-power stators) while using **100% off-the-shelf hardware-store metal parts with ZERO custom machining** (standard DIN 931 M5 stainless hex bolt + DIN 439 M5 hex jam nut, dual shielded ball bearings + M5 steel shim washers, standard non-saturating flat steel flux washers, 24× N52 magnets seated in drop-in 360° printed magnet cages, M5 spinner locknut, and 3-phase ESC bullet leads) — paired with an ultra-resource-efficient **1-Motor Geared & 45° V-Groove Barrel-Cam Auto-Traversing Multi-Bay Coil Winder**, complete with physics/structural/thermal sizing, 53 collision-verified single-shell `manifold3d` STLs (28 motor STLs + 25 winder STLs with **0 bought steel rods and 0 bought winder bearings**), minimal Arduino firmware, mathematical 3D Boolean motion proofs (40 meshes/motor + 25 winder meshes), and a Viewer Standard v1 interactive 3D viewer.
 
 ---
 
-## Motors (Complete Bolt-On 9N12P Coreless Dual-Rotor Axial-Flux)
+## Motors (Practical Bolt-On 9N12P Coreless Dual-Rotor Axial-Flux)
 
 | Spec | `AF-6212-VTOL` (6S Heavy-Lift) | `AF-4408-QUAD` (4S Agile Quad) |
 |---|---|---|
-| Topology & OD | 9N12P dual-rotor coreless, Ø68 mm | 9N12P dual-rotor coreless, Ø48 mm |
+| Topology & OD | 9N12P dual-rotor coreless, Ø68 stator / Ø62 rotor | 9N12P dual-rotor coreless, Ø48 stator / Ø46 rotor |
 | Winding | 10 turns/coil, **2-strand bifilar AWG 25** (Wye) | 12 turns/coil, **single AWG 25** (Wye, same spool!) |
-| Kv / Burst Thrust | `648 Kv` · `3.01 kg` (`12"` prop) | `1232 Kv` · `1.17 kg` (`8"` prop) |
+| Kv / Cruise / Burst Thrust | `648 Kv` · `1.66 kg` cruise (`12 A`) · `2.40 kg` 10s burst (`22 A`, `12"` prop) | `1232 Kv` · `0.69 kg` cruise (`8 A`) · `0.99 kg` 10s burst (`15 A`, `8"` prop) |
+| Practicality Audit | `B_iron = 1.45 T` · Rotor bend `0.18 mm` (`4.1×` gap margin) · Hoop SF `6.0×` | `B_iron = 1.31 T` · Rotor bend `0.06 mm` (`11.6×` gap margin) · Hoop SF `7.0×` |
 | Geared TT Capacity | **`0.108 N·m`** (`1.5:1`) -> up to **4× bays at once** | **`0.108 N·m`** (`1.5:1`) -> up to **9× bays at once** |
-| Printable CF-PETG (6 STLs) | `mount_base` (19×19/25×25 M3), `stator_carrier`, `bearing_spacer`, `rotor_bottom`, `rotor_top`, `prop_hub` (`42.8 cm³`) | `mount_base` (16×16 M3), `stator_carrier`, `bearing_spacer`, `rotor_bottom`, `rotor_top`, `prop_hub` (`20.1 cm³`) |
-| Metal / EM Hardware | `2× 685ZZ` bearings + `M5×40` hex shaft + `2×` `1.2 mm` steel flux rings + `24× N52 Ø10×4` + `M5` spinner nut + `3× 3.5 mm` ESC bullets | `2× MR105ZZ` bearings + `M5×33.5` hex shaft + `2×` `1.2 mm` steel flux rings + `24× N52 Ø7×3` + `M5` spinner nut + `3× 3.5 mm` ESC bullets |
+| Printable CF-PETG (7 STLs) | `mount_base`, `stator_carrier`, `bearing_spacer`, `rotor_bottom`, `rotor_top`, `magnet_retainer` (×2), `prop_hub` | `mount_base`, `stator_carrier`, `bearing_spacer`, `rotor_bottom`, `rotor_top`, `magnet_retainer` (×2), `prop_hub` |
+| Off-the-Shelf Metal Hardware | `2× 685ZZ` + `DIN 931 M5×45` bolt + `DIN 439 M5` jam nut + `2× M5×8×1` steel washers + `2× Ø36×Ø54×2.0` steel washers + `24× N52 Ø10×4` + `M5` spinner nut + `3× 3.5 mm` ESC bullets | `2× MR105ZZ` + `DIN 931 M5×35` bolt + `DIN 439 M5` jam nut + `1× M5×8×1` steel washer + `2× Ø26×Ø39×1.5` steel washers + `24× N52 Ø7×3` + `M5` spinner nut + `3× 3.5 mm` ESC bullets |
+
+> **Thermal & Material Note:** Standard **CF-PETG (`Tg ≈ 80 °C`)** handles bench testing and rated cruise (`12 A` VTOL / `8 A` QUAD with prop airflow + vented impeller hub). For sustained full-throttle flight, print `stator_carrier` in **PA6-CF or PC-CF (`HDT > 150 °C`)** and pot the 9 coils in high-temp epoxy (`JB Weld` / `MG Chemicals 832HT`).
 
 ---
 
@@ -31,7 +34,7 @@ Two complete, bolt-on **9N12P Coreless Dual-Rotor Axial-Flux** BLDC drone motors
 ```
 .
 ├── 01-physics-sizing/      # 9N12P sizing & 1-motor geared multi-bay torque math
-├── 02-cad-motors/          # 24 single-shell motor STLs (12/motor: CF-PETG + metal hardware)
+├── 02-cad-motors/          # 28 single-shell motor STLs (14/motor: CF-PETG + off-the-shelf metal hardware)
 ├── 03-cad-winder-jig/      # 25 single-shell 1-motor geared + V-groove cam + PETG shaft STLs
 ├── 04-firmware/            # Arduino coil_winder_v3_single_motor + verified BOM (WIRING.md)
 ├── 05-viewer/              # Viewer Standard v1 3D gear-mesh simulator & inspector

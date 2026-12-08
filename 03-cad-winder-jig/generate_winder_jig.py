@@ -510,8 +510,9 @@ def build_split_mandrel_pair(bobbin_width: float, core_span_w: float, core_span_
     cheek_h = core_span_h + 7.5
 
     left_flange = _rounded_trap_cheek(cheek_w_in, cheek_w_out, cheek_h, flange_t)
-    drive_hub = _cyl(6.2, 5.5)
-    core = _rounded_trap_cheek(core_span_w * 0.85, core_span_w, core_span_h, bobbin_width).translate(
+    # Keep drive_hub strictly inside flange_t so it never intrudes into the winding window!
+    drive_hub = _cyl(6.0, flange_t)
+    core = _rounded_trap_cheek(max(7.4, core_span_w * 0.78), core_span_w, core_span_h, bobbin_width).translate(
         [0.0, 0.0, flange_t]
     )
     key_pin = _cyl(1.3, 1.8).translate([0.0, core_span_h * 0.34, flange_t + bobbin_width])
@@ -584,8 +585,8 @@ def main() -> None:
     cam_quad = _barrel_vgroove_cam(8.0, 21.0, 17.8, z_start=6.5, z_end=23.5, z_g_start=13.0, stroke_mm=4.0, segs=72)
     cam_gear_quad = g42 + cam_quad
 
-    vtol_l, vtol_r = build_split_mandrel_pair(bobbin_width=6.2, core_span_w=10.5, core_span_h=12.5)
-    quad_l, quad_r = build_split_mandrel_pair(bobbin_width=4.0, core_span_w=8.6, core_span_h=10.2)
+    vtol_l, vtol_r = build_split_mandrel_pair(bobbin_width=6.2, core_span_w=10.5, core_span_h=11.6)
+    quad_l, quad_r = build_split_mandrel_pair(bobbin_width=4.0, core_span_w=8.8, core_span_h=9.0)
 
     # 100% 3D-Printed Horizontal-Fiber PETG D-Shafts + Snap C-Clip
     shaft_bay1 = _petg_d_shaft(100.0, groove_x=97.6)       # X = 2.0 .. 102.0

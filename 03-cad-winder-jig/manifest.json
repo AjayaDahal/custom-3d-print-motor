@@ -237,57 +237,57 @@
     },
     "winder_mandrel_vtol_left.stl": {
       "file": "stl/winder_mandrel_vtol_left.stl",
-      "triangles": 452,
-      "volume_mm3": 1523.16,
+      "triangles": 340,
+      "volume_mm3": 1355.4,
       "shells": 1,
       "bbox": [
         -11.0,
-        -10.0,
+        -9.55,
         0.0,
         11.0,
-        10.0,
+        9.55,
         10.5
       ]
     },
     "winder_mandrel_vtol_right.stl": {
       "file": "stl/winder_mandrel_vtol_right.stl",
-      "triangles": 516,
-      "volume_mm3": 998.18,
+      "triangles": 508,
+      "volume_mm3": 955.86,
       "shells": 1,
       "bbox": [
         -11.0,
-        -10.0,
+        -9.55,
         0.0,
         11.0,
-        10.0,
+        9.55,
         4.0
       ]
     },
     "winder_mandrel_quad_left.stl": {
       "file": "stl/winder_mandrel_quad_left.stl",
-      "triangles": 532,
-      "volume_mm3": 1037.79,
+      "triangles": 300,
+      "volume_mm3": 839.2,
       "shells": 1,
       "bbox": [
-        -10.05,
-        -8.85,
+        -10.15,
+        -8.25,
         0.0,
-        10.05,
-        8.85,
+        10.15,
+        8.25,
         8.3
       ]
     },
     "winder_mandrel_quad_right.stl": {
       "file": "stl/winder_mandrel_quad_right.stl",
-      "triangles": 492,
-      "volume_mm3": 806.44,
+      "triangles": 476,
+      "volume_mm3": 764.68,
       "shells": 1,
       "bbox": [
-        -10.05,
-        -8.85,
+        -10.15,
+        -8.25,
         0.0,
-        10.05,
-        8.85,
+        10.15,
+        8.25,
         4.0
       ]
     },

@@ -74,8 +74,8 @@
       "magnet_count": 12,
       "magnet_dia": 10.0,
       "magnet_t": 4.0,
-      "z_mag_bot": 9.5,
-      "z_mag_top": 21.4,
+      "z_mag_bot": 11.1,
+      "z_mag_top": 23.0,
       "explode_mag_bot": [
         0.0,
         0.0,
@@ -87,7 +87,7 @@
         34.0
       ],
       "wire_exit_x": -170.8,
-      "wire_exit_z": 19.05,
+      "wire_exit_z": 20.65,
       "wire_saddle_x": -173.8,
       "wire_saddle_z": 7.5,
       "wire_end_x": -193.0,
@@ -103,8 +103,8 @@
       "magnet_count": 12,
       "magnet_dia": 7.0,
       "magnet_t": 3.0,
-      "z_mag_bot": 8.7,
-      "z_mag_top": 17.5,
+      "z_mag_bot": 9.4,
+      "z_mag_top": 18.2,
       "explode_mag_bot": [
         0.0,
         0.0,
@@ -116,7 +116,7 @@
         27.0
       ],
       "wire_exit_x": -73.8,
-      "wire_exit_z": 15.25,
+      "wire_exit_z": 15.95,
       "wire_saddle_x": -76.8,
       "wire_saddle_z": 6.5,
       "wire_end_x": -87.0,
@@ -146,22 +146,22 @@
       "explode": [
         0.0,
         0.0,
-        -58.0
+        -76.0
       ],
       "color": "#334155",
-      "mass_g": 9.1,
-      "volume_cm3": 7.15,
+      "mass_g": 9.3,
+      "volume_cm3": 7.35,
       "triangles": 5784,
       "bbox_mm": [
         83.04,
         73.87,
-        14.2
+        15.8
       ],
       "note": "CF-PETG spider mount (19x19 / 25x25 M3 + 3 standoffs + wire saddle)"
     },
     {
       "name": "af6212_hw_shaft_m5",
-      "label": "M5 Hex Bolt Shaft",
+      "label": "DIN 931 M5 Hex Bolt Shaft",
       "assembly": "af6212",
       "kind": "hardware",
       "material": "Stainless Steel",
@@ -181,22 +181,22 @@
       "explode": [
         0.0,
         0.0,
-        -40.0
+        -58.0
       ],
       "color": "#e2e8f0",
-      "mass_g": 6.9,
-      "volume_cm3": 0.88,
-      "triangles": 674,
+      "mass_g": 7.9,
+      "volume_cm3": 1.0,
+      "triangles": 276,
       "bbox_mm": [
         9.24,
         8.0,
-        40.0
+        45.0
       ],
-      "note": "M5x40 Stainless Hex + Double-D locking bottom hex socket & top double-D"
+      "note": "Off-the-shelf DIN 931 M5x45 Stainless Hex Bolt (zero machining!)"
     },
     {
       "name": "af6212_rotor_bottom",
-      "label": "Bottom Rotor Cup",
+      "label": "Bottom Rotor Cup (Rib-Stiffened)",
       "assembly": "af6212",
       "kind": "printed",
       "material": "CF-PETG",
@@ -216,22 +216,22 @@
       "explode": [
         0.0,
         0.0,
-        -31.0
+        -48.0
       ],
       "color": "#475569",
       "mass_g": 14.7,
-      "volume_cm3": 11.54,
-      "triangles": 5856,
+      "volume_cm3": 11.58,
+      "triangles": 3262,
       "bbox_mm": [
-        68.0,
-        68.0,
-        8.2
+        62.0,
+        62.0,
+        9.8
       ],
-      "note": "Vented lower rotor bell + M5 hex socket + 12x N52 \u00d810x4 mm (12/side) pockets"
+      "note": "Open-top drop-in vented rotor bell + internal stiffening ribs + 45-deg M5 hex socket"
     },
     {
       "name": "af6212_flux_ring_bottom",
-      "label": "Bottom Flux-Return Ring",
+      "label": "Bottom Steel Flux Washer",
       "assembly": "af6212",
       "kind": "hardware",
       "material": "Mild Steel",
@@ -241,7 +241,7 @@
       "pos": [
         -135.0,
         0.0,
-        8.25
+        9.05
       ],
       "rot": [
         0,
@@ -251,18 +251,95 @@
       "explode": [
         0.0,
         0.0,
-        -21.0
+        -36.0
       ],
       "color": "#94a3b8",
-      "mass_g": 15.4,
-      "volume_cm3": 1.96,
-      "triangles": 2048,
+      "mass_g": 19.9,
+      "volume_cm3": 2.54,
+      "triangles": 512,
       "bbox_mm": [
-        56.6,
-        56.6,
-        1.2
+        54.0,
+        54.0,
+        2.0
       ],
-      "note": "Laser-cut 1.2 mm steel back-iron ring boosting airgap flux & indexing magnets"
+      "note": "Standard flat steel washer \u00d836x\u00d854x2.0 mm (B_iron 1.45 T, zero saturation)"
+    },
+    {
+      "name": "af6212_magnet_retainer_bottom",
+      "label": "Bottom 12-Magnet Indexing Cage",
+      "assembly": "af6212",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_magnet_retainer.stl",
+      "download": "../../02-cad-motors/stl/af6212_magnet_retainer.stl",
+      "pos": [
+        -135.0,
+        0.0,
+        11.1
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        -26.0
+      ],
+      "color": "#0ea5e9",
+      "mass_g": 1.6,
+      "volume_cm3": 1.29,
+      "triangles": 3704,
+      "bbox_mm": [
+        57.46,
+        57.46,
+        1.8
+      ],
+      "note": "Drop-in 360-deg printed magnet separator cage preventing N-S magnets slamming during epoxying"
+    },
+    {
+      "name": "af6212_hw_magnets_bot",
+      "label": "12x N52 Neodymium Magnets (Bottom)",
+      "assembly": "af6212",
+      "kind": "hardware",
+      "material": "Neodymium N52 (Ni)",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_hw_magnet_n52.stl",
+      "download": "../../02-cad-motors/stl/af6212_hw_magnet_n52.stl",
+      "pos": [
+        -135.0,
+        0.0,
+        11.1
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        -15.0
+      ],
+      "color": "#e0f2fe",
+      "mass_g": 28.0,
+      "volume_cm3": 3.74,
+      "triangles": 9168,
+      "bbox_mm": [
+        10.0,
+        10.0,
+        4.0
+      ],
+      "note": "12x N52 \u00d810x4 mm (12/side, alternating N-S) \u2014 Red=North, Blue=South poles exposed 55% in airgap for cooling & inspection",
+      "instanced_ring": {
+        "count": 12,
+        "pcd_r": 22.5,
+        "mag_dia": 10.0,
+        "mag_t": 4.0,
+        "is_top": false
+      }
     },
     {
       "name": "af6212_hw_bearing_bottom",
@@ -276,7 +353,7 @@
       "pos": [
         -135.0,
         0.0,
-        14.25
+        15.85
       ],
       "rot": [
         0,
@@ -297,7 +374,7 @@
         11.0,
         5.0
       ],
-      "note": "Lower 685ZZ (5x11x5 mm) shielded ball bearing seated in stator turret"
+      "note": "Lower 685ZZ (5x11x5 mm) shielded ball bearing seated in 45-deg chamfered stator turret"
     },
     {
       "name": "af6212_stator_carrier",
@@ -311,7 +388,7 @@
       "pos": [
         -135.0,
         0.0,
-        14.25
+        15.85
       ],
       "rot": [
         0,
@@ -324,15 +401,15 @@
         0
       ],
       "color": "#3b82f6",
-      "mass_g": 14.7,
-      "volume_cm3": 11.6,
-      "triangles": 3586,
+      "mass_g": 12.0,
+      "volume_cm3": 9.48,
+      "triangles": 3644,
       "bbox_mm": [
         74.64,
         76.41,
-        11.4
+        12.2
       ],
-      "note": "9-pocket stator + dual 685ZZ turret + 180 deg wire slot + Wye channel"
+      "note": "9-pocket stator + dual 685ZZ turret + 180 deg wire slot (PA6-CF recommended for high-power flight)"
     },
     {
       "name": "af6212_winding_coil_pack",
@@ -346,7 +423,7 @@
       "pos": [
         -135.0,
         0.0,
-        14.55
+        16.15
       ],
       "rot": [
         0,
@@ -359,29 +436,29 @@
         11.0
       ],
       "color": "#d97724",
-      "mass_g": 26.6,
-      "volume_cm3": 2.99,
-      "triangles": 1606,
+      "mass_g": 33.4,
+      "volume_cm3": 3.75,
+      "triangles": 2366,
       "bbox_mm": [
-        63.54,
-        55.96,
+        64.87,
+        58.22,
         5.6
       ],
-      "note": "9x air-core coils (10t bifilar AWG 25, Wye + 3-phase stubs)"
+      "note": "9x air-core coils (10t bifilar AWG 25, Wye + 3-phase stubs, winder-matched)"
     },
     {
       "name": "af6212_bearing_spacer",
-      "label": "Inner-Race Preload Spacer",
+      "label": "Inner-Race Steel Shim Spacer",
       "assembly": "af6212",
-      "kind": "printed",
-      "material": "CF-PETG",
+      "kind": "hardware",
+      "material": "Mild Steel",
       "group": "AF-6212-VTOL (9N12P)",
       "stl": "../../02-cad-motors/stl/af6212_bearing_spacer.stl",
       "download": "../../02-cad-motors/stl/af6212_bearing_spacer.stl",
       "pos": [
         -135.0,
         0.0,
-        19.3
+        20.95
       ],
       "rot": [
         0,
@@ -391,18 +468,18 @@
       "explode": [
         0.0,
         0.0,
-        18.0
+        19.0
       ],
       "color": "#38bdf8",
-      "mass_g": 0.0,
-      "volume_cm3": 0.03,
+      "mass_g": 0.3,
+      "volume_cm3": 0.04,
       "triangles": 512,
       "bbox_mm": [
         7.4,
         7.4,
-        1.3
+        2.0
       ],
-      "note": "Precision inner-race compression sleeve isolating ball races from axial clamp load"
+      "note": "2.0 mm preload sleeve (use 2x standard M5x8x1.0 mm steel washers for flight)"
     },
     {
       "name": "af6212_hw_bearing_top",
@@ -416,7 +493,7 @@
       "pos": [
         -135.0,
         0.0,
-        20.65
+        23.0
       ],
       "rot": [
         0,
@@ -426,7 +503,7 @@
       "explode": [
         0.0,
         0.0,
-        26.0
+        27.0
       ],
       "color": "#cbd5e1",
       "mass_g": 2.8,
@@ -440,18 +517,18 @@
       "note": "Upper 685ZZ (5x11x5 mm) shielded ball bearing seated in top turret pocket"
     },
     {
-      "name": "af6212_flux_ring_top",
-      "label": "Top Flux-Return Ring",
+      "name": "af6212_hw_magnets_top",
+      "label": "12x N52 Neodymium Magnets (Top)",
       "assembly": "af6212",
       "kind": "hardware",
-      "material": "Mild Steel",
+      "material": "Neodymium N52 (Ni)",
       "group": "AF-6212-VTOL (9N12P)",
-      "stl": "../../02-cad-motors/stl/af6212_flux_ring.stl",
-      "download": "../../02-cad-motors/stl/af6212_flux_ring.stl",
+      "stl": "../../02-cad-motors/stl/af6212_hw_magnet_n52.stl",
+      "download": "../../02-cad-motors/stl/af6212_hw_magnet_n52.stl",
       "pos": [
         -135.0,
         0.0,
-        25.45
+        23.0
       ],
       "rot": [
         0,
@@ -461,32 +538,39 @@
       "explode": [
         0.0,
         0.0,
-        44.0
+        38.0
       ],
-      "color": "#94a3b8",
-      "mass_g": 15.4,
-      "volume_cm3": 1.96,
-      "triangles": 2048,
+      "color": "#e0f2fe",
+      "mass_g": 28.0,
+      "volume_cm3": 3.74,
+      "triangles": 9168,
       "bbox_mm": [
-        56.6,
-        56.6,
-        1.2
+        10.0,
+        10.0,
+        4.0
       ],
-      "note": "Upper 1.2 mm steel flux-return ring closing dual-rotor magnetic circuit"
+      "note": "12x N52 \u00d810x4 mm (12/side, alternating N-S) facing opposite poles across 0.75 mm airgap (Red=N, Blue=S)",
+      "instanced_ring": {
+        "count": 12,
+        "pcd_r": 22.5,
+        "mag_dia": 10.0,
+        "mag_t": 4.0,
+        "is_top": true
+      }
     },
     {
-      "name": "af6212_rotor_top",
-      "label": "Top Rotor Cup",
+      "name": "af6212_magnet_retainer_top",
+      "label": "Top 12-Magnet Indexing Cage",
       "assembly": "af6212",
       "kind": "printed",
       "material": "CF-PETG",
       "group": "AF-6212-VTOL (9N12P)",
-      "stl": "../../02-cad-motors/stl/af6212_rotor_top.stl",
-      "download": "../../02-cad-motors/stl/af6212_rotor_top.stl",
+      "stl": "../../02-cad-motors/stl/af6212_magnet_retainer.stl",
+      "download": "../../02-cad-motors/stl/af6212_magnet_retainer.stl",
       "pos": [
         -135.0,
         0.0,
-        28.9
+        27.0
       ],
       "rot": [
         180,
@@ -496,18 +580,123 @@
       "explode": [
         0.0,
         0.0,
-        55.0
+        49.0
+      ],
+      "color": "#0ea5e9",
+      "mass_g": 1.6,
+      "volume_cm3": 1.29,
+      "triangles": 3704,
+      "bbox_mm": [
+        57.46,
+        57.46,
+        1.8
+      ],
+      "note": "Upper drop-in 360-deg magnet separator cage keyed into top rotor hoop"
+    },
+    {
+      "name": "af6212_flux_ring_top",
+      "label": "Top Steel Flux Washer",
+      "assembly": "af6212",
+      "kind": "hardware",
+      "material": "Mild Steel",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_flux_ring.stl",
+      "download": "../../02-cad-motors/stl/af6212_flux_ring.stl",
+      "pos": [
+        -135.0,
+        0.0,
+        27.05
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        59.0
+      ],
+      "color": "#94a3b8",
+      "mass_g": 19.9,
+      "volume_cm3": 2.54,
+      "triangles": 512,
+      "bbox_mm": [
+        54.0,
+        54.0,
+        2.0
+      ],
+      "note": "Standard flat steel washer \u00d836x\u00d854x2.0 mm (B_iron 1.45 T, zero saturation)"
+    },
+    {
+      "name": "af6212_rotor_top",
+      "label": "Top Rotor Cup (Hex Jam-Nut Lock)",
+      "assembly": "af6212",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_rotor_top.stl",
+      "download": "../../02-cad-motors/stl/af6212_rotor_top.stl",
+      "pos": [
+        -135.0,
+        0.0,
+        32.1
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        71.0
       ],
       "color": "#475569",
-      "mass_g": 14.4,
-      "volume_cm3": 11.37,
-      "triangles": 6712,
+      "mass_g": 14.1,
+      "volume_cm3": 11.14,
+      "triangles": 3992,
       "bbox_mm": [
-        68.0,
-        68.0,
-        6.6
+        62.0,
+        62.0,
+        6.83
       ],
-      "note": "Vented upper bell with double-D anti-slip bore + 0.75 mm airgap"
+      "note": "Rib-stiffened upper bell with embedded M5 hex jam-nut socket + 0.75 mm airgap"
+    },
+    {
+      "name": "af6212_hw_jam_nut_m5",
+      "label": "DIN 439 M5 Hex Jam Nut",
+      "assembly": "af6212",
+      "kind": "hardware",
+      "material": "Stainless Steel",
+      "group": "AF-6212-VTOL (9N12P)",
+      "stl": "../../02-cad-motors/stl/af6212_hw_jam_nut_m5.stl",
+      "download": "../../02-cad-motors/stl/af6212_hw_jam_nut_m5.stl",
+      "pos": [
+        -135.0,
+        0.0,
+        30.35
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        82.0
+      ],
+      "color": "#facc15",
+      "mass_g": 0.8,
+      "volume_cm3": 0.11,
+      "triangles": 280,
+      "bbox_mm": [
+        9.24,
+        8.0,
+        3.1
+      ],
+      "note": "Off-the-shelf M5 hex jam nut captured between top rotor & prop hub (positive hex drive, independent of prop nut)"
     },
     {
       "name": "af6212_prop_hub",
@@ -521,7 +710,7 @@
       "pos": [
         -135.0,
         0.0,
-        28.95
+        32.15
       ],
       "rot": [
         0,
@@ -531,18 +720,18 @@
       "explode": [
         0.0,
         0.0,
-        68.0
+        92.0
       ],
       "color": "#64748b",
-      "mass_g": 1.4,
-      "volume_cm3": 1.1,
-      "triangles": 2392,
+      "mass_g": 1.3,
+      "volume_cm3": 1.02,
+      "triangles": 2526,
       "bbox_mm": [
         23.0,
         23.0,
         6.5
       ],
-      "note": "6-blade impeller flange + stepped prop centering spigot + double-D lock"
+      "note": "6-blade impeller flange + underside M5 hex drive socket + stepped prop centering spigot"
     },
     {
       "name": "af6212_hw_prop_nut",
@@ -556,7 +745,7 @@
       "pos": [
         -135.0,
         0.0,
-        35.55
+        38.75
       ],
       "rot": [
         0,
@@ -566,7 +755,7 @@
       "explode": [
         0.0,
         0.0,
-        80.0
+        104.0
       ],
       "color": "#f97316",
       "mass_g": 0.6,
@@ -601,22 +790,22 @@
       "explode": [
         0.0,
         0.0,
-        -46.4
+        -60.8
       ],
       "color": "#334155",
-      "mass_g": 5.2,
-      "volume_cm3": 4.08,
+      "mass_g": 5.3,
+      "volume_cm3": 4.15,
       "triangles": 4052,
       "bbox_mm": [
         63.06,
         56.47,
-        12.3
+        13.0
       ],
       "note": "CF-PETG spider mount (16x16 M3 + 3 standoffs + wire saddle)"
     },
     {
       "name": "af4408_hw_shaft_m5",
-      "label": "M5 Hex Bolt Shaft",
+      "label": "DIN 931 M5 Hex Bolt Shaft",
       "assembly": "af4408",
       "kind": "hardware",
       "material": "Stainless Steel",
@@ -636,22 +825,22 @@
       "explode": [
         0.0,
         0.0,
-        -32.0
+        -46.4
       ],
       "color": "#e2e8f0",
-      "mass_g": 6.0,
-      "volume_cm3": 0.76,
-      "triangles": 704,
+      "mass_g": 6.3,
+      "volume_cm3": 0.81,
+      "triangles": 276,
       "bbox_mm": [
         9.24,
         8.0,
-        33.5
+        35.0
       ],
-      "note": "M5x33.5 Stainless Hex + Double-D locking bottom hex socket & top double-D"
+      "note": "Off-the-shelf DIN 931 M5x35 Stainless Hex Bolt (zero machining!)"
     },
     {
       "name": "af4408_rotor_bottom",
-      "label": "Bottom Rotor Cup",
+      "label": "Bottom Rotor Cup (Rib-Stiffened)",
       "assembly": "af4408",
       "kind": "printed",
       "material": "CF-PETG",
@@ -671,22 +860,22 @@
       "explode": [
         0.0,
         0.0,
-        -24.8
+        -38.4
       ],
       "color": "#475569",
       "mass_g": 6.7,
-      "volume_cm3": 5.28,
-      "triangles": 5838,
+      "volume_cm3": 5.27,
+      "triangles": 3170,
       "bbox_mm": [
-        48.0,
-        48.0,
-        6.9
+        46.0,
+        46.0,
+        7.6
       ],
-      "note": "Vented lower rotor bell + M5 hex socket + 12x N52 \u00d87x3 mm (12/side) pockets"
+      "note": "Open-top drop-in vented rotor bell + internal stiffening ribs + 45-deg M5 hex socket"
     },
     {
       "name": "af4408_flux_ring_bottom",
-      "label": "Bottom Flux-Return Ring",
+      "label": "Bottom Steel Flux Washer",
       "assembly": "af4408",
       "kind": "hardware",
       "material": "Mild Steel",
@@ -696,7 +885,7 @@
       "pos": [
         -48.0,
         0.0,
-        7.45
+        7.85
       ],
       "rot": [
         0,
@@ -706,18 +895,95 @@
       "explode": [
         0.0,
         0.0,
-        -16.8
+        -28.8
       ],
       "color": "#94a3b8",
-      "mass_g": 8.3,
-      "volume_cm3": 1.06,
-      "triangles": 2112,
+      "mass_g": 7.8,
+      "volume_cm3": 0.99,
+      "triangles": 512,
       "bbox_mm": [
-        41.6,
-        41.6,
-        1.2
+        39.0,
+        39.0,
+        1.5
       ],
-      "note": "Laser-cut 1.2 mm steel back-iron ring boosting airgap flux & indexing magnets"
+      "note": "Standard flat steel washer \u00d826x\u00d839x1.5 mm (B_iron 1.31 T, zero saturation)"
+    },
+    {
+      "name": "af4408_magnet_retainer_bottom",
+      "label": "Bottom 12-Magnet Indexing Cage",
+      "assembly": "af4408",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_magnet_retainer.stl",
+      "download": "../../02-cad-motors/stl/af4408_magnet_retainer.stl",
+      "pos": [
+        -48.0,
+        0.0,
+        9.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        -20.8
+      ],
+      "color": "#0ea5e9",
+      "mass_g": 0.7,
+      "volume_cm3": 0.55,
+      "triangles": 3704,
+      "bbox_mm": [
+        41.83,
+        41.83,
+        1.4
+      ],
+      "note": "Drop-in 360-deg printed magnet separator cage preventing N-S magnets slamming during epoxying"
+    },
+    {
+      "name": "af4408_hw_magnets_bot",
+      "label": "12x N52 Neodymium Magnets (Bottom)",
+      "assembly": "af4408",
+      "kind": "hardware",
+      "material": "Neodymium N52 (Ni)",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_hw_magnet_n52.stl",
+      "download": "../../02-cad-motors/stl/af4408_hw_magnet_n52.stl",
+      "pos": [
+        -48.0,
+        0.0,
+        9.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        -12.0
+      ],
+      "color": "#e0f2fe",
+      "mass_g": 10.2,
+      "volume_cm3": 1.36,
+      "triangles": 9168,
+      "bbox_mm": [
+        7.0,
+        7.0,
+        3.0
+      ],
+      "note": "12x N52 \u00d87x3 mm (12/side, alternating N-S) \u2014 Red=North, Blue=South poles exposed 55% in airgap for cooling & inspection",
+      "instanced_ring": {
+        "count": 12,
+        "pcd_r": 16.5,
+        "mag_dia": 7.0,
+        "mag_t": 3.0,
+        "is_top": false
+      }
     },
     {
       "name": "af4408_hw_bearing_bottom",
@@ -731,7 +997,7 @@
       "pos": [
         -48.0,
         0.0,
-        12.35
+        13.05
       ],
       "rot": [
         0,
@@ -752,7 +1018,7 @@
         10.0,
         4.0
       ],
-      "note": "Lower MR105ZZ (5x10x4 mm) shielded ball bearing seated in stator turret"
+      "note": "Lower MR105ZZ (5x10x4 mm) shielded ball bearing seated in 45-deg chamfered stator turret"
     },
     {
       "name": "af4408_stator_carrier",
@@ -766,7 +1032,7 @@
       "pos": [
         -48.0,
         0.0,
-        12.35
+        13.05
       ],
       "rot": [
         0,
@@ -779,15 +1045,15 @@
         0
       ],
       "color": "#3b82f6",
-      "mass_g": 6.2,
-      "volume_cm3": 4.88,
-      "triangles": 3464,
+      "mass_g": 5.2,
+      "volume_cm3": 4.11,
+      "triangles": 3554,
       "bbox_mm": [
         56.32,
         55.96,
-        9.0
+        9.2
       ],
-      "note": "9-pocket stator + dual MR105ZZ turret + 180 deg wire slot + Wye channel"
+      "note": "9-pocket stator + dual MR105ZZ turret + 180 deg wire slot (PA6-CF recommended for high-power flight)"
     },
     {
       "name": "af4408_winding_coil_pack",
@@ -801,7 +1067,7 @@
       "pos": [
         -48.0,
         0.0,
-        12.65
+        13.35
       ],
       "rot": [
         0,
@@ -814,29 +1080,29 @@
         8.8
       ],
       "color": "#d97724",
-      "mass_g": 9.3,
-      "volume_cm3": 1.04,
-      "triangles": 1658,
+      "mass_g": 10.9,
+      "volume_cm3": 1.22,
+      "triangles": 2406,
       "bbox_mm": [
-        45.62,
-        39.97,
+        46.11,
+        40.67,
         3.7
       ],
-      "note": "9x air-core coils (12t AWG 25, Wye + 3-phase stubs)"
+      "note": "9x air-core coils (12t AWG 25, Wye + 3-phase stubs, winder-matched)"
     },
     {
       "name": "af4408_bearing_spacer",
-      "label": "Inner-Race Preload Spacer",
+      "label": "Inner-Race Steel Shim Spacer",
       "assembly": "af4408",
-      "kind": "printed",
-      "material": "CF-PETG",
+      "kind": "hardware",
+      "material": "Mild Steel",
       "group": "AF-4408-QUAD (9N12P)",
       "stl": "../../02-cad-motors/stl/af4408_bearing_spacer.stl",
       "download": "../../02-cad-motors/stl/af4408_bearing_spacer.stl",
       "pos": [
         -48.0,
         0.0,
-        16.4
+        17.15
       ],
       "rot": [
         0,
@@ -846,18 +1112,18 @@
       "explode": [
         0.0,
         0.0,
-        14.4
+        15.2
       ],
       "color": "#38bdf8",
-      "mass_g": 0.0,
+      "mass_g": 0.2,
       "volume_cm3": 0.02,
       "triangles": 512,
       "bbox_mm": [
         7.4,
         7.4,
-        0.9
+        1.0
       ],
-      "note": "Precision inner-race compression sleeve isolating ball races from axial clamp load"
+      "note": "1.0 mm preload sleeve (use 1x standard M5x8x1.0 mm steel shim washer for flight)"
     },
     {
       "name": "af4408_hw_bearing_top",
@@ -871,7 +1137,7 @@
       "pos": [
         -48.0,
         0.0,
-        17.35
+        18.2
       ],
       "rot": [
         0,
@@ -881,7 +1147,7 @@
       "explode": [
         0.0,
         0.0,
-        20.8
+        21.6
       ],
       "color": "#cbd5e1",
       "mass_g": 1.7,
@@ -895,18 +1161,18 @@
       "note": "Upper MR105ZZ (5x10x4 mm) shielded ball bearing seated in top turret pocket"
     },
     {
-      "name": "af4408_flux_ring_top",
-      "label": "Top Flux-Return Ring",
+      "name": "af4408_hw_magnets_top",
+      "label": "12x N52 Neodymium Magnets (Top)",
       "assembly": "af4408",
       "kind": "hardware",
-      "material": "Mild Steel",
+      "material": "Neodymium N52 (Ni)",
       "group": "AF-4408-QUAD (9N12P)",
-      "stl": "../../02-cad-motors/stl/af4408_flux_ring.stl",
-      "download": "../../02-cad-motors/stl/af4408_flux_ring.stl",
+      "stl": "../../02-cad-motors/stl/af4408_hw_magnet_n52.stl",
+      "download": "../../02-cad-motors/stl/af4408_hw_magnet_n52.stl",
       "pos": [
         -48.0,
         0.0,
-        20.55
+        18.2
       ],
       "rot": [
         0,
@@ -916,32 +1182,39 @@
       "explode": [
         0.0,
         0.0,
-        35.2
+        30.4
       ],
-      "color": "#94a3b8",
-      "mass_g": 8.3,
-      "volume_cm3": 1.06,
-      "triangles": 2112,
+      "color": "#e0f2fe",
+      "mass_g": 10.2,
+      "volume_cm3": 1.36,
+      "triangles": 9168,
       "bbox_mm": [
-        41.6,
-        41.6,
-        1.2
+        7.0,
+        7.0,
+        3.0
       ],
-      "note": "Upper 1.2 mm steel flux-return ring closing dual-rotor magnetic circuit"
+      "note": "12x N52 \u00d87x3 mm (12/side, alternating N-S) facing opposite poles across 0.65 mm airgap (Red=N, Blue=S)",
+      "instanced_ring": {
+        "count": 12,
+        "pcd_r": 16.5,
+        "mag_dia": 7.0,
+        "mag_t": 3.0,
+        "is_top": true
+      }
     },
     {
-      "name": "af4408_rotor_top",
-      "label": "Top Rotor Cup",
+      "name": "af4408_magnet_retainer_top",
+      "label": "Top 12-Magnet Indexing Cage",
       "assembly": "af4408",
       "kind": "printed",
       "material": "CF-PETG",
       "group": "AF-4408-QUAD (9N12P)",
-      "stl": "../../02-cad-motors/stl/af4408_rotor_top.stl",
-      "download": "../../02-cad-motors/stl/af4408_rotor_top.stl",
+      "stl": "../../02-cad-motors/stl/af4408_magnet_retainer.stl",
+      "download": "../../02-cad-motors/stl/af4408_magnet_retainer.stl",
       "pos": [
         -48.0,
         0.0,
-        23.8
+        21.2
       ],
       "rot": [
         180,
@@ -951,18 +1224,123 @@
       "explode": [
         0.0,
         0.0,
-        44.0
+        39.2
+      ],
+      "color": "#0ea5e9",
+      "mass_g": 0.7,
+      "volume_cm3": 0.55,
+      "triangles": 3704,
+      "bbox_mm": [
+        41.83,
+        41.83,
+        1.4
+      ],
+      "note": "Upper drop-in 360-deg magnet separator cage keyed into top rotor hoop"
+    },
+    {
+      "name": "af4408_flux_ring_top",
+      "label": "Top Steel Flux Washer",
+      "assembly": "af4408",
+      "kind": "hardware",
+      "material": "Mild Steel",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_flux_ring.stl",
+      "download": "../../02-cad-motors/stl/af4408_flux_ring.stl",
+      "pos": [
+        -48.0,
+        0.0,
+        21.25
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        47.2
+      ],
+      "color": "#94a3b8",
+      "mass_g": 7.8,
+      "volume_cm3": 0.99,
+      "triangles": 512,
+      "bbox_mm": [
+        39.0,
+        39.0,
+        1.5
+      ],
+      "note": "Standard flat steel washer \u00d826x\u00d839x1.5 mm (B_iron 1.31 T, zero saturation)"
+    },
+    {
+      "name": "af4408_rotor_top",
+      "label": "Top Rotor Cup (Hex Jam-Nut Lock)",
+      "assembly": "af4408",
+      "kind": "printed",
+      "material": "CF-PETG",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_rotor_top.stl",
+      "download": "../../02-cad-motors/stl/af4408_rotor_top.stl",
+      "pos": [
+        -48.0,
+        0.0,
+        25.2
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        56.8
       ],
       "color": "#475569",
-      "mass_g": 6.5,
-      "volume_cm3": 5.16,
-      "triangles": 6812,
+      "mass_g": 6.3,
+      "volume_cm3": 4.95,
+      "triangles": 3760,
       "bbox_mm": [
-        48.0,
-        48.0,
-        5.3
+        46.0,
+        46.0,
+        5.33
       ],
-      "note": "Vented upper bell with double-D anti-slip bore + 0.65 mm airgap"
+      "note": "Rib-stiffened upper bell with embedded M5 hex jam-nut socket + 0.65 mm airgap"
+    },
+    {
+      "name": "af4408_hw_jam_nut_m5",
+      "label": "DIN 439 M5 Hex Jam Nut",
+      "assembly": "af4408",
+      "kind": "hardware",
+      "material": "Stainless Steel",
+      "group": "AF-4408-QUAD (9N12P)",
+      "stl": "../../02-cad-motors/stl/af4408_hw_jam_nut_m5.stl",
+      "download": "../../02-cad-motors/stl/af4408_hw_jam_nut_m5.stl",
+      "pos": [
+        -48.0,
+        0.0,
+        23.75
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        65.6
+      ],
+      "color": "#facc15",
+      "mass_g": 0.7,
+      "volume_cm3": 0.09,
+      "triangles": 280,
+      "bbox_mm": [
+        9.24,
+        8.0,
+        2.7
+      ],
+      "note": "Off-the-shelf M5 hex jam nut captured between top rotor & prop hub (positive hex drive, independent of prop nut)"
     },
     {
       "name": "af4408_prop_hub",
@@ -976,7 +1354,7 @@
       "pos": [
         -48.0,
         0.0,
-        23.85
+        25.25
       ],
       "rot": [
         0,
@@ -986,18 +1364,18 @@
       "explode": [
         0.0,
         0.0,
-        54.4
+        73.6
       ],
       "color": "#64748b",
-      "mass_g": 0.9,
-      "volume_cm3": 0.7,
-      "triangles": 2192,
+      "mass_g": 0.8,
+      "volume_cm3": 0.63,
+      "triangles": 2346,
       "bbox_mm": [
         19.0,
         19.0,
         5.5
       ],
-      "note": "6-blade impeller flange + stepped prop centering spigot + double-D lock"
+      "note": "6-blade impeller flange + underside M5 hex drive socket + stepped prop centering spigot"
     },
     {
       "name": "af4408_hw_prop_nut",
@@ -1011,7 +1389,7 @@
       "pos": [
         -48.0,
         0.0,
-        29.45
+        30.85
       ],
       "rot": [
         0,
@@ -1021,7 +1399,7 @@
       "explode": [
         0.0,
         0.0,
-        64.0
+        83.2
       ],
       "color": "#f97316",
       "mass_g": 0.6,
@@ -1584,12 +1962,12 @@
         18
       ],
       "color": "#d97706",
-      "mass_g": 1.9,
-      "volume_cm3": 1.52,
-      "triangles": 452,
+      "mass_g": 1.7,
+      "volume_cm3": 1.36,
+      "triangles": 340,
       "bbox_mm": [
         22.0,
-        20.0,
+        19.1,
         10.5
       ],
       "note": "Bay #1 fixed cheek + 6.2 mm drafted core for AF-6212-VTOL"
@@ -1619,12 +1997,12 @@
         18
       ],
       "color": "#f59e0b",
-      "mass_g": 1.3,
-      "volume_cm3": 1.0,
-      "triangles": 516,
+      "mass_g": 1.2,
+      "volume_cm3": 0.96,
+      "triangles": 508,
       "bbox_mm": [
         22.0,
-        20.0,
+        19.1,
         4.0
       ],
       "note": "Removable cheek slides off M5 shaft for intact epoxy coil release"
@@ -1654,12 +2032,12 @@
         18
       ],
       "color": "#d97706",
-      "mass_g": 1.3,
-      "volume_cm3": 1.04,
-      "triangles": 532,
+      "mass_g": 1.1,
+      "volume_cm3": 0.84,
+      "triangles": 300,
       "bbox_mm": [
-        20.1,
-        17.7,
+        20.3,
+        16.5,
         8.3
       ],
       "note": "Bay #2 fixed cheek + 4.0 mm drafted core for AF-4408-QUAD"
@@ -1690,11 +2068,11 @@
       ],
       "color": "#f59e0b",
       "mass_g": 1.0,
-      "volume_cm3": 0.81,
-      "triangles": 492,
+      "volume_cm3": 0.76,
+      "triangles": 476,
       "bbox_mm": [
-        20.1,
-        17.7,
+        20.3,
+        16.5,
         4.0
       ],
       "note": "Bay #2 removable slip-off cheek"
@@ -1913,15 +2291,15 @@
   "callouts": [
     {
       "part": "af6212_hw_prop_nut",
-      "text": "AF-6212 Complete (M5 Shaft + Dual 685ZZ)"
+      "text": "AF-6212 Complete (DIN 931 M5 + Jam Nut)"
     },
     {
-      "part": "af6212_stator_carrier",
-      "text": "9N Stator + Dual-Bearing Turret"
+      "part": "af6212_hw_magnets_top",
+      "text": "24x N52 Magnets (Red=N / Blue=S)"
     },
     {
       "part": "af4408_hw_prop_nut",
-      "text": "AF-4408 Complete Quad (MR105ZZ)"
+      "text": "AF-4408 Quad (MR105ZZ + 24x N52)"
     },
     {
       "part": "winder_tt_master",
@@ -1959,8 +2337,8 @@
         "winding_build": 1.5,
         "termination": "wye",
         "target_voltage": 22.2,
-        "cruise_current": 18.0,
-        "burst_current": 34.0,
+        "cruise_current": 12.0,
+        "burst_current": 22.0,
         "prop_diameter_in": 12.0,
         "k_w": 0.945,
         "active_inner_radius": 17.5,
@@ -1986,24 +2364,32 @@
         "kv": 648.3387741811038,
         "kt": 0.014728868557298823,
         "no_load_rpm": 14393.120786820504,
-        "loaded_rpm_cruise": 12545.135344353015,
-        "loaded_rpm_burst": 10902.481617715248,
-        "torque_cruise": 0.25407298261340466,
-        "torque_burst": 0.48973487953018585,
-        "copper_loss_cruise": 51.306106142470284,
-        "copper_loss_burst": 183.0551194465915,
-        "mech_power_cruise": 333.78164828013263,
-        "mech_power_burst": 559.1328611294363,
-        "efficiency_cruise": 83.52894101104421,
-        "efficiency_burst": 74.0769556345305,
-        "static_thrust_cruise_g": 2136.6851651877923,
-        "static_thrust_burst_g": 3013.7617011667967,
+        "loaded_rpm_cruise": 13161.130491842177,
+        "loaded_rpm_burst": 12134.471912693572,
+        "torque_cruise": 0.16569977126961175,
+        "torque_burst": 0.31298845684259996,
+        "copper_loss_cruise": 22.802713841097905,
+        "copper_loss_burst": 76.64245485480129,
+        "mech_power_cruise": 228.37245577397067,
+        "mech_power_burst": 397.7203561061578,
+        "efficiency_cruise": 85.72539631155055,
+        "efficiency_burst": 81.43332434606016,
+        "static_thrust_cruise_g": 1659.0572758140459,
+        "static_thrust_burst_g": 2401.50840621233,
         "winding_torque_req_nm": 0.021411337859765414,
         "tt_torque_margin": 3.736338220617686,
         "geared_spindle_torque_nm": 0.108,
         "single_motor_max_parallel_bays": 4,
         "cam_gear_ratio": 10.0,
-        "cam_stroke_mm": 6.2
+        "cam_stroke_mm": 6.2,
+        "flux_ring_thick_mm": 2.0,
+        "b_iron_t": 1.454,
+        "axial_pull_n": 166.6,
+        "rotor_deflection_mm": 0.182,
+        "centrifugal_per_mag_n": 120.4,
+        "hoop_stress_mpa": 10.01,
+        "hoop_safety_factor": 5.5,
+        "current_density_cruise_a_mm2": 36.9
       },
       "performance": {
         "motor_name": "AF-6212-VTOL",
@@ -2012,18 +2398,22 @@
         "b_airgap": 0.666566037735849,
         "r_line_to_line": 0.15835217945206878,
         "no_load_rpm": 14393.120786820504,
-        "loaded_rpm_cruise": 12545.135344353015,
-        "torque_cruise": 0.25407298261340466,
-        "copper_loss_cruise": 51.306106142470284,
-        "mech_power_cruise": 333.78164828013263,
-        "efficiency_cruise": 83.52894101104421,
-        "static_thrust_cruise_g": 2136.6851651877923,
-        "static_thrust_burst_g": 3013.7617011667967,
+        "loaded_rpm_cruise": 13161.130491842177,
+        "torque_cruise": 0.16569977126961175,
+        "copper_loss_cruise": 22.802713841097905,
+        "mech_power_cruise": 228.37245577397067,
+        "efficiency_cruise": 85.72539631155055,
+        "static_thrust_cruise_g": 1659.0572758140459,
+        "static_thrust_burst_g": 2401.50840621233,
         "copper_fill_factor": 0.3273844995253708,
         "enamel_fill_factor": 0.5884344918551585,
         "total_wire_length_m": 7.106017401406209,
         "winding_torque_req_nm": 0.021411337859765414,
-        "tt_torque_margin": 3.736338220617686
+        "tt_torque_margin": 3.736338220617686,
+        "b_iron_t": 1.454,
+        "axial_pull_n": 166.6,
+        "rotor_deflection_mm": 0.182,
+        "hoop_safety_factor": 5.5
       },
       "winding_jig_preset": {
         "motor_id": "AF-6212-VTOL",
@@ -2067,8 +2457,8 @@
         "winding_build": 1.4,
         "termination": "wye",
         "target_voltage": 14.8,
-        "cruise_current": 12.0,
-        "burst_current": 24.0,
+        "cruise_current": 8.0,
+        "burst_current": 15.0,
         "prop_diameter_in": 8.0,
         "k_w": 0.945,
         "active_inner_radius": 13.5,
@@ -2094,24 +2484,32 @@
         "kv": 1232.1564089478932,
         "kt": 0.007750068510918692,
         "no_load_rpm": 18235.91485242882,
-        "loaded_rpm_cruise": 14494.66816118995,
-        "loaded_rpm_burst": 10753.421469951076,
-        "torque_cruise": 0.08718827074783528,
-        "torque_burst": 0.1801890928788596,
-        "copper_loss_cruise": 36.43608876993232,
-        "copper_loss_burst": 145.74435507972927,
-        "mech_power_cruise": 132.34116677818847,
-        "mech_power_burst": 202.9101560165123,
-        "efficiency_cruise": 74.51642273546646,
-        "efficiency_burst": 57.12560698663071,
-        "static_thrust_cruise_g": 880.0378774916306,
-        "static_thrust_burst_g": 1170.1474268283932,
+        "loaded_rpm_cruise": 15741.750391602905,
+        "loaded_rpm_burst": 13559.35648838023,
+        "torque_cruise": 0.05618799670416051,
+        "torque_burst": 0.11043847628059135,
+        "copper_loss_cruise": 16.19381723108103,
+        "copper_loss_burst": 56.93138870301925,
+        "mech_power_cruise": 92.62435313433282,
+        "mech_power_burst": 156.81518073213175,
+        "efficiency_cruise": 78.2300279850784,
+        "efficiency_burst": 70.63746879825754,
+        "static_thrust_cruise_g": 693.7263393458991,
+        "static_thrust_burst_g": 985.4398652418279,
         "winding_torque_req_nm": 0.010810905692202354,
         "tt_torque_margin": 7.3999350542574875,
         "geared_spindle_torque_nm": 0.108,
         "single_motor_max_parallel_bays": 8,
         "cam_gear_ratio": 12.0,
-        "cam_stroke_mm": 4.0
+        "cam_stroke_mm": 4.0,
+        "flux_ring_thick_mm": 1.5,
+        "b_iron_t": 1.311,
+        "axial_pull_n": 81.1,
+        "rotor_deflection_mm": 0.056,
+        "centrifugal_per_mag_n": 52.1,
+        "hoop_stress_mpa": 8.61,
+        "hoop_safety_factor": 6.39,
+        "current_density_cruise_a_mm2": 49.3
       },
       "performance": {
         "motor_name": "AF-4408-QUAD",
@@ -2120,18 +2518,22 @@
         "b_airgap": 0.664271186440678,
         "r_line_to_line": 0.2530283942356411,
         "no_load_rpm": 18235.91485242882,
-        "loaded_rpm_cruise": 14494.66816118995,
-        "torque_cruise": 0.08718827074783528,
-        "copper_loss_cruise": 36.43608876993232,
-        "mech_power_cruise": 132.34116677818847,
-        "efficiency_cruise": 74.51642273546646,
-        "static_thrust_cruise_g": 880.0378774916306,
-        "static_thrust_burst_g": 1170.1474268283932,
+        "loaded_rpm_cruise": 15741.750391602905,
+        "torque_cruise": 0.05618799670416051,
+        "copper_loss_cruise": 16.19381723108103,
+        "mech_power_cruise": 92.62435313433282,
+        "efficiency_cruise": 78.2300279850784,
+        "static_thrust_cruise_g": 693.7263393458991,
+        "static_thrust_burst_g": 985.4398652418279,
         "copper_fill_factor": 0.30446758455859485,
         "enamel_fill_factor": 0.5472440774252976,
         "total_wire_length_m": 2.8386476566187318,
         "winding_torque_req_nm": 0.010810905692202354,
-        "tt_torque_margin": 7.3999350542574875
+        "tt_torque_margin": 7.3999350542574875,
+        "b_iron_t": 1.311,
+        "axial_pull_n": 81.1,
+        "rotor_deflection_mm": 0.056,
+        "hoop_safety_factor": 6.39
       },
       "winding_jig_preset": {
         "motor_id": "AF-4408-QUAD",
@@ -2177,13 +2579,13 @@
       "id": "af6212_kv_thrust",
       "title": "AF-6212-VTOL 6S performance",
       "pass": true,
-      "detail": "Kv = 648 RPM/V \u00b7 Burst = 3.01 kg (eff 83.5%)"
+      "detail": "Kv = 648 RPM/V \u00b7 Burst = 2.40 kg (eff 85.7%)"
     },
     {
       "id": "af4408_kv_thrust",
       "title": "AF-4408-QUAD 4S performance",
       "pass": true,
-      "detail": "Kv = 1232 RPM/V \u00b7 Burst = 1.17 kg (eff 74.5%)"
+      "detail": "Kv = 1232 RPM/V \u00b7 Burst = 0.99 kg (eff 78.2%)"
     },
     {
       "id": "single_motor_torque",
@@ -2207,7 +2609,13 @@
       "id": "motor_stl_single_shell",
       "title": "Complete Motor STLs single-shell & Z=0",
       "pass": true,
-      "detail": "24/24 STLs watertight (CF-PETG mounts, stators, rotors, prop hubs + M5 shafts, bearings, magnets, steel rings)"
+      "detail": "28/28 STLs watertight (14/motor: drop-in magnet cages, rib-stiffened bells, DIN 931 M5 hardware)"
+    },
+    {
+      "id": "motor_practicality_dfm",
+      "title": "Structural, Flux-Iron & Zero-Machining Audit",
+      "pass": true,
+      "detail": "Steel B_iron=1.45/1.31 T (<1.65) \u00b7 Rotor bend=0.18/0.06 mm \u00b7 Hoop SF=5.5x/6.4x"
     },
     {
       "id": "winder_stl_single_shell",

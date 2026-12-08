@@ -121,6 +121,14 @@ class WindingPlan:
     single_motor_max_parallel_bays: int
     cam_gear_ratio: float
     cam_stroke_mm: float
+    flux_ring_thick_mm: float = 2.0
+    b_iron_t: float = 1.45
+    axial_pull_n: float = 0.0
+    rotor_deflection_mm: float = 0.0
+    centrifugal_per_mag_n: float = 0.0
+    hoop_stress_mpa: float = 0.0
+    hoop_safety_factor: float = 0.0
+    current_density_cruise_a_mm2: float = 0.0
 
 
 @dataclass
@@ -145,6 +153,10 @@ class PerformanceEstimate:
     total_wire_length_m: float
     winding_torque_req_nm: float
     tt_torque_margin: float
+    b_iron_t: float = 1.45
+    axial_pull_n: float = 0.0
+    rotor_deflection_mm: float = 0.0
+    hoop_safety_factor: float = 0.0
 
 
 # ── Helper functions ──────────────────────────────────────────────────
@@ -305,6 +317,36 @@ def calculate_winding_plan(spec: MotorSpec) -> WindingPlan:
     cam_ratio = float(2 * turns_per_layer)  # 1 cam revolution = 1 full L->R + R->L (2 layers)
     cam_stroke = spec.bobbin_width
 
+    # Practicality & mechanical integrity checks (steel back-iron saturation, axial magnetic pull, centrifugal hoop)
+    is_vtol = spec.stator_od >= 60.0
+    mag_d_mm = 10.0 if is_vtol else 7.0
+    mag_pcd_mm = 22.5 if is_vtol else 16.5
+    flux_t_mm = 2.0 if is_vtol else 1.5
+    flux_radial_w_mm = 9.0 if is_vtol else 6.5  # Ø36xØ54x2.0 (VTOL) / Ø26xØ39x1.5 (QUAD) standard washers
+    back_t_mm = 3.0 if is_vtol else 2.4
+    min_hoop_w_mm = 3.38 if is_vtol else 2.18
+
+    a_mag_mm2 = math.pi * (mag_d_mm / 2.0) ** 2
+    b_iron_t = (b_g * a_mag_mm2 / 2.0) / (flux_t_mm * flux_radial_w_mm)
+
+    mu0 = 4.0 * math.pi * 1e-7
+    axial_pull_n = (b_g ** 2 / (2.0 * mu0)) * (spec.magnet_count * a_mag_mm2 * 1e-6)
+    # Effective bending thickness including internal radial stiffening ribs (height = back_t + flux_t)
+    t_eff_mm = (back_t_mm ** 3 + 0.30 * ((back_t_mm + flux_t_mm) ** 3 - back_t_mm ** 3)) ** (1.0 / 3.0)
+    span_m = (mag_pcd_mm - 6.5) * 1e-3
+    b_eff_m = 2.0 * math.pi * ((mag_pcd_mm + 6.5) / 2.0 * 1e-3) * 0.65
+    i_eff = b_eff_m * ((t_eff_mm * 1e-3) ** 3) / 12.0
+    rotor_defl_mm = (axial_pull_n * (span_m ** 3) / (3.0 * 4.5e9 * i_eff)) * 1000.0
+
+    m_mag_kg = 7500.0 * (a_mag_mm2 * 1e-6) * (spec.magnet_thickness * 1e-3)
+    omega_max = no_load_rpm * 2.0 * math.pi / 60.0
+    f_cent_n = m_mag_kg * (omega_max ** 2) * (mag_pcd_mm * 1e-3)
+    collar_h_mm = back_t_mm + flux_t_mm + (1.8 if is_vtol else 1.4)
+    t_hoop_n = spec.magnet_count * f_cent_n / (2.0 * math.pi)
+    hoop_stress_mpa = t_hoop_n / (min_hoop_w_mm * collar_h_mm)
+    hoop_sf = 55.0 / hoop_stress_mpa if hoop_stress_mpa > 0 else 99.0
+    j_cruise = spec.cruise_current / bare_area_mm2
+
     return WindingPlan(
         motor_name=spec.name,
         turns_per_layer=turns_per_layer,
@@ -340,6 +382,14 @@ def calculate_winding_plan(spec: MotorSpec) -> WindingPlan:
         single_motor_max_parallel_bays=max_bays,
         cam_gear_ratio=cam_ratio,
         cam_stroke_mm=cam_stroke,
+        flux_ring_thick_mm=flux_t_mm,
+        b_iron_t=round(b_iron_t, 3),
+        axial_pull_n=round(axial_pull_n, 1),
+        rotor_deflection_mm=round(rotor_defl_mm, 3),
+        centrifugal_per_mag_n=round(f_cent_n, 1),
+        hoop_stress_mpa=round(hoop_stress_mpa, 2),
+        hoop_safety_factor=round(hoop_sf, 2),
+        current_density_cruise_a_mm2=round(j_cruise, 1),
     )
 
 
@@ -363,6 +413,10 @@ def build_performance_estimate(spec: MotorSpec, plan: WindingPlan) -> Performanc
         total_wire_length_m=plan.total_wire_length_m,
         winding_torque_req_nm=plan.winding_torque_req_nm,
         tt_torque_margin=plan.tt_torque_margin,
+        b_iron_t=plan.b_iron_t,
+        axial_pull_n=plan.axial_pull_n,
+        rotor_deflection_mm=plan.rotor_deflection_mm,
+        hoop_safety_factor=plan.hoop_safety_factor,
     )
 
 
@@ -414,8 +468,8 @@ def make_af_6212_vtol() -> MotorSpec:
         winding_build=1.5,
         termination="wye",
         target_voltage=22.2,      # 6S LiPo nominal
-        cruise_current=18.0,
-        burst_current=34.0,
+        cruise_current=12.0,      # Thermal-safe cruise (~23 W Cu loss for air-cooled CF-PETG / PA6-CF)
+        burst_current=22.0,       # 10s peak burst (~77 W Cu loss -> 2.4 kg thrust)
         prop_diameter_in=12.0,
         k_w=0.945,
         active_inner_radius=17.5,
@@ -449,8 +503,8 @@ def make_af_4408_quad() -> MotorSpec:
         winding_build=1.4,
         termination="wye",
         target_voltage=14.8,      # 4S LiPo nominal
-        cruise_current=12.0,
-        burst_current=24.0,
+        cruise_current=8.0,       # Thermal-safe cruise (~16 W Cu loss)
+        burst_current=15.0,       # 10s peak burst (~57 W Cu loss -> 0.96 kg thrust)
         prop_diameter_in=8.0,
         k_w=0.945,
         active_inner_radius=13.5,

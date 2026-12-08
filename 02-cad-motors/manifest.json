@@ -3,45 +3,51 @@
     "params": {
       "stator_od_mm": 68.0,
       "stator_thickness_mm": 6.4,
-      "turret_height_mm": 11.4,
+      "turret_height_mm": 12.2,
       "bearing_spec": "2x 685ZZ (5x11x5mm)",
-      "shaft_spec": "M5 x 40 mm Stainless Hex Bolt + Double-D",
-      "magnets": "24x N52 10x4mm (12/side)"
+      "shaft_spec": "Off-the-shelf DIN 931 M5x45 Stainless Hex Bolt + DIN 439 M5 Jam Nut",
+      "flux_ring_spec": "Standard flat steel washer \u00d836x\u00d854x2.0 mm",
+      "magnets": "24x N52 \u00d810x4mm (12/side, drop-in 360-deg cage)"
     },
     "assembly_coords": {
-      "z_mount_top": 14.2,
+      "z_mount_top": 15.8,
       "z_shaft": 6.05,
       "z_rotor_bot": 6.0,
-      "z_flux_bot": 8.25,
-      "z_mag_bot": 9.5,
-      "z_stator": 14.25,
-      "z_brg_bot": 14.25,
-      "z_spacer": 19.3,
-      "spacer_h": 1.3,
-      "z_brg_top": 20.65,
-      "z_turret_top": 25.65,
-      "z_coils": 14.55,
-      "z_mag_top": 21.4,
-      "z_flux_top": 25.45,
-      "z_rotor_top_floor": 26.7,
-      "z_rotor_top": 28.9,
-      "z_prop_hub": 28.95,
+      "z_flux_bot": 9.05,
+      "z_ret_bot": 11.1,
+      "z_mag_bot": 11.1,
+      "z_stator": 15.85,
+      "z_brg_bot": 15.85,
+      "z_spacer": 20.95,
+      "spacer_h": 2.0,
+      "z_brg_top": 23.0,
+      "z_turret_top": 28.05,
+      "z_coils": 16.15,
+      "z_mag_top": 23.0,
+      "z_ret_top": 25.2,
+      "z_flux_top": 27.05,
+      "z_rotor_top_floor": 29.1,
+      "z_rotor_top": 32.1,
+      "z_jam_nut": 30.35,
+      "z_prop_hub": 32.15,
       "prop_hub_h": 6.5,
-      "z_prop_nut": 35.55,
+      "z_prop_nut": 38.75,
+      "rotor_collar_h": 6.8,
       "magnet_pcd_r": 22.5,
       "magnet_count": 12,
+      "magnet_dia": 10.0,
+      "magnet_t": 4.0,
       "mount_lug_pcd": 78.0,
       "stator_od": 68.0,
-      "rotor_od": 68.0,
-      "turret_height": 11.4,
-      "rotor_lip_h": 6.6,
+      "rotor_od": 62.0,
+      "turret_height": 12.2,
       "wire_dia": 1.1
     },
     "parts": {
       "af6212_mount_base.stl": {
         "file": "stl/af6212_mount_base.stl",
         "triangles": 5784,
-        "volume_mm3": 7150.81,
+        "volume_mm3": 7351.79,
         "shells": 1,
         "bbox": [
           -41.2,
@@ -49,13 +55,13 @@
           0.0,
           41.8431,
           30.2684,
-          14.2
+          15.8
         ]
       },
       "af6212_stator_carrier.stl": {
         "file": "stl/af6212_stator_carrier.stl",
-        "triangles": 3586,
-        "volume_mm3": 11602.14,
+        "triangles": 3644,
+        "volume_mm3": 9479.91,
         "shells": 1,
         "bbox": [
           -34.0,
@@ -63,13 +69,13 @@
           0.0,
           40.6442,
           34.0,
-          11.4
+          12.2
         ]
       },
       "af6212_bearing_spacer.stl": {
         "file": "stl/af6212_bearing_spacer.stl",
         "triangles": 512,
-        "volume_mm3": 28.26,
+        "volume_mm3": 43.47,
         "shells": 1,
         "bbox": [
           -3.7,
@@ -77,41 +83,55 @@
           0.0,
           3.7,
           3.7,
-          1.3
+          2.0
         ]
       },
       "af6212_rotor_bottom.stl": {
         "file": "stl/af6212_rotor_bottom.stl",
-        "triangles": 5856,
-        "volume_mm3": 11538.5,
+        "triangles": 3262,
+        "volume_mm3": 11583.15,
         "shells": 1,
         "bbox": [
-          -34.0,
-          -34.0,
+          -31.0,
+          -31.0,
           0.0,
-          34.0,
-          34.0,
-          8.2
+          31.0,
+          31.0,
+          9.8
         ]
       },
       "af6212_rotor_top.stl": {
         "file": "stl/af6212_rotor_top.stl",
-        "triangles": 6712,
-        "volume_mm3": 11374.53,
+        "triangles": 3992,
+        "volume_mm3": 11138.52,
         "shells": 1,
         "bbox": [
-          -34.0,
-          -34.0,
+          -31.0,
+          -31.0,
           0.0,
-          34.0,
-          34.0,
-          6.6
+          31.0,
+          31.0,
+          6.83
+        ]
+      },
+      "af6212_magnet_retainer.stl": {
+        "file": "stl/af6212_magnet_retainer.stl",
+        "triangles": 3704,
+        "volume_mm3": 1290.76,
+        "shells": 1,
+        "bbox": [
+          -28.5,
+          -28.9642,
+          0.0,
+          28.9642,
+          28.5,
+          1.8
         ]
       },
       "af6212_prop_hub.stl": {
         "file": "stl/af6212_prop_hub.stl",
-        "triangles": 2392,
-        "volume_mm3": 1100.06,
+        "triangles": 2526,
+        "volume_mm3": 1017.68,
         "shells": 1,
         "bbox": [
           -11.5,
@@ -124,29 +144,29 @@
       },
       "af6212_flux_ring.stl": {
         "file": "stl/af6212_flux_ring.stl",
-        "triangles": 2048,
-        "volume_mm3": 1958.29,
+        "triangles": 512,
+        "volume_mm3": 2540.6,
         "shells": 1,
         "bbox": [
-          -28.3,
-          -28.3,
+          -27.0,
+          -27.0,
           0.0,
-          28.3,
-          28.3,
-          1.2
+          27.0,
+          27.0,
+          2.0
         ]
       },
       "af6212_winding_coil_pack.stl": {
         "file": "stl/af6212_winding_coil_pack.stl",
-        "triangles": 1606,
-        "volume_mm3": 2986.6,
+        "triangles": 2366,
+        "volume_mm3": 3753.93,
         "shells": 1,
         "bbox": [
           -35.8,
-          -27.9794,
+          -29.11,
           0.0,
-          27.7409,
-          27.9794,
+          29.0656,
+          29.11,
           5.6
         ]
       },
@@ -180,8 +200,8 @@
       },
       "af6212_hw_shaft_m5.stl": {
         "file": "stl/af6212_hw_shaft_m5.stl",
-        "triangles": 674,
-        "volume_mm3": 883.54,
+        "triangles": 276,
+        "volume_mm3": 1003.95,
         "shells": 1,
         "bbox": [
           -4.6188,
@@ -189,7 +209,21 @@
           0.0,
           4.6188,
           4.0,
-          40.0
+          45.0
+        ]
+      },
+      "af6212_hw_jam_nut_m5.stl": {
+        "file": "stl/af6212_hw_jam_nut_m5.stl",
+        "triangles": 280,
+        "volume_mm3": 106.09,
+        "shells": 1,
+        "bbox": [
+          -4.6188,
+          -4.0,
+          0.0,
+          4.6188,
+          4.0,
+          3.1
         ]
       },
       "af6212_hw_prop_nut.stl": {
@@ -212,45 +246,51 @@
     "params": {
       "stator_od_mm": 48.0,
       "stator_thickness_mm": 4.5,
-      "turret_height_mm": 9.0,
+      "turret_height_mm": 9.2,
       "bearing_spec": "2x MR105ZZ (5x10x4mm)",
-      "shaft_spec": "M5 x 33.5 mm Stainless Hex Bolt + Double-D",
-      "magnets": "24x N52 7x3mm (12/side)"
+      "shaft_spec": "Off-the-shelf DIN 931 M5x35 Stainless Hex Bolt + DIN 439 M5 Jam Nut",
+      "flux_ring_spec": "Standard flat steel washer \u00d826x\u00d839x1.5 mm",
+      "magnets": "24x N52 \u00d87x3mm (12/side, drop-in 360-deg cage)"
     },
     "assembly_coords": {
-      "z_mount_top": 12.3,
+      "z_mount_top": 13.0,
       "z_shaft": 5.45,
       "z_rotor_bot": 5.4,
-      "z_flux_bot": 7.45,
-      "z_mag_bot": 8.7,
-      "z_stator": 12.35,
-      "z_brg_bot": 12.35,
-      "z_spacer": 16.4,
-      "spacer_h": 0.9,
-      "z_brg_top": 17.35,
-      "z_turret_top": 21.35,
-      "z_coils": 12.65,
-      "z_mag_top": 17.5,
-      "z_flux_top": 20.55,
-      "z_rotor_top_floor": 21.8,
-      "z_rotor_top": 23.8,
-      "z_prop_hub": 23.85,
+      "z_flux_bot": 7.85,
+      "z_ret_bot": 9.4,
+      "z_mag_bot": 9.4,
+      "z_stator": 13.05,
+      "z_brg_bot": 13.05,
+      "z_spacer": 17.15,
+      "spacer_h": 1.0,
+      "z_brg_top": 18.2,
+      "z_turret_top": 22.25,
+      "z_coils": 13.35,
+      "z_mag_top": 18.2,
+      "z_ret_top": 19.8,
+      "z_flux_top": 21.25,
+      "z_rotor_top_floor": 22.8,
+      "z_rotor_top": 25.2,
+      "z_jam_nut": 23.75,
+      "z_prop_hub": 25.25,
       "prop_hub_h": 5.5,
-      "z_prop_nut": 29.45,
+      "z_prop_nut": 30.85,
+      "rotor_collar_h": 5.3,
       "magnet_pcd_r": 16.5,
       "magnet_count": 12,
+      "magnet_dia": 7.0,
+      "magnet_t": 3.0,
       "mount_lug_pcd": 57.6,
       "stator_od": 48.0,
-      "rotor_od": 48.0,
-      "turret_height": 9.0,
-      "rotor_lip_h": 5.3,
+      "rotor_od": 46.0,
+      "turret_height": 9.2,
       "wire_dia": 0.95
     },
     "parts": {
       "af4408_mount_base.stl": {
         "file": "stl/af4408_mount_base.stl",
         "triangles": 4052,
-        "volume_mm3": 4077.89,
+        "volume_mm3": 4146.85,
         "shells": 1,
         "bbox": [
           -31.2,
@@ -258,13 +298,13 @@
           0.0,
           31.8586,
           23.312,
-          12.3
+          13.0
         ]
       },
       "af4408_stator_carrier.stl": {
         "file": "stl/af4408_stator_carrier.stl",
-        "triangles": 3464,
-        "volume_mm3": 4882.28,
+        "triangles": 3554,
+        "volume_mm3": 4113.66,
         "shells": 1,
         "bbox": [
           -25.6619,
@@ -272,13 +312,13 @@
           0.0,
           30.6597,
           24.0,
-          9.0
+          9.2
         ]
       },
       "af4408_bearing_spacer.stl": {
         "file": "stl/af4408_bearing_spacer.stl",
         "triangles": 512,
-        "volume_mm3": 19.56,
+        "volume_mm3": 21.74,
         "shells": 1,
         "bbox": [
           -3.7,
@@ -286,41 +326,55 @@
           0.0,
           3.7,
           3.7,
-          0.9
+          1.0
         ]
       },
       "af4408_rotor_bottom.stl": {
         "file": "stl/af4408_rotor_bottom.stl",
-        "triangles": 5838,
-        "volume_mm3": 5275.38,
+        "triangles": 3170,
+        "volume_mm3": 5266.56,
         "shells": 1,
         "bbox": [
-          -24.0,
-          -24.0,
+          -23.0,
+          -23.0,
           0.0,
-          24.0,
-          24.0,
-          6.9
+          23.0,
+          23.0,
+          7.6
         ]
       },
       "af4408_rotor_top.stl": {
         "file": "stl/af4408_rotor_top.stl",
-        "triangles": 6812,
-        "volume_mm3": 5155.21,
+        "triangles": 3760,
+        "volume_mm3": 4945.73,
         "shells": 1,
         "bbox": [
-          -24.0,
-          -24.0,
+          -23.0,
+          -23.0,
           0.0,
-          24.0,
-          24.0,
-          5.3
+          23.0,
+          23.0,
+          5.33
+        ]
+      },
+      "af4408_magnet_retainer.stl": {
+        "file": "stl/af4408_magnet_retainer.stl",
+        "triangles": 3704,
+        "volume_mm3": 551.94,
+        "shells": 1,
+        "bbox": [
+          -20.6,
+          -21.2298,
+          0.0,
+          21.2298,
+          20.6,
+          1.4
         ]
       },
       "af4408_prop_hub.stl": {
         "file": "stl/af4408_prop_hub.stl",
-        "triangles": 2192,
-        "volume_mm3": 703.93,
+        "triangles": 2346,
+        "volume_mm3": 626.93,
         "shells": 1,
         "bbox": [
           -9.5,
@@ -333,29 +387,29 @@
       },
       "af4408_flux_ring.stl": {
         "file": "stl/af4408_flux_ring.stl",
-        "triangles": 2112,
-        "volume_mm3": 1061.66,
+        "triangles": 512,
+        "volume_mm3": 993.89,
         "shells": 1,
         "bbox": [
-          -20.8,
-          -20.8,
+          -19.5,
+          -19.5,
           0.0,
-          20.8,
-          20.8,
-          1.2
+          19.5,
+          19.5,
+          1.5
         ]
       },
       "af4408_winding_coil_pack.stl": {
         "file": "stl/af4408_winding_coil_pack.stl",
-        "triangles": 1658,
-        "volume_mm3": 1039.66,
+        "triangles": 2406,
+        "volume_mm3": 1222.84,
         "shells": 1,
         "bbox": [
           -25.8,
-          -19.9853,
+          -20.3371,
           0.0,
-          19.815,
-          19.9853,
+          20.3061,
+          20.3371,
           3.7
         ]
       },
@@ -389,8 +443,8 @@
       },
       "af4408_hw_shaft_m5.stl": {
         "file": "stl/af4408_hw_shaft_m5.stl",
-        "triangles": 704,
-        "volume_mm3": 759.53,
+        "triangles": 276,
+        "volume_mm3": 807.92,
         "shells": 1,
         "bbox": [
           -4.6188,
@@ -398,7 +452,21 @@
           0.0,
           4.6188,
           4.0,
-          33.5
+          35.0
+        ]
+      },
+      "af4408_hw_jam_nut_m5.stl": {
+        "file": "stl/af4408_hw_jam_nut_m5.stl",
+        "triangles": 280,
+        "volume_mm3": 92.4,
+        "shells": 1,
+        "bbox": [
+          -4.6188,
+          -4.0,
+          0.0,
+          4.6188,
+          4.0,
+          2.7
         ]
       },
       "af4408_hw_prop_nut.stl": {

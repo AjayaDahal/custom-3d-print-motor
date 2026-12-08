@@ -47,6 +47,7 @@ def _part(
     bbox_dims: list[float],
     note: str,
     kind: str = "printed",
+    instanced_ring: dict | None = None,
 ) -> dict:
     mat_l = material.lower()
     if kind == "hardware" and "proxy" in mat_l:
@@ -61,8 +62,10 @@ def _part(
         density = 2.70
     else:
         density = 1.27
-    mass = round(vol_cm3 * density, 1)
-    return {
+    count = int(instanced_ring["count"]) if instanced_ring else 1
+    total_vol_cm3 = vol_cm3 * count
+    mass = round(total_vol_cm3 * density, 1)
+    out = {
         "name": name,
         "label": label,
         "assembly": assembly,
@@ -76,11 +79,14 @@ def _part(
         "explode": explode,
         "color": color,
         "mass_g": mass,
-        "volume_cm3": round(vol_cm3, 2),
-        "triangles": tris,
+        "volume_cm3": round(total_vol_cm3, 2),
+        "triangles": tris * count,
         "bbox_mm": bbox_dims,
         "note": note,
     }
+    if instanced_ring:
+        out["instanced_ring"] = instanced_ring
+    return out
 
 
 def _collect_meta(cad_motors: dict, cad_winder: dict) -> dict[str, dict]:
@@ -111,6 +117,7 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         color: str,
         note: str,
         kind: str = "printed",
+        instanced_ring: dict | None = None,
     ) -> None:
         m = meta.get(fname, {})
         vol_cm3 = float(m.get("volume_mm3", 5000.0)) / 1000.0
@@ -121,6 +128,7 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
             _part(
                 name, label, assembly, material, group, stage, fname,
                 pos, rot, explode, color, vol_cm3, tris, dims, note, kind=kind,
+                instanced_ring=instanced_ring,
             )
         )
 
@@ -138,9 +146,11 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
             "cy": 0.0,
             "s": 1.0,
             "brg": "685ZZ (5x11x5 mm)",
-            "mag": "N52 Ø10x4 mm (12/side)",
-            "shaft": "M5x40 Stainless Hex + Double-D",
-            "coil": "9x air-core coils (10t bifilar AWG 25, Wye + 3-phase stubs)",
+            "mag": "N52 Ø10x4 mm (12/side, alternating N-S)",
+            "flux": "Standard flat steel washer Ø36xØ54x2.0 mm (B_iron 1.45 T, zero saturation)",
+            "shaft": "Off-the-shelf DIN 931 M5x45 Stainless Hex Bolt (zero machining!)",
+            "spacer": "2.0 mm preload sleeve (use 2x standard M5x8x1.0 mm steel washers for flight)",
+            "coil": "9x air-core coils (10t bifilar AWG 25, Wye + 3-phase stubs, winder-matched)",
             "mount": "CF-PETG spider mount (19x19 / 25x25 M3 + 3 standoffs + wire saddle)",
             "gap": "0.75 mm",
         },
@@ -153,9 +163,11 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
             "cy": 0.0,
             "s": 0.8,
             "brg": "MR105ZZ (5x10x4 mm)",
-            "mag": "N52 Ø7x3 mm (12/side)",
-            "shaft": "M5x33.5 Stainless Hex + Double-D",
-            "coil": "9x air-core coils (12t AWG 25, Wye + 3-phase stubs)",
+            "mag": "N52 Ø7x3 mm (12/side, alternating N-S)",
+            "flux": "Standard flat steel washer Ø26xØ39x1.5 mm (B_iron 1.31 T, zero saturation)",
+            "shaft": "Off-the-shelf DIN 931 M5x35 Stainless Hex Bolt (zero machining!)",
+            "spacer": "1.0 mm preload sleeve (use 1x standard M5x8x1.0 mm steel shim washer for flight)",
+            "coil": "9x air-core coils (12t AWG 25, Wye + 3-phase stubs, winder-matched)",
             "mount": "CF-PETG spider mount (16x16 M3 + 3 standoffs + wire saddle)",
             "gap": "0.65 mm",
         },
@@ -171,41 +183,73 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         e = lambda dz: [0.0, 0.0, round(dz * s, 1)]
 
         add(P, f"{p}_mount_base", "Standoff Frame Mount", asm, "CF-PETG", grp, afs,
-            f"{p}_mount_base.stl", [cx, cy, 0.0], [0, 0, 0], e(-58), "#334155", md["mount"])
-        add(P, f"{p}_hw_shaft_m5", "M5 Hex Bolt Shaft", asm, "Stainless Steel", grp, afs,
-            f"{p}_hw_shaft_m5.stl", [cx, cy, c["z_shaft"]], [0, 0, 0], e(-40), "#e2e8f0",
-            f"{md['shaft']} locking bottom hex socket & top double-D", kind="hardware")
-        add(P, f"{p}_rotor_bottom", "Bottom Rotor Cup", asm, "CF-PETG", grp, afs,
-            f"{p}_rotor_bottom.stl", [cx, cy, c["z_rotor_bot"]], [0, 0, 0], e(-31), "#475569",
-            f"Vented lower rotor bell + M5 hex socket + 12x {md['mag']} pockets")
-        add(P, f"{p}_flux_ring_bottom", "Bottom Flux-Return Ring", asm, "Mild Steel", grp, afs,
-            f"{p}_flux_ring.stl", [cx, cy, c["z_flux_bot"]], [0, 0, 0], e(-21), "#94a3b8",
-            "Laser-cut 1.2 mm steel back-iron ring boosting airgap flux & indexing magnets", kind="hardware")
+            f"{p}_mount_base.stl", [cx, cy, 0.0], [0, 0, 0], e(-76), "#334155", md["mount"])
+        add(P, f"{p}_hw_shaft_m5", "DIN 931 M5 Hex Bolt Shaft", asm, "Stainless Steel", grp, afs,
+            f"{p}_hw_shaft_m5.stl", [cx, cy, c["z_shaft"]], [0, 0, 0], e(-58), "#e2e8f0",
+            md["shaft"], kind="hardware")
+        add(P, f"{p}_rotor_bottom", "Bottom Rotor Cup (Rib-Stiffened)", asm, "CF-PETG", grp, afs,
+            f"{p}_rotor_bottom.stl", [cx, cy, c["z_rotor_bot"]], [0, 0, 0], e(-48), "#475569",
+            "Open-top drop-in vented rotor bell + internal stiffening ribs + 45-deg M5 hex socket")
+        add(P, f"{p}_flux_ring_bottom", "Bottom Steel Flux Washer", asm, "Mild Steel", grp, afs,
+            f"{p}_flux_ring.stl", [cx, cy, c["z_flux_bot"]], [0, 0, 0], e(-36), "#94a3b8",
+            md["flux"], kind="hardware")
+        add(P, f"{p}_magnet_retainer_bottom", "Bottom 12-Magnet Indexing Cage", asm, "CF-PETG", grp, afs,
+            f"{p}_magnet_retainer.stl", [cx, cy, c["z_ret_bot"]], [0, 0, 0], e(-26), "#0ea5e9",
+            "Drop-in 360-deg printed magnet separator cage preventing N-S magnets slamming during epoxying")
+        add(P, f"{p}_hw_magnets_bot", "12x N52 Neodymium Magnets (Bottom)", asm, "Neodymium N52 (Ni)", grp, afs,
+            f"{p}_hw_magnet_n52.stl", [cx, cy, c["z_mag_bot"]], [0, 0, 0], e(-15), "#e0f2fe",
+            f"12x {md['mag']} — Red=North, Blue=South poles exposed 55% in airgap for cooling & inspection",
+            kind="hardware",
+            instanced_ring={
+                "count": c["magnet_count"],
+                "pcd_r": c["magnet_pcd_r"],
+                "mag_dia": c["magnet_dia"],
+                "mag_t": c["magnet_t"],
+                "is_top": False,
+            })
         add(P, f"{p}_hw_bearing_bottom", f"Lower Bearing ({md['brg'].split()[0]})", asm, "Chrome Steel", grp, afs,
             f"{p}_hw_bearing.stl", [cx, cy, c["z_brg_bot"]], [0, 0, 0], e(-6), "#cbd5e1",
-            f"Lower {md['brg']} shielded ball bearing seated in stator turret", kind="hardware")
+            f"Lower {md['brg']} shielded ball bearing seated in 45-deg chamfered stator turret", kind="hardware")
         add(P, f"{p}_stator_carrier", "9N Coreless Stator Carrier", asm, "CF-PETG", grp, afs,
             f"{p}_stator_carrier.stl", [cx, cy, c["z_stator"]], [0, 0, 0], [0, 0, 0], "#3b82f6",
-            f"9-pocket stator + dual {md['brg'].split()[0]} turret + 180 deg wire slot + Wye channel")
+            f"9-pocket stator + dual {md['brg'].split()[0]} turret + 180 deg wire slot (PA6-CF recommended for high-power flight)")
         add(P, f"{p}_winding_coil_pack", "9-Coil Copper Pack + Leads", asm, "Copper (Enamel)", grp, afs,
             f"{p}_winding_coil_pack.stl", [cx, cy, c["z_coils"]], [0, 0, 0], e(11), "#d97724", md["coil"])
-        add(P, f"{p}_bearing_spacer", "Inner-Race Preload Spacer", asm, "CF-PETG", grp, afs,
-            f"{p}_bearing_spacer.stl", [cx, cy, c["z_spacer"]], [0, 0, 0], e(18), "#38bdf8",
-            "Precision inner-race compression sleeve isolating ball races from axial clamp load")
+        add(P, f"{p}_bearing_spacer", "Inner-Race Steel Shim Spacer", asm, "Mild Steel", grp, afs,
+            f"{p}_bearing_spacer.stl", [cx, cy, c["z_spacer"]], [0, 0, 0], e(19), "#38bdf8",
+            md["spacer"], kind="hardware")
         add(P, f"{p}_hw_bearing_top", f"Upper Bearing ({md['brg'].split()[0]})", asm, "Chrome Steel", grp, afs,
-            f"{p}_hw_bearing.stl", [cx, cy, c["z_brg_top"]], [0, 0, 0], e(26), "#cbd5e1",
+            f"{p}_hw_bearing.stl", [cx, cy, c["z_brg_top"]], [0, 0, 0], e(27), "#cbd5e1",
             f"Upper {md['brg']} shielded ball bearing seated in top turret pocket", kind="hardware")
-        add(P, f"{p}_flux_ring_top", "Top Flux-Return Ring", asm, "Mild Steel", grp, afs,
-            f"{p}_flux_ring.stl", [cx, cy, c["z_flux_top"]], [0, 0, 0], e(44), "#94a3b8",
-            "Upper 1.2 mm steel flux-return ring closing dual-rotor magnetic circuit", kind="hardware")
-        add(P, f"{p}_rotor_top", "Top Rotor Cup", asm, "CF-PETG", grp, afs,
-            f"{p}_rotor_top.stl", [cx, cy, c["z_rotor_top"]], [180, 0, 0], e(55), "#475569",
-            f"Vented upper bell with double-D anti-slip bore + {md['gap']} airgap")
+        add(P, f"{p}_hw_magnets_top", "12x N52 Neodymium Magnets (Top)", asm, "Neodymium N52 (Ni)", grp, afs,
+            f"{p}_hw_magnet_n52.stl", [cx, cy, c["z_mag_top"]], [0, 0, 0], e(38), "#e0f2fe",
+            f"12x {md['mag']} facing opposite poles across {md['gap']} airgap (Red=N, Blue=S)",
+            kind="hardware",
+            instanced_ring={
+                "count": c["magnet_count"],
+                "pcd_r": c["magnet_pcd_r"],
+                "mag_dia": c["magnet_dia"],
+                "mag_t": c["magnet_t"],
+                "is_top": True,
+            })
+        add(P, f"{p}_magnet_retainer_top", "Top 12-Magnet Indexing Cage", asm, "CF-PETG", grp, afs,
+            f"{p}_magnet_retainer.stl", [cx, cy, round(c["z_mag_top"] + c["magnet_t"], 3)], [180, 0, 0], e(49), "#0ea5e9",
+            "Upper drop-in 360-deg magnet separator cage keyed into top rotor hoop")
+        add(P, f"{p}_flux_ring_top", "Top Steel Flux Washer", asm, "Mild Steel", grp, afs,
+            f"{p}_flux_ring.stl", [cx, cy, c["z_flux_top"]], [0, 0, 0], e(59), "#94a3b8",
+            md["flux"], kind="hardware")
+        add(P, f"{p}_rotor_top", "Top Rotor Cup (Hex Jam-Nut Lock)", asm, "CF-PETG", grp, afs,
+            f"{p}_rotor_top.stl", [cx, cy, c["z_rotor_top"]], [180, 0, 0], e(71), "#475569",
+            f"Rib-stiffened upper bell with embedded M5 hex jam-nut socket + {md['gap']} airgap")
+        add(P, f"{p}_hw_jam_nut_m5", "DIN 439 M5 Hex Jam Nut", asm, "Stainless Steel", grp, afs,
+            f"{p}_hw_jam_nut_m5.stl", [cx, cy, c["z_jam_nut"]], [0, 0, 0], e(82), "#facc15",
+            "Off-the-shelf M5 hex jam nut captured between top rotor & prop hub (positive hex drive, independent of prop nut)",
+            kind="hardware")
         add(P, f"{p}_prop_hub", "Cooling Prop Hub", asm, "CF-PETG", grp, afs,
-            f"{p}_prop_hub.stl", [cx, cy, c["z_prop_hub"]], [0, 0, 0], e(68), "#64748b",
-            "6-blade impeller flange + stepped prop centering spigot + double-D lock")
+            f"{p}_prop_hub.stl", [cx, cy, c["z_prop_hub"]], [0, 0, 0], e(92), "#64748b",
+            "6-blade impeller flange + underside M5 hex drive socket + stepped prop centering spigot")
         add(P, f"{p}_hw_prop_nut", "M5 Spinner Prop Locknut", asm, "Anodized Aluminum", grp, afs,
-            f"{p}_hw_prop_nut.stl", [cx, cy, c["z_prop_nut"]], [0, 0, 0], e(80), "#f97316",
+            f"{p}_hw_prop_nut.stl", [cx, cy, c["z_prop_nut"]], [0, 0, 0], e(104), "#f97316",
             "Flanged 8 mm hex M5 prop clamping nut + aerodynamic spinner cap", kind="hardware")
 
     # ── 1-Motor Geared V-Groove Barrel-Cam Winder (OX = +75, Z = 48) ──
@@ -352,8 +396,25 @@ def _build_checks(motors: dict, cad_motors: dict, cad_winder: dict) -> list[dict
         {
             "id": "motor_stl_single_shell",
             "title": "Complete Motor STLs single-shell & Z=0",
-            "pass": m_single and len(m_parts) == 24,
-            "detail": f"{len(m_parts)}/24 STLs watertight (CF-PETG mounts, stators, rotors, prop hubs + M5 shafts, bearings, magnets, steel rings)",
+            "pass": m_single and len(m_parts) == 28,
+            "detail": f"{len(m_parts)}/28 STLs watertight (14/motor: drop-in magnet cages, rib-stiffened bells, DIN 931 M5 hardware)",
+        },
+        {
+            "id": "motor_practicality_dfm",
+            "title": "Structural, Flux-Iron & Zero-Machining Audit",
+            "pass": (
+                vp.get("b_iron_t", 9) < 1.65
+                and qp.get("b_iron_t", 9) < 1.65
+                and vp.get("rotor_deflection_mm", 9) < 0.25
+                and qp.get("rotor_deflection_mm", 9) < 0.20
+                and vp.get("hoop_safety_factor", 0) >= 5.0
+                and qp.get("hoop_safety_factor", 0) >= 5.0
+            ),
+            "detail": (
+                f"Steel B_iron={vp.get('b_iron_t',0):.2f}/{qp.get('b_iron_t',0):.2f} T (<1.65) · "
+                f"Rotor bend={vp.get('rotor_deflection_mm',0):.2f}/{qp.get('rotor_deflection_mm',0):.2f} mm · "
+                f"Hoop SF={vp.get('hoop_safety_factor',0):.1f}x/{qp.get('hoop_safety_factor',0):.1f}x"
+            ),
         },
         {
             "id": "winder_stl_single_shell",
@@ -469,9 +530,9 @@ def main() -> None:
         "motor_assemblies": motor_assemblies,
         "parts": parts,
         "callouts": [
-            {"part": "af6212_hw_prop_nut", "text": "AF-6212 Complete (M5 Shaft + Dual 685ZZ)"},
-            {"part": "af6212_stator_carrier", "text": "9N Stator + Dual-Bearing Turret"},
-            {"part": "af4408_hw_prop_nut", "text": "AF-4408 Complete Quad (MR105ZZ)"},
+            {"part": "af6212_hw_prop_nut", "text": "AF-6212 Complete (DIN 931 M5 + Jam Nut)"},
+            {"part": "af6212_hw_magnets_top", "text": "24x N52 Magnets (Red=N / Blue=S)"},
+            {"part": "af4408_hw_prop_nut", "text": "AF-4408 Quad (MR105ZZ + 24x N52)"},
             {"part": "winder_tt_master", "text": "Sole Yellow TT Motor (1 Total)"},
             {"part": "winder_gear_bay_1", "text": "24T Geared Bay #1 (1.5:1)"},
             {"part": "winder_cam_gear_c2", "text": "40T V-Groove Barrel Cam"},
