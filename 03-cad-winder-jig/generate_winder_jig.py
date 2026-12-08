@@ -163,6 +163,45 @@ def _dovetail_tenon(cx: float, y_edge: float, direction: float = 1.0, clearance:
     )
 
 
+def _petg_d_bore(height: float) -> Manifold:
+    """Matching double-flat bore for 6.0x5.2mm PETG D-shafts (`0.15 mm` running clearance)."""
+    bore_cyl = _cyl(3.15, height + 1.0).translate([0.0, 0.0, -0.5])
+    flat_clip = _box(5.5, 7.0, height + 1.0, 0.0, 0.0, height / 2.0)  # X_stl->-Z_world matches shaft +/-2.6mm flats!
+    return bore_cyl ^ flat_clip
+
+
+def _petg_d_shaft(length_x: float, groove_x: float | None = None, flange_len: float = 2.0) -> Manifold:
+    """
+    Horizontal-fiber 3D-printable PETG D-shaft (`Ø6.0 mm`, `5.2 mm` across +/-Z flats)
+    printed flat on Z = 0 along +X (zero supports, maximum lengthwise filament strength!).
+      - Integral thrust flange collar at X = 0 .. flange_len
+      - Optional snap-on C-clip groove near far end
+    """
+    cyl_x = _cyl(3.0, length_x).rotate([0.0, 90.0, 0.0])
+    flat_body = _box(length_x + 0.4, 7.0, 5.2, length_x / 2.0, 0.0, 0.0)
+    shaft = cyl_x ^ flat_body
+
+    # Integral flange collar clipped flat at Z = +/-2.6 so bottom sits 100% flat on bed!
+    flange = (_cyl(4.4, flange_len).rotate([0.0, 90.0, 0.0])) ^ _box(
+        flange_len + 0.4, 10.0, 5.2, flange_len / 2.0, 0.0, 0.0
+    )
+    solid = shaft + flange
+
+    if groove_x is not None:
+        cut_outer = _cyl(3.6, 1.6).rotate([0.0, 90.0, 0.0]).translate([groove_x, 0.0, 0.0])
+        keep_core = _cyl(2.2, 2.0).rotate([0.0, 90.0, 0.0]).translate([groove_x - 0.2, 0.0, 0.0])
+        solid = solid - (cut_outer - keep_core)
+    return solid
+
+
+def build_petg_cclip() -> Manifold:
+    """Snap-on 3D-printed PETG retaining C-clip (grips Ø4.4 mm shaft groove, 1.4 mm thick)."""
+    outer = _cyl(5.2, 1.4)
+    inner = _cyl(2.25, 2.0).translate([0.0, 0.0, -0.3])
+    slot = _box(6.0, 3.6, 2.0, 3.0, 0.0, 0.7)
+    return outer - inner - slot
+
+
 def _spur_gear(
     teeth: int,
     module: float,
@@ -175,7 +214,7 @@ def _spur_gear(
     """
     Backlash-cleared FDM spur gear (`r_a = r_p + 0.72*m`, `r_d = r_p - 1.25*m`,
     narrowed tooth width `0.26*pitch_ang` root -> `0.115*pitch_ang` tip).
-    Zero solid interference across all 360 degrees when meshed at exact center distance!
+    Uses matching double-flat bore for PETG D-shafts (or Yellow TT shaft when `tt_flat_bore=True`).
     """
     r_p = 0.5 * teeth * module
     r_a = r_p + 0.72 * module
@@ -206,7 +245,7 @@ def _spur_gear(
         flat_clip = _box(7.0, 3.9, total_h + 1.0, 0.0, 0.0, total_h / 2.0)
         solid = solid - (bore_cyl ^ flat_clip)
     else:
-        solid = solid - _cyl(bore_r, total_h + 1.0).translate([0.0, 0.0, -0.5])
+        solid = solid - _petg_d_bore(total_h)
     return solid
 
 
@@ -266,7 +305,8 @@ def _barrel_vgroove_cam(
     return Manifold(mesh)
 
 
-def _bearing_tower(x_center: float, y_center: float, bore_r: float = 5.6, z_center: float = SPINDLE_Z, depth_x: float = 6.0) -> tuple[Manifold, list[Manifold]]:
+def _bearing_tower(x_center: float, y_center: float, bore_r: float = 3.25, z_center: float = SPINDLE_Z, depth_x: float = 6.0) -> tuple[Manifold, list[Manifold]]:
+    """Print-clean PETG journal bushing pedestal (`Ø6.5 mm` bore for `Ø6.0 mm` PETG D-shaft)."""
     post_h = z_center - (BASE_H - 1.0) + 9.0
     post_cz = (BASE_H - 1.0) + post_h / 2.0
     solid = _box(depth_x, 18.0, post_h, x_center, y_center, post_cz)
@@ -309,20 +349,20 @@ def build_master_drive_base() -> Manifold:
     dt2 = _dovetail_tenon(82.0, 24.0, direction=1.0)
 
     tt_solid, tt_cuts = _tt_cradle_cheeks(Y_MOTOR, SPINDLE_Z)
-    b1_front_s, b1_front_c = _bearing_tower(X_FRONT_TOWER, Y_BAY1, bore_r=5.6, depth_x=6.0)
-    b1_tail_s, b1_tail_c = _bearing_tower(X_TAIL_TOWER, Y_BAY1, bore_r=5.6, depth_x=6.0)
+    b1_front_s, b1_front_c = _bearing_tower(X_FRONT_TOWER, Y_BAY1, bore_r=3.25, depth_x=6.0)
+    b1_tail_s, b1_tail_c = _bearing_tower(X_TAIL_TOWER, Y_BAY1, bore_r=3.25, depth_x=6.0)
 
     # Straddle optical encoder fork bracket (outside Ø28mm wheel rim r=14, gap 4.6mm around 2.2mm disc)
     enc_post = _box(12.0, 6.0, 57.0, X_ENCODER, Y_BAY1 + 17.5, BASE_H - 1.0 + 28.5)
     enc_fork_l = _box(3.5, 10.0, 9.0, X_ENCODER - 4.2, Y_BAY1 + 13.5, SPINDLE_Z + 11.0)
     enc_fork_r = _box(3.5, 10.0, 9.0, X_ENCODER + 4.2, Y_BAY1 + 13.5, SPINDLE_Z + 11.0)
 
-    # L1 towers: front X=15..21, rear X=44..50 (clears X_RED2 ending at 40.0!)
-    l1_front_s, l1_front_c = _bearing_tower(X_FRONT_TOWER, Y_L1, bore_r=5.6, depth_x=6.0)
-    l1_rear_s, l1_rear_c = _bearing_tower(47.0, Y_L1, bore_r=5.6, depth_x=6.0)
+    # L1 towers: front X=16..22 (clears 16T hub 14.0 & L1 flange 14.3..16.0!), rear X=44..50
+    l1_front_s, l1_front_c = _bearing_tower(19.0, Y_L1, bore_r=3.25, depth_x=6.0)
+    l1_rear_s, l1_rear_c = _bearing_tower(47.0, Y_L1, bore_r=3.25, depth_x=6.0)
 
-    # C2 dual-685ZZ cantilever pedestal placed cleanly BEHIND L1 48T gear (X = 11.0..22.0!)
-    c2_ped_s, c2_ped_c = _bearing_tower(16.5, Y_C2, bore_r=5.6, depth_x=11.0)
+    # C2 cantilevered PETG journal pedestal placed cleanly BEHIND L1 48T gear (X = 11.0..22.0!)
+    c2_ped_s, c2_ped_c = _bearing_tower(16.5, Y_C2, bore_r=3.25, depth_x=11.0)
 
     # 45-degree dovetail slide rail on base (X = 60.0..94.0 -> clears barrel cam ending at 58.5!)
     slide_pts = [
@@ -360,8 +400,8 @@ def build_addon_bay_base() -> Manifold:
     dt_male_1 = _dovetail_tenon(22.0, BAY_PITCH / 2.0, direction=1.0)
     dt_male_2 = _dovetail_tenon(82.0, BAY_PITCH / 2.0, direction=1.0)
 
-    front_s, front_c = _bearing_tower(X_FRONT_TOWER, 0.0, bore_r=5.6, depth_x=6.0)
-    tail_s, tail_c = _bearing_tower(X_TAIL_TOWER, 0.0, bore_r=5.6, depth_x=6.0)
+    front_s, front_c = _bearing_tower(X_FRONT_TOWER, 0.0, bore_r=3.25, depth_x=6.0)
+    tail_s, tail_c = _bearing_tower(X_TAIL_TOWER, 0.0, bore_r=3.25, depth_x=6.0)
     solid = _union_all([base, dt_male_1, dt_male_2, front_s, tail_s])
 
     dt_fem_1 = _dovetail_tenon(22.0, -BAY_PITCH / 2.0, direction=1.0, clearance=0.25)
@@ -444,8 +484,8 @@ def build_wire_nozzle() -> Manifold:
 
 def build_encoder_wheel_20slot() -> Manifold:
     disc = _cyl(14.0, 2.2)
-    hub = _cyl(5.8, 7.0)
-    solid = (disc + hub) - _cyl(2.6, 8.0).translate([0.0, 0.0, -0.5])
+    hub = _cyl(6.2, 7.0)
+    solid = (disc + hub) - _petg_d_bore(7.0)
     slot_box = _box(5.0, 2.0, 3.2, 12.2, 0.0, 1.1)
     for k in range(20):
         solid = solid - slot_box.rotate([0.0, 0.0, k * 18.0])
@@ -463,27 +503,27 @@ def _rounded_trap_cheek(w_in: float, w_out: float, h_rad: float, thick: float) -
 
 
 def build_split_mandrel_pair(bobbin_width: float, core_span_w: float, core_span_h: float) -> tuple[Manifold, Manifold]:
-    """Zero-collision 2-piece split mandrel (key pin 1.8 mm fits pocket 2.4 mm)."""
+    """Zero-collision 2-piece split mandrel sized cleanly around 6.0x5.2 mm PETG D-shaft."""
     flange_t = 2.5
     cheek_w_in = core_span_w + 6.5
     cheek_w_out = core_span_w + 11.5
     cheek_h = core_span_h + 7.5
 
     left_flange = _rounded_trap_cheek(cheek_w_in, cheek_w_out, cheek_h, flange_t)
-    drive_hub = _cyl(5.8, 5.5)
+    drive_hub = _cyl(6.2, 5.5)
     core = _rounded_trap_cheek(core_span_w * 0.85, core_span_w, core_span_h, bobbin_width).translate(
         [0.0, 0.0, flange_t]
     )
-    key_pin = _cyl(1.3, 1.8).translate([0.0, core_span_h * 0.32, flange_t + bobbin_width])
+    key_pin = _cyl(1.3, 1.8).translate([0.0, core_span_h * 0.34, flange_t + bobbin_width])
     left_solid = _union_all([left_flange, drive_hub, core, key_pin])
-    left_part = left_solid - _cyl(2.6, flange_t + bobbin_width + 6.0).translate([0.0, 0.0, -0.5])
+    left_part = left_solid - _petg_d_bore(flange_t + bobbin_width + 5.0)
 
     right_flange = _rounded_trap_cheek(cheek_w_in, cheek_w_out, cheek_h, flange_t)
-    right_solid = right_flange + _cyl(5.4, 4.0)
+    right_solid = right_flange + _cyl(5.8, 4.0)
     right_part = (
         right_solid
-        - _cyl(2.6, 5.0).translate([0.0, 0.0, -0.5])
-        - _cyl(1.65, 2.4).translate([0.0, core_span_h * 0.32, -0.2])
+        - _petg_d_bore(4.5)
+        - _cyl(1.65, 2.4).translate([0.0, core_span_h * 0.34, -0.2])
     )
     return left_part, right_part
 
@@ -524,29 +564,35 @@ def main() -> None:
 
     # Main 16T / 24T gears: teeth Z=0..8, hub Z=0..9 (X = 5..14 -> clears X_FRONT_TOWER at 15!)
     gear_tt_16t = _spur_gear(16, 2.0, 8.0, 2.8, hub_r=6.5, hub_h=9.0, tt_flat_bore=True)
-    gear_spindle_24t = _spur_gear(24, 2.0, 8.0, 2.6, hub_r=7.0, hub_h=9.0)
-    gear_red1_12t = _spur_gear(12, 1.5, 7.0, 2.6, hub_r=5.2, hub_h=7.5)
+    gear_spindle_24t = _spur_gear(24, 2.0, 8.0, 3.15, hub_r=7.0, hub_h=9.0)
+    gear_red1_12t = _spur_gear(12, 1.5, 7.0, 3.15, hub_r=5.4, hub_h=7.5)
 
     # Compound L1 Cluster: 48T (Z=0..7 -> X=24..31), spacer (7..9 -> X=31..33), 16T/14T (9..16 -> X=33..40)
-    g48 = _spur_gear(48, 1.5, 7.0, 2.6)
-    spacer = _cyl(7.5, 9.5) - _cyl(2.6, 10.5).translate([0.0, 0.0, -0.5])
-    g16_s2 = _spur_gear(16, 1.5, 7.0, 2.6).translate([0.0, 0.0, 9.0])
-    g14_s2 = _spur_gear(14, 1.5, 7.0, 2.6).translate([0.0, 0.0, 9.0])
+    g48 = _spur_gear(48, 1.5, 7.0, 3.15)
+    spacer = _cyl(7.5, 9.5) - _petg_d_bore(9.5)
+    g16_s2 = _spur_gear(16, 1.5, 7.0, 3.15).translate([0.0, 0.0, 9.0])
+    g14_s2 = _spur_gear(14, 1.5, 7.0, 3.15).translate([0.0, 0.0, 9.0])
     cluster_vtol = _union_all([g48, spacer, g16_s2])
     cluster_quad = _union_all([g48, spacer, g14_s2])
 
     # Stage-2 Cam Gears + Coaxial 45-deg V-Groove Barrel Cam Drum (Z=6.5..25.5 -> X=39.5..58.5)
-    # Center of V-groove at theta=0 is Z=13.0 (X = 33.0 + 13.0 = 46.0 mm); VTOL S=6.2 -> 46.0..52.2 mm!
-    g40 = _spur_gear(40, 1.5, 7.0, 2.6, hub_r=12.0, hub_h=7.0)
+    g40 = _spur_gear(40, 1.5, 7.0, 3.15, hub_r=12.0, hub_h=7.0)
     cam_vtol = _barrel_vgroove_cam(8.0, 21.0, 17.8, z_start=6.5, z_end=25.5, z_g_start=13.0, stroke_mm=6.2, segs=72)
     cam_gear_vtol = g40 + cam_vtol
 
-    g42 = _spur_gear(42, 1.5, 7.0, 2.6, hub_r=12.0, hub_h=7.0)
+    g42 = _spur_gear(42, 1.5, 7.0, 3.15, hub_r=12.0, hub_h=7.0)
     cam_quad = _barrel_vgroove_cam(8.0, 21.0, 17.8, z_start=6.5, z_end=23.5, z_g_start=13.0, stroke_mm=4.0, segs=72)
     cam_gear_quad = g42 + cam_quad
 
     vtol_l, vtol_r = build_split_mandrel_pair(bobbin_width=6.2, core_span_w=10.5, core_span_h=12.5)
-    quad_l, quad_r = build_split_mandrel_pair(bobbin_width=4.0, core_span_w=7.5, core_span_h=9.5)
+    quad_l, quad_r = build_split_mandrel_pair(bobbin_width=4.0, core_span_w=8.6, core_span_h=10.2)
+
+    # 100% 3D-Printed Horizontal-Fiber PETG D-Shafts + Snap C-Clip
+    shaft_bay1 = _petg_d_shaft(100.0, groove_x=97.6)       # X = 2.0 .. 102.0
+    shaft_bay_addon = _petg_d_shaft(90.5, groove_x=88.5)   # X = 2.0 .. 92.5
+    shaft_l1 = _petg_d_shaft(39.7, groove_x=37.3, flange_len=1.5)  # X = 14.3 .. 54.0 (flange 14.3..15.8, clears 16T & tower)
+    shaft_c2 = _petg_d_shaft(50.5)                         # X = 8.0 .. 58.5 (flush inside barrel cam!)
+    petg_cclip = build_petg_cclip()
 
     specs = {
         "winder_master_drive_base.stl": (build_master_drive_base(), "Single-Motor Geared Master Base"),
@@ -562,13 +608,18 @@ def main() -> None:
         "winder_gang_bar_master.stl": (build_gang_bar_master(), "Master Overhead Gang Bar Bridge"),
         "winder_gang_bar_arm.stl": (build_gang_bar_arm(), "Modular 48mm Overhead Gang Bar Arm"),
         "winder_wire_nozzle.stl": (build_wire_nozzle(), "Vertical Wire Guide Nozzle"),
-        "winder_encoder_wheel_20slot.stl": (build_encoder_wheel_20slot(), "20-Slot Optical Encoder Wheel"),
+        "winder_encoder_wheel_20slot.stl": (build_encoder_wheel_20slot(), "20-Slot IR Encoder Wheel"),
         "winder_mandrel_vtol_left.stl": (vtol_l, "AF-6212 Split Mandrel Core + Cheek"),
         "winder_mandrel_vtol_right.stl": (vtol_r, "AF-6212 Removable Cheek"),
         "winder_mandrel_quad_left.stl": (quad_l, "AF-4408 Split Mandrel Core + Cheek"),
         "winder_mandrel_quad_right.stl": (quad_r, "AF-4408 Removable Cheek"),
         "winder_spool_holder.stl": (build_spool_holder(), "Copper Spool Tensioner Stand"),
         "winder_motor_proxy_tt.stl": (build_yellow_tt_proxy(), "Single Yellow TT Geared Motor Proxy"),
+        "winder_petg_shaft_bay1.stl": (shaft_bay1, "Printed Horizontal PETG D-Shaft (Bay #1)"),
+        "winder_petg_shaft_bay_addon.stl": (shaft_bay_addon, "Printed Horizontal PETG D-Shaft (Add-On Bay)"),
+        "winder_petg_shaft_l1.stl": (shaft_l1, "Printed Horizontal PETG D-Shaft (Layshaft L1)"),
+        "winder_petg_shaft_c2.stl": (shaft_c2, "Printed Horizontal PETG D-Shaft (Cam C2)"),
+        "winder_petg_cclip.stl": (petg_cclip, "Printed PETG Shaft Retaining C-Clip"),
     }
 
     parts_manifest = {}
@@ -581,6 +632,7 @@ def main() -> None:
 
     manifest = {
         "architecture": "single_motor_geared_vgroove_barrel_cam_y_bays",
+        "shaft_material": "3d_printed_petg_horizontal_d_shaft",
         "coordinates": {
             "bay_pitch_mm": BAY_PITCH,
             "base_h": BASE_H,

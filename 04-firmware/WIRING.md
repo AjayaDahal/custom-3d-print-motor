@@ -12,8 +12,10 @@
 | Yellow TT Geared Motors | 2 + 1 per bay | **1 TOTAL (powers up to 4× VTOL or 9× QUAD bays)** |
 | M8 Leadscrew + Brass Nut | 1× bought metal kit | **0 (eliminated)** |
 | Ø8 mm Smooth Rods + LM8UU Bearings | 2 rods + 2 LM8UU | **0 (printed 45° dovetail slide on base)** |
+| Metal M5 Spindle Rods + Nuts | 1 m steel rod + nuts | **0 (`Ø6.0 × 5.2 mm` horizontal-fiber printed PETG D-shafts + snap C-clips)** |
+| Winder `685ZZ` Ball Bearings | 8+ bought bearings | **0 (`Ø6.5 mm` integral PETG journal bushings lubricated with dry PTFE/candle wax)** |
 | Endstop Microswitches (`D4`, `D5`) | 2 switches | **0 (45° V-Groove cam positively reverses both ways)** |
-| Add-On Bay Filament (`Y` pitch) | `80 mm` (`128.0 cm³`) | **`48 mm` (`43.4 cm³` — ~66% less filament per bay)** |
+| Add-On Bay Filament (`Y` pitch) | `80 mm` (`128.0 cm³`) | **`48 mm` (`44.2 cm³` — ~65% less filament per bay)** |
 | Motor Power Driver | Full L293D Dual H-Bridge | **Half L293D OR 1× logic-level MOSFET** |
 
 ---
@@ -59,9 +61,10 @@
 | Drive Motor | Yellow TT Dual-Shaft Geared DC Motor (`1:48`, `~0.08 N·m`) | **1** | **0** |
 | MCU & Driver | Arduino Uno/Nano + (`L293D` IC or `IRLZ44N` MOSFET + `1N4007`) | **1 + 1** | **0** |
 | IR Encoder & E-Stop | `FC-03` / `ITR9608` IR Slotted Sensor + Latching E-Stop Switch | **1 + 1** | **0** |
-| Bearings (`685ZZ`) | `5 × 11 × 5 mm` shielded (Bay #1 `×2`, Bay #2 `×2`, `L1 ×2`, `C2 ×2`, `AF-6212 ×1` -> 1× 10-pack covers all!) | **9** | **+2** |
-| Bearing (`MR105ZZ`) | `5 × 10 × 4 mm` (`AF-4408-QUAD` stator carrier) | **1** | — |
-| M5 Stainless Rod (`1× 1 m`) | Cut: `1× 96 mm` (Bay #1 + enc), `1× 88 mm` (Bay #2), `1× 42 mm` (`L1`), `1× 48 mm` (`C2`) + M5 nuts | **1 rod** | **+88 mm rod** |
+| Bearings (`685ZZ`) | `5 × 11 × 5 mm` shielded (`AF-6212-VTOL` motor ONLY — **0 on winder!**) | **1** | **0** |
+| Bearing (`MR105ZZ`) | `5 × 10 × 4 mm` (`AF-4408-QUAD` motor ONLY — **0 on winder!**) | **1** | **0** |
+| Motor Shaft Bolts | `1× M5×25 mm` (`AF-6212`) + `1× M5×20 mm` (`AF-4408`) — **0 steel rods on winder!** | **2 bolts** | **0** |
+| Printed Winder Shafts & C-Clips | `winder_petg_shaft_*` (`Ø6.0 × 5.2 mm` flat D-shafts) + `winder_petg_cclip` | **Printed** | **+1 Bay PETG shaft + C-clip** |
 | Fasteners | `2× M3×30` (TT cradle), `3× M4×16` (gang bar carriage & bay lap joint) | **5 bolts** | **+1× M4×16** |
 | Magnet Wire | **AWG 25** Enameled Copper (1 single spool winds both motors: `~10 m` needed) | **1 spool** | — |
 | N52 Magnets | `24× Ø10×4 mm` (`AF-6212-VTOL`) + `24× Ø7×3 mm` (`AF-4408-QUAD`) | **24 + 24** | — |
@@ -71,22 +74,27 @@
 
 | STL File | Role | Qty | Solid Vol (`cm³`) | ~Mass @40% infill (`g`) |
 |---|---|---|---|---|
-| `winder_master_drive_base.stl` | Single-motor base + `L1`/`C2` posts + dovetail rail + Bay #1 | 1 | 248.94 | ~145 g |
-| `winder_addon_bay_base.stl` | Compact `48 mm` motorless add-on bay (`+Y` dovetail) | 1+ | 43.43 | ~25 g / bay |
+| `winder_master_drive_base.stl` | Single-motor base + `L1`/`C2` PETG journal towers + dovetail + Bay #1 | 1 | 251.22 | ~145 g |
+| `winder_addon_bay_base.stl` | Compact `48 mm` motorless add-on bay (`+Y` dovetail + PETG journals) | 1+ | 44.21 | ~26 g / bay |
+| `winder_petg_shaft_bay1.stl` | Horizontal-fiber PETG D-shaft (`100.0 mm`, `Ø6.0×5.2`, integral flange) | 1 | 2.67 | ~2 g |
+| `winder_petg_shaft_bay_addon.stl` | Horizontal-fiber PETG D-shaft (`90.5 mm`, add-on bays) | 1+ | 2.42 | ~2 g / bay |
+| `winder_petg_shaft_l1.stl` | Horizontal-fiber PETG D-shaft (`39.7 mm`, Compound Layshaft `L1`) | 1 | 1.06 | ~1 g |
+| `winder_petg_shaft_c2.stl` | Horizontal-fiber PETG D-shaft (`50.5 mm`, Barrel Cam `C2`) | 1 | 1.38 | ~1 g |
+| `winder_petg_cclip.stl` | Snap-on PETG shaft retaining C-clip (print spares in one batch!) | 4+ | 0.08 ea | <1 g |
 | `winder_gear_tt_16t.stl` | `16T, m=2.0` TT flat-D motor pinion | 1 | 5.61 | ~5 g |
-| `winder_gear_spindle_24t.stl` | `24T, m=2.0` Bay spur gear (`Dp = 48 mm`) | 2+ | 13.25 | ~11 g ea |
-| `winder_gear_red1_12t.stl` | `12T, m=1.5` Stage-1 pinion on Bay #1 | 1 | 1.38 | ~1.5 g |
-| `winder_gear_cluster_48t_16t.stl` | Compound `48T + 16T` Layshaft cluster (`10:1` VTOL) | 1 | 30.10 | ~22 g |
-| `winder_gear_cluster_48t_14t.stl` | Swappable `48T + 14T` cluster (`12:1` QUAD) | 1 | 29.41 | ~21 g |
-| `winder_cam_gear_vtol_40t.stl` | `40T` + `6.2 mm` 45° V-Groove Barrel Cam (`VTOL`) | 1 | 38.94 | ~28 g |
-| `winder_cam_gear_quad_42t.stl` | Swappable `42T` + `4.0 mm` 45° V-Groove Barrel Cam (`QUAD`) | 1 | 38.56 | ~27 g |
+| `winder_gear_spindle_24t.stl` | `24T, m=2.0` Bay spur gear (`Dp = 48 mm`, PETG D-bore) | 2+ | 13.17 | ~11 g ea |
+| `winder_gear_red1_12t.stl` | `12T, m=1.5` Stage-1 pinion on Bay #1 (PETG D-bore) | 1 | 1.33 | ~1.5 g |
+| `winder_gear_cluster_48t_16t.stl` | Compound `48T + 16T` Layshaft cluster (`10:1` VTOL, PETG D-bore) | 1 | 29.97 | ~22 g |
+| `winder_gear_cluster_48t_14t.stl` | Swappable `48T + 14T` cluster (`12:1` QUAD, PETG D-bore) | 1 | 29.28 | ~21 g |
+| `winder_cam_gear_vtol_40t.stl` | `40T` + `6.2 mm` 45° V-Groove Barrel Cam (`VTOL`) | 1 | 38.89 | ~28 g |
+| `winder_cam_gear_quad_42t.stl` | Swappable `42T` + `4.0 mm` 45° V-Groove Barrel Cam (`QUAD`) | 1 | 38.50 | ~27 g |
 | `winder_cam_follower_carriage.stl` | 45° dovetail slide + conical cam follower pin | 1 | 25.99 | ~19 g |
 | `winder_gang_bar_master.stl` | Master overhead bridge linking carriage to Bay #1 | 1 | 13.60 | ~10 g |
 | `winder_gang_bar_arm.stl` | Modular `48 mm` overhead lap-jointed arm | 1+ | 5.79 | ~5 g / bay |
 | `winder_wire_nozzle.stl` | Vertical wire guide nozzle (`Z = 97 -> 64 mm`) | 2+ | 1.24 | ~1.5 g ea |
-| `winder_encoder_wheel_20slot.stl` | `20-slot` IR optical interrupter wheel (Bay #1 only) | 1 | 1.33 | ~1.5 g |
-| `winder_mandrel_vtol_left/right.stl` | Split-cheek removable mandrel (`6.2 mm` VTOL) | 1 pair | 2.59 pair | ~3 g pair |
-| `winder_mandrel_quad_left/right.stl` | Split-cheek removable mandrel (`4.0 mm` QUAD) | 1 pair | 1.69 pair | ~2 g pair |
+| `winder_encoder_wheel_20slot.stl` | `20-slot` IR optical interrupter wheel (Bay #1 only, PETG D-bore) | 1 | 1.35 | ~1.5 g |
+| `winder_mandrel_vtol_left/right.stl` | Split-cheek removable mandrel (`6.2 mm` VTOL, PETG D-bore) | 1 pair | 2.52 pair | ~3 g pair |
+| `winder_mandrel_quad_left/right.stl` | Split-cheek removable mandrel (`4.0 mm` QUAD, PETG D-bore) | 1 pair | 1.84 pair | ~2 g pair |
 | `winder_spool_holder.stl` | Copper supply spool stand + tensioner pad | 2+ | 24.72 | ~18 g ea |
 | `af6212_*.stl` (5 parts, CF-PETG) | `Ø68 mm` VTOL stator, top/bot rotor cups, flux ring, coil pack | 1 set | 34.85 set | ~32 g motor |
 | `af4408_*.stl` (5 parts, CF-PETG) | `Ø48 mm` QUAD stator, top/bot rotor cups, flux ring, coil pack | 1 set | 15.37 set | ~15 g motor |

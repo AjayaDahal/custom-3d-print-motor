@@ -182,7 +182,7 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         "24T Bay #2 gear driven tooth-for-tooth from Bay #1 (zero motor needed)")
 
     add(P, "winder_gear_red1_12t", "Stage-1 12T Pinion (4:1)", wj, wjm, wjg, wjs,
-        "winder_gear_red1_12t.stl", [ox + 24.0, 0, 48], [0, 90, 0], [0, 0, 22], "#14b8a6",
+        "winder_gear_red1_12t.stl", [ox + 24.0, 0, 48], [0, 90, 0], [0, 0, 44], "#14b8a6",
         "12T m=1.5 Stage-1 pinion on Bay #1 driving L1 48T compound gear")
     add(P, "winder_gear_cluster_l1", "Compound L1 48T+16T Cluster", wj, wjm, wjg, wjs,
         "winder_gear_cluster_48t_16t.stl", [ox + 24.0, -45, 48], [3.75, 90, 0], [0, -14, 28], "#2dd4bf",
@@ -232,6 +232,20 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
     add(P, "winder_spool_2", "Spool & Tensioner #2", wj, wjm, wjg, wjs,
         "winder_spool_holder.stl", [ox + 135, 48, 0], [0, 0, -90], [28, 26, 0], "#475569",
         "Bay #2 copper wire supply stand")
+
+    # 100% 3D-Printed Horizontal PETG D-Shafts (Ø6.0x5.2mm) — zero bought steel rods!
+    add(P, "winder_shaft_bay_1", "PETG D-Shaft (Bay #1)", wj, "PETG (Horizontal)", wjg, wjs,
+        "winder_petg_shaft_bay1.stl", [ox + 2.0, 0, 45.4], [0, 0, 0], [-210, 0, 0], "#cbd5e1",
+        "100% printed horizontal-grain PETG D-shaft (9.3x torque margin, zero steel rod)")
+    add(P, "winder_shaft_bay_2", "PETG D-Shaft (Bay #2)", wj, "PETG (Horizontal)", wjg, wjs,
+        "winder_petg_shaft_bay_addon.stl", [ox + 2.0, 48, 45.4], [0, 0, 0], [-210, 26, 0], "#cbd5e1",
+        "Printed PETG D-shaft for motorless Bay #2 + printed C-clip retention")
+    add(P, "winder_shaft_l1", "PETG D-Shaft (Layshaft L1)", wj, "PETG (Horizontal)", wjg, wjs,
+        "winder_petg_shaft_l1.stl", [ox + 14.3, -45, 45.4], [0, 0, 0], [72, -14, 28], "#cbd5e1",
+        "Printed PETG D-shaft carrying 48T+16T compound reduction cluster")
+    add(P, "winder_shaft_c2", "PETG D-Shaft (Cam C2)", wj, "PETG (Horizontal)", wjg, wjs,
+        "winder_petg_shaft_c2.stl", [ox + 8.0, -87, 45.4], [0, 0, 0], [-60, -46, 18], "#cbd5e1",
+        "Printed PETG D-shaft supporting 40T V-Groove Barrel Cam drum")
 
     return P
 
@@ -289,8 +303,8 @@ def _build_checks(motors: dict, cad_motors: dict, cad_winder: dict) -> list[dict
         {
             "id": "winder_stl_single_shell",
             "title": "1-Motor Winder STLs single-shell & Z=0",
-            "pass": w_single and len(w_parts) == 20,
-            "detail": f"{len(w_parts)}/20 STLs watertight, 48 mm Y-bay pitch (69% less add-on plastic)",
+            "pass": w_single and len(w_parts) == 25,
+            "detail": f"{len(w_parts)}/25 STLs watertight, 100% printed PETG D-shafts & 48 mm Y-bays",
         },
     ]
 
@@ -314,7 +328,7 @@ def _build_checklist() -> list[dict]:
         {
             "phase": "3. Assemble Minimal Hardware & Wire 1 Motor",
             "items": [
-                {"id": "mount_hardware", "label": "Insert M5 shafts (96/88/42/48 mm) + 8x 685ZZ bearings; mount the 1 Yellow TT motor"},
+                {"id": "mount_hardware", "label": "Insert printed PETG D-shafts + snap C-clips into PETG journals; mount 1 Yellow TT motor"},
                 {"id": "wire_minimal", "label": "Wire D9 PWM (MOSFET or 1/2 L293D) + D2 1x IR fork sensor (FC-03/ITR9608) + D6 E-Stop"},
             ],
         },
@@ -370,7 +384,7 @@ def main() -> None:
             ["AF-6212 / AF-4408", f"{vtol_p.get('kv', 648):.0f} Kv / {quad_p.get('kv', 1232):.0f} Kv"],
             ["Drive Motors Needed", "1 Yellow TT Total"],
             ["Mechanical Cam Ratio", f"{vtol_p.get('cam_gear_ratio', 10):.0f}:1 VTOL / {quad_p.get('cam_gear_ratio', 12):.0f}:1 QUAD"],
-            ["Add-On Bay Plastic", "43.4 cm3 (48 mm wide, 0 motors)"],
+            ["Add-On Bay Plastic", "44.2 cm3 (48 mm wide, 0 motors, 0 steel rods)"],
         ],
         "checks": checks,
         "checklist": _build_checklist(),

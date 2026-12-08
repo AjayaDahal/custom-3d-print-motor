@@ -439,8 +439,8 @@
         0
       ],
       "color": "#334155",
-      "mass_g": 316.2,
-      "volume_cm3": 248.94,
+      "mass_g": 319.0,
+      "volume_cm3": 251.22,
       "triangles": 3124,
       "bbox_mm": [
         127.0,
@@ -474,8 +474,8 @@
         0
       ],
       "color": "#334155",
-      "mass_g": 55.2,
-      "volume_cm3": 43.43,
+      "mass_g": 56.1,
+      "volume_cm3": 44.21,
       "triangles": 1204,
       "bbox_mm": [
         90.0,
@@ -579,9 +579,9 @@
         14
       ],
       "color": "#38bdf8",
-      "mass_g": 16.8,
-      "volume_cm3": 13.25,
-      "triangles": 828,
+      "mass_g": 16.7,
+      "volume_cm3": 13.17,
+      "triangles": 792,
       "bbox_mm": [
         50.86,
         50.86,
@@ -614,9 +614,9 @@
         14
       ],
       "color": "#0ea5e9",
-      "mass_g": 16.8,
-      "volume_cm3": 13.25,
-      "triangles": 828,
+      "mass_g": 16.7,
+      "volume_cm3": 13.17,
+      "triangles": 792,
       "bbox_mm": [
         50.86,
         50.86,
@@ -646,12 +646,12 @@
       "explode": [
         0,
         0,
-        22
+        44
       ],
       "color": "#14b8a6",
-      "mass_g": 1.8,
-      "volume_cm3": 1.38,
-      "triangles": 648,
+      "mass_g": 1.7,
+      "volume_cm3": 1.33,
+      "triangles": 620,
       "bbox_mm": [
         20.12,
         20.12,
@@ -684,9 +684,9 @@
         28
       ],
       "color": "#2dd4bf",
-      "mass_g": 38.2,
-      "volume_cm3": 30.1,
-      "triangles": 1598,
+      "mass_g": 38.1,
+      "volume_cm3": 29.97,
+      "triangles": 1610,
       "bbox_mm": [
         74.15,
         74.15,
@@ -719,9 +719,9 @@
         18
       ],
       "color": "#a855f7",
-      "mass_g": 49.5,
-      "volume_cm3": 38.94,
-      "triangles": 2138,
+      "mass_g": 49.4,
+      "volume_cm3": 38.89,
+      "triangles": 2098,
       "bbox_mm": [
         62.15,
         62.15,
@@ -930,8 +930,8 @@
       ],
       "color": "#38bdf8",
       "mass_g": 1.7,
-      "volume_cm3": 1.33,
-      "triangles": 816,
+      "volume_cm3": 1.35,
+      "triangles": 784,
       "bbox_mm": [
         27.87,
         27.87,
@@ -964,9 +964,9 @@
         18
       ],
       "color": "#d97706",
-      "mass_g": 2.0,
-      "volume_cm3": 1.58,
-      "triangles": 496,
+      "mass_g": 1.9,
+      "volume_cm3": 1.52,
+      "triangles": 452,
       "bbox_mm": [
         22.0,
         20.0,
@@ -1000,8 +1000,8 @@
       ],
       "color": "#f59e0b",
       "mass_g": 1.3,
-      "volume_cm3": 1.01,
-      "triangles": 572,
+      "volume_cm3": 1.0,
+      "triangles": 516,
       "bbox_mm": [
         22.0,
         20.0,
@@ -1034,12 +1034,12 @@
         18
       ],
       "color": "#d97706",
-      "mass_g": 1.2,
-      "volume_cm3": 0.95,
-      "triangles": 564,
+      "mass_g": 1.3,
+      "volume_cm3": 1.04,
+      "triangles": 532,
       "bbox_mm": [
-        19.0,
-        17.0,
+        20.1,
+        17.7,
         8.3
       ],
       "note": "Bay #2 fixed cheek + 4.0 mm drafted core for AF-4408-QUAD"
@@ -1069,12 +1069,12 @@
         18
       ],
       "color": "#f59e0b",
-      "mass_g": 0.9,
-      "volume_cm3": 0.74,
-      "triangles": 540,
+      "mass_g": 1.0,
+      "volume_cm3": 0.81,
+      "triangles": 492,
       "bbox_mm": [
-        19.0,
-        17.0,
+        20.1,
+        17.7,
         4.0
       ],
       "note": "Bay #2 removable slip-off cheek"
@@ -1148,6 +1148,146 @@
         91.0
       ],
       "note": "Bay #2 copper wire supply stand"
+    },
+    {
+      "name": "winder_shaft_bay_1",
+      "label": "PETG D-Shaft (Bay #1)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG (Horizontal)",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_petg_shaft_bay1.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_petg_shaft_bay1.stl",
+      "pos": [
+        77.0,
+        0,
+        45.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -210,
+        0,
+        0
+      ],
+      "color": "#cbd5e1",
+      "mass_g": 3.4,
+      "volume_cm3": 2.67,
+      "triangles": 666,
+      "bbox_mm": [
+        100.0,
+        8.8,
+        5.2
+      ],
+      "note": "100% printed horizontal-grain PETG D-shaft (9.3x torque margin, zero steel rod)"
+    },
+    {
+      "name": "winder_shaft_bay_2",
+      "label": "PETG D-Shaft (Bay #2)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG (Horizontal)",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_petg_shaft_bay_addon.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_petg_shaft_bay_addon.stl",
+      "pos": [
+        77.0,
+        48,
+        45.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -210,
+        26,
+        0
+      ],
+      "color": "#cbd5e1",
+      "mass_g": 3.1,
+      "volume_cm3": 2.42,
+      "triangles": 648,
+      "bbox_mm": [
+        90.5,
+        8.8,
+        5.2
+      ],
+      "note": "Printed PETG D-shaft for motorless Bay #2 + printed C-clip retention"
+    },
+    {
+      "name": "winder_shaft_l1",
+      "label": "PETG D-Shaft (Layshaft L1)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG (Horizontal)",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_petg_shaft_l1.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_petg_shaft_l1.stl",
+      "pos": [
+        89.3,
+        -45,
+        45.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        72,
+        -14,
+        28
+      ],
+      "color": "#cbd5e1",
+      "mass_g": 1.3,
+      "volume_cm3": 1.06,
+      "triangles": 642,
+      "bbox_mm": [
+        39.7,
+        8.8,
+        5.2
+      ],
+      "note": "Printed PETG D-shaft carrying 48T+16T compound reduction cluster"
+    },
+    {
+      "name": "winder_shaft_c2",
+      "label": "PETG D-Shaft (Cam C2)",
+      "assembly": "winder",
+      "kind": "printed",
+      "material": "PETG (Horizontal)",
+      "group": "1-Motor Geared Winder",
+      "stl": "../../03-cad-winder-jig/stl/winder_petg_shaft_c2.stl",
+      "download": "../../03-cad-winder-jig/stl/winder_petg_shaft_c2.stl",
+      "pos": [
+        83.0,
+        -87,
+        45.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -60,
+        -46,
+        18
+      ],
+      "color": "#cbd5e1",
+      "mass_g": 1.7,
+      "volume_cm3": 1.38,
+      "triangles": 320,
+      "bbox_mm": [
+        50.5,
+        8.8,
+        5.2
+      ],
+      "note": "Printed PETG D-shaft supporting 40T V-Groove Barrel Cam drum"
     }
   ],
   "callouts": [
@@ -1409,7 +1549,7 @@
     ],
     [
       "Add-On Bay Plastic",
-      "43.4 cm3 (48 mm wide, 0 motors)"
+      "44.2 cm3 (48 mm wide, 0 motors, 0 steel rods)"
     ]
   ],
   "checks": [
@@ -1453,7 +1593,7 @@
       "id": "winder_stl_single_shell",
       "title": "1-Motor Winder STLs single-shell & Z=0",
       "pass": true,
-      "detail": "20/20 STLs watertight, 48 mm Y-bay pitch (69% less add-on plastic)"
+      "detail": "25/25 STLs watertight, 100% printed PETG D-shafts & 48 mm Y-bays"
     }
   ],
   "checklist": [
@@ -1488,7 +1628,7 @@
       "items": [
         {
           "id": "mount_hardware",
-          "label": "Insert M5 shafts (96/88/42/48 mm) + 8x 685ZZ bearings; mount the 1 Yellow TT motor"
+          "label": "Insert printed PETG D-shafts + snap C-clips into PETG journals; mount 1 Yellow TT motor"
         },
         {
           "id": "wire_minimal",

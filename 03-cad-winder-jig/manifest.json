@@ -1,5 +1,6 @@
 {
   "architecture": "single_motor_geared_vgroove_barrel_cam_y_bays",
+  "shaft_material": "3d_printed_petg_horizontal_d_shaft",
   "coordinates": {
     "bay_pitch_mm": 48.0,
     "base_h": 8.0,
@@ -41,7 +42,7 @@
     "winder_master_drive_base.stl": {
       "file": "stl/winder_master_drive_base.stl",
       "triangles": 3124,
-      "volume_mm3": 248939.41,
+      "volume_mm3": 251219.69,
       "shells": 1,
       "bbox": [
         -28.0,
@@ -55,7 +56,7 @@
     "winder_addon_bay_base.stl": {
       "file": "stl/winder_addon_bay_base.stl",
       "triangles": 1204,
-      "volume_mm3": 43425.49,
+      "volume_mm3": 44207.3,
       "shells": 1,
       "bbox": [
         8.0,
@@ -82,8 +83,8 @@
     },
     "winder_gear_spindle_24t.stl": {
       "file": "stl/winder_gear_spindle_24t.stl",
-      "triangles": 828,
-      "volume_mm3": 13249.12,
+      "triangles": 792,
+      "volume_mm3": 13174.64,
       "shells": 1,
       "bbox": [
         -25.4285,
@@ -96,8 +97,8 @@
     },
     "winder_gear_red1_12t.stl": {
       "file": "stl/winder_gear_red1_12t.stl",
-      "triangles": 648,
-      "volume_mm3": 1384.04,
+      "triangles": 620,
+      "volume_mm3": 1325.3,
       "shells": 1,
       "bbox": [
         -10.0617,
@@ -110,8 +111,8 @@
     },
     "winder_gear_cluster_48t_16t.stl": {
       "file": "stl/winder_gear_cluster_48t_16t.stl",
-      "triangles": 1598,
-      "volume_mm3": 30104.4,
+      "triangles": 1610,
+      "volume_mm3": 29971.99,
       "shells": 1,
       "bbox": [
         -37.0758,
@@ -124,8 +125,8 @@
     },
     "winder_gear_cluster_48t_14t.stl": {
       "file": "stl/winder_gear_cluster_48t_14t.stl",
-      "triangles": 1568,
-      "volume_mm3": 29413.11,
+      "triangles": 1578,
+      "volume_mm3": 29280.7,
       "shells": 1,
       "bbox": [
         -37.0758,
@@ -138,8 +139,8 @@
     },
     "winder_cam_gear_vtol_40t.stl": {
       "file": "stl/winder_cam_gear_vtol_40t.stl",
-      "triangles": 2138,
-      "volume_mm3": 38943.28,
+      "triangles": 2098,
+      "volume_mm3": 38885.35,
       "shells": 1,
       "bbox": [
         -31.0749,
@@ -152,8 +153,8 @@
     },
     "winder_cam_gear_quad_42t.stl": {
       "file": "stl/winder_cam_gear_quad_42t.stl",
-      "triangles": 2162,
-      "volume_mm3": 38555.56,
+      "triangles": 2122,
+      "volume_mm3": 38497.63,
       "shells": 1,
       "bbox": [
         -32.5752,
@@ -222,8 +223,8 @@
     },
     "winder_encoder_wheel_20slot.stl": {
       "file": "stl/winder_encoder_wheel_20slot.stl",
-      "triangles": 816,
-      "volume_mm3": 1332.8,
+      "triangles": 784,
+      "volume_mm3": 1347.04,
       "shells": 1,
       "bbox": [
         -13.9345,
@@ -236,8 +237,8 @@
     },
     "winder_mandrel_vtol_left.stl": {
       "file": "stl/winder_mandrel_vtol_left.stl",
-      "triangles": 496,
-      "volume_mm3": 1577.4,
+      "triangles": 452,
+      "volume_mm3": 1523.16,
       "shells": 1,
       "bbox": [
         -11.0,
@@ -250,8 +251,8 @@
     },
     "winder_mandrel_vtol_right.stl": {
       "file": "stl/winder_mandrel_vtol_right.stl",
-      "triangles": 572,
-      "volume_mm3": 1009.05,
+      "triangles": 516,
+      "volume_mm3": 998.18,
       "shells": 1,
       "bbox": [
         -11.0,
@@ -264,29 +265,29 @@
     },
     "winder_mandrel_quad_left.stl": {
       "file": "stl/winder_mandrel_quad_left.stl",
-      "triangles": 564,
-      "volume_mm3": 953.23,
+      "triangles": 532,
+      "volume_mm3": 1037.79,
       "shells": 1,
       "bbox": [
-        -9.5,
-        -8.5,
+        -10.05,
+        -8.85,
         0.0,
-        9.5,
-        8.5,
+        10.05,
+        8.85,
         8.3
       ]
     },
     "winder_mandrel_quad_right.stl": {
       "file": "stl/winder_mandrel_quad_right.stl",
-      "triangles": 540,
-      "volume_mm3": 740.0,
+      "triangles": 492,
+      "volume_mm3": 806.44,
       "shells": 1,
       "bbox": [
-        -9.5,
-        -8.5,
+        -10.05,
+        -8.85,
         0.0,
-        9.5,
-        8.5,
+        10.05,
+        8.85,
         4.0
       ]
     },
@@ -316,6 +317,76 @@
         10.8,
         11.5,
         22.4
+      ]
+    },
+    "winder_petg_shaft_bay1.stl": {
+      "file": "stl/winder_petg_shaft_bay1.stl",
+      "triangles": 666,
+      "volume_mm3": 2674.38,
+      "shells": 1,
+      "bbox": [
+        0.0,
+        -4.4,
+        0.0,
+        100.0,
+        4.4,
+        5.2
+      ]
+    },
+    "winder_petg_shaft_bay_addon.stl": {
+      "file": "stl/winder_petg_shaft_bay_addon.stl",
+      "triangles": 648,
+      "volume_mm3": 2421.66,
+      "shells": 1,
+      "bbox": [
+        0.0,
+        -4.4,
+        0.0,
+        90.5,
+        4.4,
+        5.2
+      ]
+    },
+    "winder_petg_shaft_l1.stl": {
+      "file": "stl/winder_petg_shaft_l1.stl",
+      "triangles": 642,
+      "volume_mm3": 1062.17,
+      "shells": 1,
+      "bbox": [
+        0.0,
+        -4.4,
+        0.0,
+        39.7,
+        4.4,
+        5.2
+      ]
+    },
+    "winder_petg_shaft_c2.stl": {
+      "file": "stl/winder_petg_shaft_c2.stl",
+      "triangles": 320,
+      "volume_mm3": 1375.9,
+      "shells": 1,
+      "bbox": [
+        0.0,
+        -4.4,
+        0.0,
+        50.5,
+        4.4,
+        5.2
+      ]
+    },
+    "winder_petg_cclip.stl": {
+      "file": "stl/winder_petg_cclip.stl",
+      "triangles": 316,
+      "volume_mm3": 80.71,
+      "shells": 1,
+      "bbox": [
+        -5.2,
+        -5.2,
+        0.0,
+        4.8687,
+        5.2,
+        1.4
       ]
     }
   }

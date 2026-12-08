@@ -187,18 +187,26 @@ def test_winder_zero_3d_collisions_full_cam_cycle_and_explode():
             extra_x = 0.0
             if name == "winder_gear_tt_16t":
                 extra_x = -1.5 * spin_deg
-            elif name in ("winder_gear_bay_1", "winder_gear_red1_12t", "winder_encoder_1", "winder_mandrel_vtol_l", "winder_mandrel_vtol_r"):
+            elif name in ("winder_gear_bay_1", "winder_gear_red1_12t", "winder_encoder_1", "winder_mandrel_vtol_l", "winder_mandrel_vtol_r", "winder_shaft_bay_1"):
                 extra_x = +1.0 * spin_deg
-            elif name in ("winder_gear_bay_2", "winder_mandrel_quad_l", "winder_mandrel_quad_r"):
+            elif name in ("winder_gear_bay_2", "winder_mandrel_quad_l", "winder_mandrel_quad_r", "winder_shaft_bay_2"):
                 extra_x = -1.0 * spin_deg
-            elif name == "winder_gear_cluster_l1":
+            elif name in ("winder_gear_cluster_l1", "winder_shaft_l1"):
                 extra_x = -0.25 * spin_deg
-            elif name == "winder_cam_gear_c2":
+            elif name in ("winder_cam_gear_c2", "winder_shaft_c2"):
                 extra_x = +0.10 * spin_deg
             elif name in ("winder_cam_carriage", "winder_gang_bar_master", "winder_gang_bar_2", "winder_nozzle_1", "winder_nozzle_2"):
                 pos[0] += trav_offset_x
 
-            placed.append((name, _place_threejs(mf, pos, p["rot"], extra_x_deg=extra_x)))
+            if name.startswith("winder_shaft_"):
+                cy = pos[1]
+                obj = _place_threejs(mf, pos, p["rot"])
+                if extra_x:
+                    obj = obj.translate([0.0, -cy, -48.0]).rotate([extra_x, 0.0, 0.0]).translate([0.0, cy, 48.0])
+            else:
+                obj = _place_threejs(mf, pos, p["rot"], extra_x_deg=extra_x)
+
+            placed.append((name, obj))
 
         hits = _pairwise_collisions(placed)
         assert not hits, f"Winder motion step={step} (turns={turns:.2f}) collision(s): {hits}"

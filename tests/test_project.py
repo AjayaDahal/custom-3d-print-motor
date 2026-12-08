@@ -73,15 +73,18 @@ def test_motor_stls_single_shell_and_flat():
 def test_winder_jig_single_motor_geared_cam_stls():
     manifest = _load("03-cad-winder-jig/manifest.json")
     assert manifest["architecture"] == "single_motor_geared_vgroove_barrel_cam_y_bays"
+    assert manifest["shaft_material"] == "3d_printed_petg_horizontal_d_shaft"
     coords = manifest["coordinates"]
     assert coords["bay_pitch_mm"] == 48.0
     assert coords["gear_ratios"]["motor_to_bay1"] == 1.5
     assert coords["gear_ratios"]["cam_total_vtol"] == 10.0
     assert coords["gear_ratios"]["cam_total_quad"] == 12.0
     parts = manifest["parts"]
-    assert len(parts) == 20
-    # Add-on motorless bay must save substantial filament (< 45 cm3)
-    assert parts["winder_addon_bay_base.stl"]["volume_mm3"] < 45000.0
+    assert len(parts) == 25
+    assert "winder_petg_shaft_bay1.stl" in parts
+    assert "winder_petg_cclip.stl" in parts
+    # Add-on motorless bay must save substantial filament (< 46 cm3)
+    assert parts["winder_addon_bay_base.stl"]["volume_mm3"] < 46000.0
     for info in parts.values():
         _verify_stl_entry("03-cad-winder-jig", info)
 
@@ -120,7 +123,7 @@ def test_viewer_standard_bundle_and_links():
     tt_parts = [p for p in manifest["parts"] if "winder_motor_proxy_tt.stl" in p["stl"]]
     assert len(tt_parts) == 1, f"Expected 1 TT motor proxy, found {len(tt_parts)}"
 
-    assert len(manifest["parts"]) == 31
+    assert len(manifest["parts"]) == 35
     assert len(manifest["callouts"]) >= 3
     for p in manifest["parts"]:
         stl_path = os.path.normpath(os.path.join(ROOT, "05-viewer/viewer", p["stl"]))

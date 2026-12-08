@@ -215,17 +215,6 @@ function createWinder3D() {
   const ledOffMat = new THREE.MeshStandardMaterial({ color: 0x1e3a28, emissive: 0x062010, roughness: 0.4 });
   const ledCyanMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, roughness: 0.2 });
 
-  // Fixed M5 Steel Layshaft L1 (Y = -45) & Cam Stub Shaft C2 (Y = -87)
-  const l1Shaft = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 40, 16), steelMat);
-  l1Shaft.rotation.z = Math.PI / 2;
-  l1Shaft.position.set(OX + 32, Y_L1, SPINDLE_Z);
-  dynGroup.add(l1Shaft);
-
-  const c2Shaft = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 46, 16), steelMat);
-  c2Shaft.rotation.z = Math.PI / 2;
-  c2Shaft.position.set(OX + 35, Y_C2, SPINDLE_Z);
-  dynGroup.add(c2Shaft);
-
   // Single 20-slot Optical Encoder LED on Bay #1 tailstock
   const ledEnc = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 10), ledCyanMat);
   ledEnc.position.set(ENCODER_X, 16, SPINDLE_Z + 8);
@@ -245,6 +234,8 @@ function createWinder3D() {
   const wrapRed1_12t = wrapRec("winder_gear_red1_12t");
   const wrapClusterL1 = wrapRec("winder_gear_cluster_l1");
   const wrapCamGearC2 = wrapRec("winder_cam_gear_c2");
+  const wrapShaftL1 = wrapRec("winder_shaft_l1");
+  const wrapShaftC2 = wrapRec("winder_shaft_c2");
   const wrapCarriage = wrapRec("winder_cam_carriage");
   const wrapGangMaster = wrapRec("winder_gang_bar_master");
 
@@ -257,6 +248,7 @@ function createWinder3D() {
   const tplGang = byName.get("winder_gang_bar_2");
   const tplNoz = byName.get("winder_nozzle_2") || byName.get("winder_nozzle_1");
   const tplSpool = byName.get("winder_spool_2") || byName.get("winder_spool_1");
+  const tplShaft = byName.get("winder_shaft_bay_2");
   const wrapEncoder1 = wrapRec("winder_encoder_1");
 
   const armRigs = [];
@@ -305,19 +297,21 @@ function createWinder3D() {
     const rigGroup = new THREE.Group();
     dynGroup.add(rigGroup);
 
-    let gearWrap, manLWrap, manRWrap, gangWrap, nozWrap;
+    let gearWrap, manLWrap, manRWrap, gangWrap, nozWrap, shaftWrap;
     if (idx === 0) {
       gearWrap = wrapRec("winder_gear_bay_1");
       manLWrap = wrapRec("winder_mandrel_vtol_l");
       manRWrap = wrapRec("winder_mandrel_vtol_r");
       gangWrap = null; // Bay #1 nozzle rides on wrapGangMaster
       nozWrap = wrapRec("winder_nozzle_1");
+      shaftWrap = wrapRec("winder_shaft_bay_1");
     } else if (idx === 1) {
       gearWrap = wrapRec("winder_gear_bay_2");
       manLWrap = wrapRec("winder_mandrel_quad_l");
       manRWrap = wrapRec("winder_mandrel_quad_r");
       gangWrap = wrapRec("winder_gang_bar_2");
       nozWrap = wrapRec("winder_nozzle_2");
+      shaftWrap = wrapRec("winder_shaft_bay_2");
     } else {
       cloneRecordMesh(tplBay, OX, yBay, 0, rigGroup);
       gearWrap = cloneRecordMesh(idx % 2 === 1 ? tplGear24Odd : tplGear24Even, OX + 5.0, yBay, SPINDLE_Z, rigGroup);
@@ -325,16 +319,9 @@ function createWinder3D() {
       manRWrap = cloneRecordMesh(tplManR, OX + 72.1, yBay, SPINDLE_Z, rigGroup);
       gangWrap = cloneRecordMesh(tplGang, WIND_X, yBay, GANG_BAR_Z, rigGroup);
       nozWrap = cloneRecordMesh(tplNoz, WIND_X, yBay, NOZZLE_TOP_Z, rigGroup);
+      shaftWrap = cloneRecordMesh(tplShaft, OX + 2.0, yBay, SPINDLE_Z - 2.6, rigGroup);
       cloneRecordMesh(tplSpool, OX + 135, yBay, 0, rigGroup);
     }
-
-    // M5 Steel Spindle Shaft running through 24T gear -> bearings -> split mandrel
-    const shaftLen = idx === 0 ? 92 : 84;
-    const shaftCx = idx === 0 ? OX + 49 : OX + 46;
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, shaftLen, 16), steelMat);
-    shaft.rotation.z = Math.PI / 2;
-    shaft.position.set(shaftCx, yBay, SPINDLE_Z);
-    rigGroup.add(shaft);
 
     // Dynamic 3D copper coil loops around X-axis centered at (WIND_X, yBay, SPINDLE_Z)
     const coilGroup = new THREE.Group();
@@ -366,7 +353,7 @@ function createWinder3D() {
 
     const rig = {
       idx, yBay, baseCoilRadius, rigGroup,
-      gearWrap, manLWrap, manRWrap, gangWrap, nozWrap,
+      gearWrap, manLWrap, manRWrap, gangWrap, nozWrap, shaftWrap,
       coilGroup, turnRings, spool, wireSpoolToNoz, wireNozToBobbin, contactDot,
     };
     armRigs[idx] = rig;
@@ -419,6 +406,16 @@ function createWinder3D() {
     wrap.mesh.quaternion.copy(tmpSpinQ).multiply(wrap.baseQuat);
   }
 
+  function spinBedShaftAroundX(wrap, angleRad) {
+    if (!wrap) return;
+    // Printed PETG D-shaft STL sits on z=0..5.2 with axis at local (y=0, z=+2.6)
+    const offsetZ = SPINDLE_Z - wrap.basePos.z; // +2.6 mm
+    wrap.mesh.position.y = wrap.basePos.y + offsetZ * Math.sin(angleRad);
+    wrap.mesh.position.z = SPINDLE_Z - offsetZ * Math.cos(angleRad);
+    tmpSpinQ.setFromAxisAngle(xAxis, angleRad);
+    wrap.mesh.quaternion.copy(tmpSpinQ).multiply(wrap.baseQuat);
+  }
+
   function applyPose(sim) {
     latestSim = { ...latestSim, ...sim };
     const showWinder = state.assembly === "all" || state.assembly === "winder";
@@ -436,16 +433,24 @@ function createWinder3D() {
     const camRatio = Math.max(2, Number(latestSim.camRatio) || 10);
 
     if (state.explode === 0) {
-      // 1. Exact zero-interference meshing gear-train rotations around X!
+      // 1. Exact zero-interference meshing gear & printed PETG shaft rotations around X!
       spinWrapAroundX(wrapPinionTT, -1.5 * baseSpinAngle);
       spinWrapAroundX(wrapRed1_12t, baseSpinAngle);
       spinWrapAroundX(wrapClusterL1, -0.25 * baseSpinAngle);
+      spinBedShaftAroundX(wrapShaftL1, -0.25 * baseSpinAngle);
       spinWrapAroundX(wrapCamGearC2, (1.0 / camRatio) * baseSpinAngle);
+      spinBedShaftAroundX(wrapShaftC2, (1.0 / camRatio) * baseSpinAngle);
       spinWrapAroundX(wrapEncoder1, baseSpinAngle);
 
       // 2. Slide Dovetail Cam Follower Carriage + Master Gang Bar along X via V-groove cam!
       if (wrapCarriage) wrapCarriage.mesh.position.x = wrapCarriage.basePos.x + travOffsetX;
       if (wrapGangMaster) wrapGangMaster.mesh.position.x = wrapGangMaster.basePos.x + travOffsetX;
+    } else {
+      // Restore base orientation when user operates Explode slider
+      spinBedShaftAroundX(wrapShaftL1, 0);
+      spinBedShaftAroundX(wrapShaftC2, 0);
+      if (wrapShaftL1) wrapShaftL1.mesh.position.copy(wrapShaftL1.basePos).addScaledVector(byName.get("winder_shaft_l1").explodeVec, state.explode);
+      if (wrapShaftC2) wrapShaftC2.mesh.position.copy(wrapShaftC2.basePos).addScaledVector(byName.get("winder_shaft_c2").explodeVec, state.explode);
     }
 
     const encSlotOn = Math.floor((latestSim.turns || 0) * 40) % 2 === 0;
@@ -464,8 +469,11 @@ function createWinder3D() {
         spinWrapAroundX(rig.gearWrap, bayAngle);
         spinWrapAroundX(rig.manLWrap, bayAngle);
         spinWrapAroundX(rig.manRWrap, bayAngle);
+        spinBedShaftAroundX(rig.shaftWrap, bayAngle);
         if (rig.gangWrap) rig.gangWrap.mesh.position.x = rig.gangWrap.basePos.x + travOffsetX;
         if (rig.nozWrap) rig.nozWrap.mesh.position.x = rig.nozWrap.basePos.x + travOffsetX;
+      } else if (rig.shaftWrap) {
+        spinWrapAroundX(rig.shaftWrap, 0);
       }
 
       const wholeTurns = Math.min(rig.turnRings.length, Math.floor(armTurns));
