@@ -63,11 +63,11 @@ def test_motor_stls_single_shell_and_flat():
     total = 0
     for key in ("AF-6212-VTOL", "AF-4408-QUAD"):
         parts = manifest[key]["parts"]
-        assert len(parts) == 5
+        assert len(parts) == 12
         for info in parts.values():
             _verify_stl_entry("02-cad-motors", info)
             total += 1
-    assert total == 10
+    assert total == 24
 
 
 def test_winder_jig_single_motor_geared_cam_stls():
@@ -112,9 +112,9 @@ def test_viewer_standard_bundle_and_links():
     winder_js = _read_text("05-viewer/viewer/winder.js")
     manifest = _load("05-viewer/viewer/manifest.json")
 
-    for token in ["kit/kit.css", "three/addons/", 'id="winder"', 'id="w-cam-ratio"', 'id="callout-layer"']:
+    for token in ["kit/kit.css", "three/addons/", 'id="winder"', 'id="w-cam-ratio"', 'id="callout-layer"', 'id="spin-motors"']:
         assert token in html, f"Missing in index.html: {token}"
-    for token in ["initKit", "initWinder", "kit.ready", "wrapCamGearC2", "wrapPinionTT"]:
+    for token in ["initKit", "initWinder", "kit.ready", "wrapCamGearC2", "wrapPinionTT", "createMotors3D"]:
         assert token in app_js, f"Missing in app.js: {token}"
     for token in ["navigator.serial", "ADD_ARM", "JOG_SPINDLE", "AF-6212-VTOL", "AF-4408-QUAD"]:
         assert token in winder_js, f"Missing in winder.js: {token}"
@@ -123,11 +123,14 @@ def test_viewer_standard_bundle_and_links():
     tt_parts = [p for p in manifest["parts"] if "winder_motor_proxy_tt.stl" in p["stl"]]
     assert len(tt_parts) == 1, f"Expected 1 TT motor proxy, found {len(tt_parts)}"
 
-    assert len(manifest["parts"]) == 35
+    assert len(manifest["parts"]) == 51
     assert len(manifest["callouts"]) >= 3
     for p in manifest["parts"]:
         stl_path = os.path.normpath(os.path.join(ROOT, "05-viewer/viewer", p["stl"]))
         assert os.path.isfile(stl_path), f"Missing viewer STL link: {p['stl']}"
+    for asm_key, ma in manifest.get("motor_assemblies", {}).items():
+        mag_path = os.path.normpath(os.path.join(ROOT, "05-viewer/viewer", ma["magnet_stl"]))
+        assert os.path.isfile(mag_path), f"Missing magnet STL for {asm_key}: {ma['magnet_stl']}"
 
 
 def test_3d_boolean_kinematics_and_collisions():

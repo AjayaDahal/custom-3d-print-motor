@@ -100,28 +100,52 @@ def _pairwise_collisions(items: list[tuple[str, Manifold]]) -> list[tuple[str, s
 
 def test_motor_assemblies_zero_collision_across_rotations_and_explode():
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    ma_map = manifest["motor_assemblies"]
+    rotors_stack = ("rotor", "flux_ring", "hw_shaft", "bearing_spacer", "prop_hub", "hw_prop_nut")
+
     for asm in ("af6212", "af4408"):
         parts = [p for p in manifest["parts"] if p["assembly"] == asm]
-        # Static 0% + rotating rotor across 6 angles
+        ma = ma_map[asm]
+        mag_mf = _load_stl_manifold((ROOT / "05-viewer/viewer" / ma["magnet_stl"]).resolve())
+        cx, cy = ma["center_xy"]
+        pcd_r = ma["magnet_pcd_r"]
+        mag_n = ma["magnet_count"]
+
+        def _build_magnets(angle_deg: float = 0.0, exp: float = 0.0) -> list[tuple[str, Manifold]]:
+            out: list[tuple[str, Manifold]] = []
+            for side, z0, dz_exp in (
+                ("bot", ma["z_mag_bot"], ma["explode_mag_bot"][2]),
+                ("top", ma["z_mag_top"], ma["explode_mag_top"][2]),
+            ):
+                for i in range(mag_n):
+                    a = math.radians(i * (360.0 / mag_n) + angle_deg)
+                    mx = cx + pcd_r * math.cos(a)
+                    my = cy + pcd_r * math.sin(a)
+                    out.append((f"{asm}_mag_{side}_{i}", mag_mf.translate([mx, my, z0 + exp * dz_exp])))
+            return out
+
+        # Static 0% + rotating complete shaft/rotor/magnet/prop stack across 6 angles (37 meshes/motor)
         for angle_deg in (0.0, 15.0, 30.0, 45.0, 60.0, 90.0):
             placed = []
             for p in parts:
                 mf = _load_stl_manifold((ROOT / "05-viewer/viewer" / p["stl"]).resolve())
                 placed_mf = _place_threejs(mf, p["pos"], p["rot"])
-                if "rotor" in p["name"] or "flux_ring" in p["name"]:
-                    cx, cy = p["pos"][0], p["pos"][1]
-                    placed_mf = placed_mf.translate([-cx, -cy, 0.0]).rotate([0.0, 0.0, angle_deg]).translate([cx, cy, 0.0])
+                if any(tok in p["name"] for tok in rotors_stack):
+                    px, py = p["pos"][0], p["pos"][1]
+                    placed_mf = placed_mf.translate([-px, -py, 0.0]).rotate([0.0, 0.0, angle_deg]).translate([px, py, 0.0])
                 placed.append((p["name"], placed_mf))
+            placed.extend(_build_magnets(angle_deg=angle_deg, exp=0.0))
             hits = _pairwise_collisions(placed)
             assert not hits, f"{asm} rotation angle={angle_deg} deg collisions: {hits}"
 
-        # Explode checks at 50% & 100%
+        # Explode checks at 50% & 100% (all 37 meshes!)
         for exp in (0.5, 1.0):
             placed = []
             for p in parts:
                 mf = _load_stl_manifold((ROOT / "05-viewer/viewer" / p["stl"]).resolve())
                 pos = [p["pos"][k] + exp * p["explode"][k] for k in range(3)]
                 placed.append((p["name"], _place_threejs(mf, pos, p["rot"])))
+            placed.extend(_build_magnets(angle_deg=0.0, exp=exp))
             hits = _pairwise_collisions(placed)
             assert not hits, f"{asm} explode={exp*100:.0f}% collisions: {hits}"
 

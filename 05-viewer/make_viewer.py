@@ -48,7 +48,19 @@ def _part(
     note: str,
     kind: str = "printed",
 ) -> dict:
-    density = 1.15 if kind == "hardware" else (8.9 if "Copper" in material else 1.27)
+    mat_l = material.lower()
+    if kind == "hardware" and "proxy" in mat_l:
+        density = 1.15
+    elif "copper" in mat_l:
+        density = 8.90
+    elif any(k in mat_l for k in ("steel", "stainless", "chrome")):
+        density = 7.85
+    elif "neodymium" in mat_l or "n52" in mat_l:
+        density = 7.50
+    elif "aluminum" in mat_l or "alu" in mat_l:
+        density = 2.70
+    else:
+        density = 1.27
     mass = round(vol_cm3 * density, 1)
     return {
         "name": name,
@@ -114,44 +126,87 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
 
     P: list[dict] = []
 
-    # ── AF-6212-VTOL (X = -135, Y = 0) ────────────────────────────────
-    af = "af6212"
-    afg = "AF-6212-VTOL (9N12P)"
+    # ── Complete 9N12P Axial-Flux Motors (AF-6212-VTOL & AF-4408-QUAD) ─
     afs = "02-cad-motors"
-    add(P, "af6212_rotor_bottom", "Bottom Rotor Cup", af, "CF-PETG", afg, afs,
-        "af6212_rotor_bottom.stl", [-135, 0, 0], [0, 0, 0], [0, 0, -28], "#64748b",
-        "Lower dual-rotor cup: 12x N52 Ø10x4 magnets + M5 hub collar")
-    add(P, "af6212_flux_ring", "Magnet Indexing Flux Ring", af, "Steel / PETG Jig", afg, afs,
-        "af6212_flux_ring.stl", [-135, 0, 2.25], [0, 0, 0], [0, 0, -16], "#94a3b8",
-        "12-pole N52 alignment ring seated flush in bottom cup")
-    add(P, "af6212_stator_carrier", "9N Coreless Stator Carrier", af, "CF-PETG", afg, afs,
-        "af6212_stator_carrier.stl", [-135, 0, 6.95], [0, 0, 0], [0, 0, 0], "#3b82f6",
-        "9-pocket epoxy coil carrier + 1x 685ZZ bearing + recessed star-bus wire channel")
-    add(P, "af6212_winding_coil_pack", "9-Coil Bifilar AWG 25 Pack", af, "Copper (Enamel)", afg, afs,
-        "af6212_winding_coil_pack.stl", [-135, 0, 7.25], [0, 0, 0], [0, 0, 14], "#d97724",
-        "9x trapezoidal air-core coils (10 turns, 2-strand bifilar AWG 25, Wye)")
-    add(P, "af6212_rotor_top", "Top Rotor Cup", af, "CF-PETG", afg, afs,
-        "af6212_rotor_top.stl", [-135, 0, 20.30], [180, 0, 0], [0, 0, 32], "#64748b",
-        "Upper dual-rotor cup: 12x N52 magnets facing coils across 0.75 mm airgap")
+    motor_defs = [
+        {
+            "key": "AF-6212-VTOL",
+            "asm": "af6212",
+            "prefix": "af6212",
+            "group": "AF-6212-VTOL (9N12P)",
+            "cx": -135.0,
+            "cy": 0.0,
+            "s": 1.0,
+            "brg": "685ZZ (5x11x5 mm)",
+            "mag": "N52 Ø10x4 mm (12/side)",
+            "shaft": "M5x40 Stainless Hex + Double-D",
+            "coil": "9x air-core coils (10t bifilar AWG 25, Wye + 3-phase stubs)",
+            "mount": "CF-PETG spider mount (19x19 / 25x25 M3 + 3 standoffs + wire saddle)",
+            "gap": "0.75 mm",
+        },
+        {
+            "key": "AF-4408-QUAD",
+            "asm": "af4408",
+            "prefix": "af4408",
+            "group": "AF-4408-QUAD (9N12P)",
+            "cx": -48.0,
+            "cy": 0.0,
+            "s": 0.8,
+            "brg": "MR105ZZ (5x10x4 mm)",
+            "mag": "N52 Ø7x3 mm (12/side)",
+            "shaft": "M5x33.5 Stainless Hex + Double-D",
+            "coil": "9x air-core coils (12t AWG 25, Wye + 3-phase stubs)",
+            "mount": "CF-PETG spider mount (16x16 M3 + 3 standoffs + wire saddle)",
+            "gap": "0.65 mm",
+        },
+    ]
 
-    # ── AF-4408-QUAD (X = -55, Y = 0) ─────────────────────────────────
-    qd = "af4408"
-    qdg = "AF-4408-QUAD (9N12P)"
-    add(P, "af4408_rotor_bottom", "Bottom Rotor Cup", qd, "CF-PETG", qdg, afs,
-        "af4408_rotor_bottom.stl", [-55, 0, 0], [0, 0, 0], [0, 0, -22], "#64748b",
-        "Lower cup: 12x N52 Ø7x3 mm magnets + M5 shaft boss")
-    add(P, "af4408_flux_ring", "Magnet Indexing Ring", qd, "Steel / PETG Jig", qdg, afs,
-        "af4408_flux_ring.stl", [-55, 0, 2.05], [0, 0, 0], [0, 0, -12], "#94a3b8",
-        "12-pole radial magnet indexing washer seated inside rotor cup")
-    add(P, "af4408_stator_carrier", "9N Coreless Stator Carrier", qd, "CF-PETG", qdg, afs,
-        "af4408_stator_carrier.stl", [-55, 0, 5.65], [0, 0, 0], [0, 0, 0], "#3b82f6",
-        "48 mm 9-pocket stator carrier + MR105ZZ (5x10x4) bearing + recessed bus channel")
-    add(P, "af4408_winding_coil_pack", "9-Coil AWG 25 Pack", qd, "Copper (Enamel)", qdg, afs,
-        "af4408_winding_coil_pack.stl", [-55, 0, 5.95], [0, 0, 0], [0, 0, 11], "#d97724",
-        "9x trapezoidal air-core coils (12 turns AWG 25, Wye)")
-    add(P, "af4408_rotor_top", "Top Rotor Cup", qd, "CF-PETG", qdg, afs,
-        "af4408_rotor_top.stl", [-55, 0, 15.80], [180, 0, 0], [0, 0, 26], "#64748b",
-        "Upper rotor cup facing stator coils across 0.65 mm airgap")
+    for md in motor_defs:
+        p = md["prefix"]
+        asm = md["asm"]
+        grp = md["group"]
+        cx, cy = md["cx"], md["cy"]
+        s = md["s"]
+        c = cad_motors[md["key"]]["assembly_coords"]
+        e = lambda dz: [0.0, 0.0, round(dz * s, 1)]
+
+        add(P, f"{p}_mount_base", "Standoff Frame Mount", asm, "CF-PETG", grp, afs,
+            f"{p}_mount_base.stl", [cx, cy, 0.0], [0, 0, 0], e(-58), "#334155", md["mount"])
+        add(P, f"{p}_hw_shaft_m5", "M5 Hex Bolt Shaft", asm, "Stainless Steel", grp, afs,
+            f"{p}_hw_shaft_m5.stl", [cx, cy, c["z_shaft"]], [0, 0, 0], e(-40), "#e2e8f0",
+            f"{md['shaft']} locking bottom hex socket & top double-D", kind="hardware")
+        add(P, f"{p}_rotor_bottom", "Bottom Rotor Cup", asm, "CF-PETG", grp, afs,
+            f"{p}_rotor_bottom.stl", [cx, cy, c["z_rotor_bot"]], [0, 0, 0], e(-31), "#475569",
+            f"Vented lower rotor bell + M5 hex socket + 12x {md['mag']} pockets")
+        add(P, f"{p}_flux_ring_bottom", "Bottom Flux-Return Ring", asm, "Mild Steel", grp, afs,
+            f"{p}_flux_ring.stl", [cx, cy, c["z_flux_bot"]], [0, 0, 0], e(-21), "#94a3b8",
+            "Laser-cut 1.2 mm steel back-iron ring boosting airgap flux & indexing magnets", kind="hardware")
+        add(P, f"{p}_hw_bearing_bottom", f"Lower Bearing ({md['brg'].split()[0]})", asm, "Chrome Steel", grp, afs,
+            f"{p}_hw_bearing.stl", [cx, cy, c["z_brg_bot"]], [0, 0, 0], e(-6), "#cbd5e1",
+            f"Lower {md['brg']} shielded ball bearing seated in stator turret", kind="hardware")
+        add(P, f"{p}_stator_carrier", "9N Coreless Stator Carrier", asm, "CF-PETG", grp, afs,
+            f"{p}_stator_carrier.stl", [cx, cy, c["z_stator"]], [0, 0, 0], [0, 0, 0], "#3b82f6",
+            f"9-pocket stator + dual {md['brg'].split()[0]} turret + 180 deg wire slot + Wye channel")
+        add(P, f"{p}_winding_coil_pack", "9-Coil Copper Pack + Leads", asm, "Copper (Enamel)", grp, afs,
+            f"{p}_winding_coil_pack.stl", [cx, cy, c["z_coils"]], [0, 0, 0], e(11), "#d97724", md["coil"])
+        add(P, f"{p}_bearing_spacer", "Inner-Race Preload Spacer", asm, "CF-PETG", grp, afs,
+            f"{p}_bearing_spacer.stl", [cx, cy, c["z_spacer"]], [0, 0, 0], e(18), "#38bdf8",
+            "Precision inner-race compression sleeve isolating ball races from axial clamp load")
+        add(P, f"{p}_hw_bearing_top", f"Upper Bearing ({md['brg'].split()[0]})", asm, "Chrome Steel", grp, afs,
+            f"{p}_hw_bearing.stl", [cx, cy, c["z_brg_top"]], [0, 0, 0], e(26), "#cbd5e1",
+            f"Upper {md['brg']} shielded ball bearing seated in top turret pocket", kind="hardware")
+        add(P, f"{p}_flux_ring_top", "Top Flux-Return Ring", asm, "Mild Steel", grp, afs,
+            f"{p}_flux_ring.stl", [cx, cy, c["z_flux_top"]], [0, 0, 0], e(44), "#94a3b8",
+            "Upper 1.2 mm steel flux-return ring closing dual-rotor magnetic circuit", kind="hardware")
+        add(P, f"{p}_rotor_top", "Top Rotor Cup", asm, "CF-PETG", grp, afs,
+            f"{p}_rotor_top.stl", [cx, cy, c["z_rotor_top"]], [180, 0, 0], e(55), "#475569",
+            f"Vented upper bell with double-D anti-slip bore + {md['gap']} airgap")
+        add(P, f"{p}_prop_hub", "Cooling Prop Hub", asm, "CF-PETG", grp, afs,
+            f"{p}_prop_hub.stl", [cx, cy, c["z_prop_hub"]], [0, 0, 0], e(68), "#64748b",
+            "6-blade impeller flange + stepped prop centering spigot + double-D lock")
+        add(P, f"{p}_hw_prop_nut", "M5 Spinner Prop Locknut", asm, "Anodized Aluminum", grp, afs,
+            f"{p}_hw_prop_nut.stl", [cx, cy, c["z_prop_nut"]], [0, 0, 0], e(80), "#f97316",
+            "Flanged 8 mm hex M5 prop clamping nut + aerodynamic spinner cap", kind="hardware")
 
     # ── 1-Motor Geared V-Groove Barrel-Cam Winder (OX = +75, Z = 48) ──
     wj = "winder"
@@ -296,9 +351,9 @@ def _build_checks(motors: dict, cad_motors: dict, cad_winder: dict) -> list[dict
         },
         {
             "id": "motor_stl_single_shell",
-            "title": "Motor STLs single-shell & Z=0",
-            "pass": m_single and len(m_parts) == 10,
-            "detail": f"{len(m_parts)}/10 STLs watertight, shells == 1, z_min == 0.0",
+            "title": "Complete Motor STLs single-shell & Z=0",
+            "pass": m_single and len(m_parts) == 24,
+            "detail": f"{len(m_parts)}/24 STLs watertight (CF-PETG mounts, stators, rotors, prop hubs + M5 shafts, bearings, magnets, steel rings)",
         },
         {
             "id": "winder_stl_single_shell",
@@ -312,10 +367,10 @@ def _build_checks(motors: dict, cad_motors: dict, cad_winder: dict) -> list[dict
 def _build_checklist() -> list[dict]:
     return [
         {
-            "phase": "1. Print 9N12P Coreless Motors (CF-PETG)",
+            "phase": "1. Print Complete 9N12P Coreless Motors (CF-PETG)",
             "items": [
-                {"id": "print_vtol", "label": "Print AF-6212-VTOL stator carrier, dual rotor cups & flux ring"},
-                {"id": "print_quad", "label": "Print AF-4408-QUAD stator carrier, dual rotor cups & flux ring"},
+                {"id": "print_vtol", "label": "Print AF-6212-VTOL mount base, stator carrier, spacer, dual rotor cups & prop hub"},
+                {"id": "print_quad", "label": "Print AF-4408-QUAD mount base, stator carrier, spacer, dual rotor cups & prop hub"},
             ],
         },
         {
@@ -333,10 +388,10 @@ def _build_checklist() -> list[dict]:
             ],
         },
         {
-            "phase": "4. Wind Coils & Assemble Motors",
+            "phase": "4. Wind Coils & Assemble Complete Motors",
             "items": [
                 {"id": "wind_coils", "label": "Wind 9x VTOL & 9x QUAD coils from 1 AWG 25 spool; release split cheeks"},
-                {"id": "bond_magnets", "label": "Epoxy pot coils in stator carriers, glue N52 magnets & ESC bench test"},
+                {"id": "bond_magnets", "label": "Seat dual 685ZZ/MR105ZZ bearings + M5 hex bolt, bond 24x N52 magnets & steel rings, solder 3.5 mm ESC bullets"},
             ],
         },
     ]
@@ -354,13 +409,54 @@ def main() -> None:
     n_parts = len(parts)
     checks = _build_checks(motors, cad_motors, cad_winder)
 
+    vc = cad_motors.get("AF-6212-VTOL", {}).get("assembly_coords", {})
+    qc = cad_motors.get("AF-4408-QUAD", {}).get("assembly_coords", {})
+    motor_assemblies = {
+        "af6212": {
+            "center_xy": [-135.0, 0.0],
+            "magnet_stl": "../../02-cad-motors/stl/af6212_hw_magnet_n52.stl",
+            "magnet_pcd_r": vc.get("magnet_pcd_r", 22.5),
+            "magnet_count": vc.get("magnet_count", 12),
+            "magnet_dia": 10.0,
+            "magnet_t": 4.0,
+            "z_mag_bot": vc.get("z_mag_bot", 9.5),
+            "z_mag_top": vc.get("z_mag_top", 21.4),
+            "explode_mag_bot": [0.0, 0.0, -13.0],
+            "explode_mag_top": [0.0, 0.0, 34.0],
+            "wire_exit_x": -135.0 - 35.8,
+            "wire_exit_z": round(vc.get("z_coils", 14.55) + 4.5, 3),
+            "wire_saddle_x": -135.0 - 38.8,
+            "wire_saddle_z": 7.5,
+            "wire_end_x": -135.0 - 58.0,
+            "wire_dia": vc.get("wire_dia", 1.1),
+        },
+        "af4408": {
+            "center_xy": [-48.0, 0.0],
+            "magnet_stl": "../../02-cad-motors/stl/af4408_hw_magnet_n52.stl",
+            "magnet_pcd_r": qc.get("magnet_pcd_r", 16.5),
+            "magnet_count": qc.get("magnet_count", 12),
+            "magnet_dia": 7.0,
+            "magnet_t": 3.0,
+            "z_mag_bot": qc.get("z_mag_bot", 8.7),
+            "z_mag_top": qc.get("z_mag_top", 17.5),
+            "explode_mag_bot": [0.0, 0.0, -11.0],
+            "explode_mag_top": [0.0, 0.0, 27.0],
+            "wire_exit_x": -48.0 - 25.8,
+            "wire_exit_z": round(qc.get("z_coils", 12.65) + 2.6, 3),
+            "wire_saddle_x": -48.0 - 28.8,
+            "wire_saddle_z": 6.5,
+            "wire_end_x": -48.0 - 39.0,
+            "wire_dia": qc.get("wire_dia", 0.95),
+        },
+    }
+
     manifest = {
         "project": "drone-motor-lab",
         "title": "Drone Motor Lab",
-        "eyebrow": "DRONE-MOTOR LAB · 9N12P CORELESS MOTORS & 1-MOTOR V-GROOVE CAM WINDER",
+        "eyebrow": "DRONE-MOTOR LAB · COMPLETE 9N12P CORELESS MOTORS & 1-MOTOR V-GROOVE CAM WINDER",
         "summary": (
             f"AF-6212 ({vtol_p.get('kv', 648):.0f} Kv) · AF-4408 ({quad_p.get('kv', 1232):.0f} Kv) · "
-            "1-Motor Geared V-Groove Cam Winder (0 Leadscrews, 48 mm Y-Bays)"
+            "Complete Bolt-On Motor Assemblies (M5 Shaft + Dual Bearings + N52) & 1-Motor Cam Winder"
         ),
         "assemblies": [
             {"id": "all", "label": "All (Bench)"},
@@ -370,14 +466,15 @@ def main() -> None:
         ],
         "winder_origin": [WINDER_OX, WINDER_OY, WINDER_OZ],
         "winder_coords": cad_winder.get("coordinates", {}),
+        "motor_assemblies": motor_assemblies,
         "parts": parts,
         "callouts": [
-            {"part": "af6212_stator_carrier", "text": "AF-6212 Stator (9N12P)"},
+            {"part": "af6212_hw_prop_nut", "text": "AF-6212 Complete (M5 Shaft + Dual 685ZZ)"},
+            {"part": "af6212_stator_carrier", "text": "9N Stator + Dual-Bearing Turret"},
+            {"part": "af4408_hw_prop_nut", "text": "AF-4408 Complete Quad (MR105ZZ)"},
             {"part": "winder_tt_master", "text": "Sole Yellow TT Motor (1 Total)"},
             {"part": "winder_gear_bay_1", "text": "24T Geared Bay #1 (1.5:1)"},
-            {"part": "winder_gear_bay_2", "text": "Motorless Bay #2 (48 mm)"},
             {"part": "winder_cam_gear_c2", "text": "40T V-Groove Barrel Cam"},
-            {"part": "winder_cam_carriage", "text": "Printed Dovetail Follower"},
         ],
         "motors": motors,
         "headline": [

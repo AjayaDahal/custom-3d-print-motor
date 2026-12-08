@@ -13,6 +13,8 @@ const VIEWS = [
   { name: "Top",                 dir: [0.001, -0.02, 1.0], distMul: 1.55 },
   { name: "Front",               dir: [0.0, -1.0, 0.14],   distMul: 1.65 },
   { name: "Side",                dir: [1.0, 0.0, 0.18],    distMul: 1.65 },
+  { name: "AF-6212 close-up",    dir: [0.42, -0.84, 0.42], distMul: 2.35, focus: "af6212" },
+  { name: "AF-4408 close-up",    dir: [0.42, -0.84, 0.42], distMul: 2.35, focus: "af4408" },
   { name: "Winder close-up",     dir: [0.46, -0.84, 0.56], distMul: 1.44, focus: "winder" },
 ];
 
@@ -25,6 +27,7 @@ const state = {
   labels: true,
   xray: false,
   spin: false,
+  spinMotors: false,
   selected: null,
   isolated: null,
 };
@@ -32,9 +35,22 @@ const state = {
 const records = [];
 const byName = new Map();
 const callouts = [];
-let manifest, kit, scene, camera, renderer, controls, winder3D;
+let manifest, kit, scene, camera, renderer, controls, winder3D, motors3D;
 const assemblyGroup = new THREE.Group();
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
+function materialProfile(matName) {
+  const m = String(matName || "").toLowerCase();
+  if (m.includes("copper")) return { metalness: 0.62, roughness: 0.28, matColor: "#d97724" };
+  if (m.includes("chrome")) return { metalness: 0.68, roughness: 0.22, matColor: "#e2e8f0" };
+  if (m.includes("stainless")) return { metalness: 0.64, roughness: 0.24, matColor: "#cbd5e1" };
+  if (m.includes("steel")) return { metalness: 0.58, roughness: 0.30, matColor: "#94a3b8" };
+  if (m.includes("aluminum") || m.includes("alu")) return { metalness: 0.52, roughness: 0.28, matColor: "#f97316" };
+  if (m.includes("neodymium") || m.includes("n52")) return { metalness: 0.68, roughness: 0.20, matColor: "#93c5fd" };
+  if (m.includes("cf-petg")) return { metalness: 0.14, roughness: 0.56, matColor: "#334155" };
+  if (m.includes("proxy")) return { metalness: 0.15, roughness: 0.55, matColor: "#facc15" };
+  return { metalness: 0.14, roughness: 0.48, matColor: "#eab308" };
+}
 
 async function boot() {
   try {
@@ -48,6 +64,7 @@ async function boot() {
 
     setupScene();
     await loadParts();
+    motors3D = await createMotors3D();
     winder3D = createWinder3D();
     setupKit();
     setupCallouts();
@@ -94,11 +111,14 @@ function setupScene() {
   controls.dampingFactor = 0.08;
   controls.autoRotateSpeed = 1.4;
 
-  scene.add(new THREE.HemisphereLight(0xc8d8f0, 0x1e2530, 0.85));
-  const key = new THREE.DirectionalLight(0xfff4e6, 1.35);
+  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x263142, 0.95));
+  const key = new THREE.DirectionalLight(0xfff4e6, 1.45);
   key.position.set(240, -260, 360);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x6699dd, 0.65);
+  const fill = new THREE.DirectionalLight(0xdbeafe, 0.65);
+  fill.position.set(-220, -240, 140);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x6699dd, 0.7);
   rim.position.set(-240, 220, 140);
   scene.add(rim);
 
@@ -155,10 +175,11 @@ async function loadParts() {
   await Promise.all((manifest.parts || []).map((item) => new Promise((resolve, reject) => {
     loader.load(item.stl, (geom) => {
       geom.computeVertexNormals();
+      const prof = materialProfile(item.material);
       const mat = new THREE.MeshStandardMaterial({
         color: new THREE.Color(item.color || "#64748b"),
-        metalness: 0.18,
-        roughness: 0.48,
+        metalness: prof.metalness,
+        roughness: prof.roughness,
       });
       const mesh = new THREE.Mesh(geom, mat);
       const pos = item.pos || [0, 0, 0];
@@ -168,11 +189,14 @@ async function loadParts() {
       mesh.userData = { name: item.name, item };
       assemblyGroup.add(mesh);
 
+      const baseRot = new THREE.Euler(rot[0] * DEG, rot[1] * DEG, rot[2] * DEG);
       const rec = {
         item,
         mesh,
+        prof,
         basePos: new THREE.Vector3(pos[0], pos[1], pos[2]),
-        baseRot: new THREE.Euler(rot[0] * DEG, rot[1] * DEG, rot[2] * DEG),
+        baseRot,
+        baseQuat: new THREE.Quaternion().setFromEuler(baseRot),
         explodeVec: new THREE.Vector3(...(item.explode || [0, 0, 0])),
         hidden: false,
       };
@@ -181,6 +205,212 @@ async function loadParts() {
       resolve();
     }, undefined, (err) => reject(new Error(`Failed to load ${item.stl}: ${err}`)));
   })));
+}
+
+// ---------------------------------------------------------------------------
+// Complete 3D Axial-Flux Motor Hardware & Live Spin Engine
+//   - Instances 24x N52 beveled magnets per motor (12 bottom + 12 top) with
+//     alternating Red (N) / Blue (S) airgap-facing polarity rings
+//   - Renders 3-phase silicone ESC leads (U red, V yellow, W blue) + 3.5 mm
+//     gold bullet connectors emerging from 180 deg stator slot through mount
+//   - Smooth live Z-axis rotation of the complete rotor/magnet/shaft/prop stack
+// ---------------------------------------------------------------------------
+async function createMotors3D() {
+  const loader = new STLLoader();
+  const rootGroup = new THREE.Group();
+  rootGroup.name = "motors-hardware-3d";
+  scene.add(rootGroup);
+
+  const rotorTokens = ["rotor", "flux_ring", "hw_shaft", "bearing_spacer", "prop_hub", "hw_prop_nut"];
+  const phaseDefs = [
+    { dy: -2.0, color: 0xdc2626 }, // Phase U (Red)
+    { dy:  0.0, color: 0xeab308 }, // Phase V (Yellow)
+    { dy:  2.0, color: 0x2563eb }, // Phase W (Blue)
+  ];
+
+  const rigs = [];
+  const entries = Object.entries(manifest.motor_assemblies || {});
+
+  await Promise.all(entries.map(([asmId, ma]) => new Promise((resolve, reject) => {
+    loader.load(ma.magnet_stl, (magGeom) => {
+      magGeom.computeVertexNormals();
+      const asmGroup = new THREE.Group();
+      asmGroup.name = `motor-hw-${asmId}`;
+      rootGroup.add(asmGroup);
+
+      const cx = ma.center_xy[0];
+      const cy = ma.center_xy[1];
+      const pcdR = ma.magnet_pcd_r;
+      const magN = ma.magnet_count || 12;
+      const magDia = ma.magnet_dia || 10.0;
+      const magT = ma.magnet_t || 4.0;
+
+      const nickelMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, metalness: 0.68, roughness: 0.20 });
+      const northMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.25, roughness: 0.35 });
+      const southMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.25, roughness: 0.35 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.68, roughness: 0.22 });
+      const shrinkMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.1, roughness: 0.72 });
+      const allMats = [nickelMat, northMat, southMat, goldMat, shrinkMat];
+
+      const ringGeo = new THREE.TorusGeometry(magDia * 0.34, Math.max(0.22, magDia * 0.03), 8, 24);
+
+      function makeMagnetRing(zBase, isTop) {
+        const g = new THREE.Group();
+        g.position.set(cx, cy, zBase);
+        for (let i = 0; i < magN; i++) {
+          const ang = (i * 2 * Math.PI) / magN;
+          const mx = pcdR * Math.cos(ang);
+          const my = pcdR * Math.sin(ang);
+          const magMesh = new THREE.Mesh(magGeom, nickelMat);
+          magMesh.position.set(mx, my, 0);
+          g.add(magMesh);
+
+          const isNorth = isTop ? (i % 2 === 1) : (i % 2 === 0);
+          const polRing = new THREE.Mesh(ringGeo, isNorth ? northMat : southMat);
+          polRing.position.set(mx, my, isTop ? -0.06 : magT + 0.06);
+          g.add(polRing);
+        }
+        asmGroup.add(g);
+        return g;
+      }
+
+      const botMagRing = makeMagnetRing(ma.z_mag_bot, false);
+      const topMagRing = makeMagnetRing(ma.z_mag_top, true);
+
+      // 3-Phase Silicone ESC Leads + 3.5 mm Gold Bullet Connectors
+      const escLeadsGroup = new THREE.Group();
+      asmGroup.add(escLeadsGroup);
+      const wireRadius = Math.max(0.55, (ma.wire_dia || 1.0) * 0.65);
+      const shrinkGeo = new THREE.CylinderGeometry(1.55, 1.55, 3.2, 14);
+      const bulletGeo = new THREE.CylinderGeometry(1.75, 1.75, 6.2, 16);
+      const tipGeo = new THREE.SphereGeometry(1.75, 12, 8);
+
+      for (const ph of phaseDefs) {
+        const wireMat = new THREE.MeshStandardMaterial({ color: ph.color, metalness: 0.08, roughness: 0.62 });
+        allMats.push(wireMat);
+
+        const y0 = cy + ph.dy;
+        const yEnd = cy + ph.dy * 1.55;
+        const zEnd = 4.2;
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(ma.wire_exit_x + 0.3, y0, ma.wire_exit_z),
+          new THREE.Vector3(ma.wire_saddle_x + 0.4, y0, ma.wire_exit_z - 1.4),
+          new THREE.Vector3(ma.wire_saddle_x, y0, ma.wire_saddle_z),
+          new THREE.Vector3(ma.wire_saddle_x - 3.6, cy + ph.dy * 1.28, zEnd + 0.4),
+          new THREE.Vector3(ma.wire_end_x + 7.2, yEnd, zEnd),
+        ]);
+        const wireMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, wireRadius, 10, false), wireMat);
+        escLeadsGroup.add(wireMesh);
+
+        const shrink = new THREE.Mesh(shrinkGeo, shrinkMat);
+        shrink.rotation.z = Math.PI / 2;
+        shrink.position.set(ma.wire_end_x + 5.8, yEnd, zEnd);
+        escLeadsGroup.add(shrink);
+
+        const bullet = new THREE.Mesh(bulletGeo, goldMat);
+        bullet.rotation.z = Math.PI / 2;
+        bullet.position.set(ma.wire_end_x + 1.4, yEnd, zEnd);
+        escLeadsGroup.add(bullet);
+
+        const tip = new THREE.Mesh(tipGeo, goldMat);
+        tip.position.set(ma.wire_end_x - 1.6, yEnd, zEnd);
+        escLeadsGroup.add(tip);
+      }
+
+      const rotRecs = records.filter(
+        (r) => r.item.assembly === asmId && rotorTokens.some((tok) => r.item.name.includes(tok))
+      );
+
+      rigs.push({
+        asmId,
+        ma,
+        asmGroup,
+        botMagRing,
+        topMagRing,
+        escLeadsGroup,
+        rotRecs,
+        allMats,
+        nickelMat,
+        spinAngle: 0,
+        spinSpeed: asmId === "af6212" ? 3.8 : 5.4,
+      });
+      resolve();
+    }, undefined, (err) => reject(new Error(`Failed to load ${ma.magnet_stl}: ${err}`)));
+  })));
+
+  const zAxis = new THREE.Vector3(0, 0, 1);
+  const zSpinQ = new THREE.Quaternion();
+
+  function applySpin(rig) {
+    rig.botMagRing.rotation.z = rig.spinAngle;
+    rig.topMagRing.rotation.z = rig.spinAngle;
+    zSpinQ.setFromAxisAngle(zAxis, rig.spinAngle);
+    for (const rec of rig.rotRecs) {
+      rec.mesh.quaternion.copy(zSpinQ).multiply(rec.baseQuat);
+    }
+  }
+
+  function updateLook() {
+    for (const rig of rigs) {
+      const ma = rig.ma;
+      const asmVisible = (state.assembly === "all" || state.assembly === rig.asmId) && !state.isolated;
+      rig.asmGroup.visible = asmVisible;
+
+      const eb = ma.explode_mag_bot || [0, 0, 0];
+      const et = ma.explode_mag_top || [0, 0, 0];
+      rig.botMagRing.position.set(
+        ma.center_xy[0] + eb[0] * state.explode,
+        ma.center_xy[1] + eb[1] * state.explode,
+        ma.z_mag_bot + eb[2] * state.explode
+      );
+      rig.topMagRing.position.set(
+        ma.center_xy[0] + et[0] * state.explode,
+        ma.center_xy[1] + et[1] * state.explode,
+        ma.z_mag_top + et[2] * state.explode
+      );
+      rig.escLeadsGroup.visible = asmVisible;
+
+      if (state.colorMode === "Material") {
+        rig.nickelMat.color.set("#93c5fd");
+      } else if (state.colorMode === "Mass") {
+        rig.nickelMat.color.set("#38bdf8");
+      } else {
+        rig.nickelMat.color.set("#dbeafe");
+      }
+
+      const planes = state.section === "none" ? [] : [clipPlane];
+      for (const m of rig.allMats) {
+        m.transparent = state.xray;
+        m.opacity = state.xray ? 0.32 : 1.0;
+        m.depthWrite = !state.xray;
+        m.clippingPlanes = planes;
+        m.needsUpdate = true;
+      }
+    }
+  }
+
+  function updateSpin(dt) {
+    if (!state.spinMotors) return;
+    for (const rig of rigs) {
+      rig.spinAngle = (rig.spinAngle + dt * rig.spinSpeed) % (Math.PI * 2);
+      applySpin(rig);
+    }
+  }
+
+  function resetSpin() {
+    for (const rig of rigs) {
+      rig.spinAngle = 0;
+      applySpin(rig);
+    }
+  }
+
+  function getBoundsObjects(asmFilter) {
+    return rigs
+      .filter((r) => r.asmGroup.visible && (asmFilter === "all" || r.asmId === asmFilter))
+      .map((r) => r.asmGroup);
+  }
+
+  return { updateLook, updateSpin, resetSpin, getBoundsObjects };
 }
 
 // ---------------------------------------------------------------------------
@@ -532,7 +762,8 @@ function createWinder3D() {
       if ($("amount")) $("amount").textContent = "0%";
     }
     applyLook();
-    setView(4);
+    const wIdx = VIEWS.findIndex((v) => v.focus === "winder");
+    setView(wIdx >= 0 ? wIdx : 0);
   }
 
   return {
@@ -586,7 +817,7 @@ function applyLook() {
     if (state.colorMode === "Reference") {
       mat.color.set(r.item.color || "#64748b");
     } else if (state.colorMode === "Material") {
-      mat.color.set(r.item.material === "CF-PETG" ? "#475569" : "#eab308");
+      mat.color.set(r.prof?.matColor || (r.item.material === "CF-PETG" ? "#334155" : "#eab308"));
     } else {
       const t = hi === lo ? 0.5 : (r.item.mass_g - lo) / (hi - lo);
       mat.color.setHSL(0.58 - t * 0.56, 0.78, 0.5);
@@ -600,6 +831,7 @@ function applyLook() {
     mat.clippingPlanes = state.section === "none" ? [] : [clipPlane];
     mat.needsUpdate = true;
   }
+  if (motors3D) motors3D.updateLook();
   if (winder3D) winder3D.update({});
 }
 
@@ -626,9 +858,13 @@ function setLabels(on) {
 function setView(idx) {
   state.view = ((idx % VIEWS.length) + VIEWS.length) % VIEWS.length;
   const v = VIEWS[state.view];
+  const focusAsm = v.focus || state.assembly;
   const box = new THREE.Box3();
-  const targetRecs = visibleRecords(v.focus || state.assembly);
+  const targetRecs = visibleRecords(focusAsm);
   (targetRecs.length ? targetRecs : records).forEach((r) => box.expandByObject(r.mesh));
+  if (motors3D && (focusAsm === "all" || focusAsm === "af6212" || focusAsm === "af4408")) {
+    motors3D.getBoundsObjects(focusAsm).forEach((g) => box.expandByObject(g));
+  }
   if (winder3D && (v.focus === "winder" || state.assembly === "winder")) {
     winder3D.getBoundsObjects().forEach((g) => box.expandByObject(g));
   }
@@ -638,7 +874,9 @@ function setView(idx) {
   box.getSize(size);
   const radius = Math.max(45, size.length() * 0.5);
   const dir = new THREE.Vector3(...v.dir).normalize();
-  camera.position.copy(center).addScaledVector(dir, radius * (v.distMul || 1.55));
+  const isMotorFocus = focusAsm === "af6212" || focusAsm === "af4408";
+  const distMul = isMotorFocus && state.explode > 0.05 ? Math.max(v.distMul || 2.35, 2.65) : (v.distMul || 1.55);
+  camera.position.copy(center).addScaledVector(dir, radius * distMul);
   controls.target.copy(center);
   controls.update();
 
@@ -731,6 +969,9 @@ function wireModelTab() {
   $("quick-labels").onclick = () => setLabels(!state.labels);
   $("xray").onchange = (e) => { state.xray = e.target.checked; applyLook(); };
   $("spin").onchange = (e) => { state.spin = e.target.checked; controls.autoRotate = state.spin; };
+  if ($("spin-motors")) {
+    $("spin-motors").onchange = (e) => { state.spinMotors = e.target.checked; };
+  }
   $("show-all-btn").onchange = (e) => {
     if (e.target.checked) {
       records.forEach((r) => { r.hidden = false; });
@@ -745,6 +986,8 @@ function wireModelTab() {
     state.explode = 0; $("explode").value = 0; $("amount").textContent = "0%";
     state.xray = false; $("xray").checked = false;
     state.spin = false; $("spin").checked = false; controls.autoRotate = false;
+    state.spinMotors = false; if ($("spin-motors")) $("spin-motors").checked = false;
+    if (motors3D) motors3D.resetSpin();
     state.isolated = null;
     records.forEach((r) => { r.hidden = false; });
     $("show-all-btn").checked = true;
@@ -961,8 +1204,13 @@ function frame() {
   updateCallouts();
 }
 
+let lastFrameTime = performance.now();
 function animate() {
   requestAnimationFrame(animate);
+  const now = performance.now();
+  const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+  lastFrameTime = now;
+  if (motors3D) motors3D.updateSpin(dt);
   frame();
 }
 

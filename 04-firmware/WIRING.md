@@ -61,16 +61,20 @@
 | Drive Motor | Yellow TT Dual-Shaft Geared DC Motor (`1:48`, `~0.08 N·m`) | **1** | **0** |
 | MCU & Driver | Arduino Uno/Nano + (`L293D` IC or `IRLZ44N` MOSFET + `1N4007`) | **1 + 1** | **0** |
 | IR Encoder & E-Stop | `FC-03` / `ITR9608` IR Slotted Sensor + Latching E-Stop Switch | **1 + 1** | **0** |
-| Bearings (`685ZZ`) | `5 × 11 × 5 mm` shielded (`AF-6212-VTOL` motor ONLY — **0 on winder!**) | **1** | **0** |
-| Bearing (`MR105ZZ`) | `5 × 10 × 4 mm` (`AF-4408-QUAD` motor ONLY — **0 on winder!**) | **1** | **0** |
-| Motor Shaft Bolts | `1× M5×25 mm` (`AF-6212`) + `1× M5×20 mm` (`AF-4408`) — **0 steel rods on winder!** | **2 bolts** | **0** |
+| Bearings (`685ZZ`) | `5 × 11 × 5 mm` shielded (`AF-6212-VTOL` dual-bearing turret — **0 on winder!**) | **2** | **0** |
+| Bearings (`MR105ZZ`) | `5 × 10 × 4 mm` shielded (`AF-4408-QUAD` dual-bearing turret — **0 on winder!**) | **2** | **0** |
+| Motor Shaft Bolts | `1× M5×40 mm` (`AF-6212`) + `1× M5×33.5 mm` (`AF-4408`) Stainless Hex Bolt + Double-D flat — **0 steel rods on winder!** | **2 bolts** | **0** |
+| Motor Prop Locknuts | Flanged `M5` hex spinner prop locknut (`1` per motor) | **2 nuts** | **0** |
+| Steel Flux-Return Rings | Laser-cut `1.2 mm` mild-steel back-iron washer (`2` per motor: top & bottom rotor) | **2 + 2** | **0** |
+| Motor Fasteners | `3× M3×22` stator standoff bolts + `4× M2.5×8` (`AF-6212`) / `4× M2.2×6` (`AF-4408`) prop-hub bolts | **1 set / motor** | **0** |
+| ESC Phase Connectors | `3.5 mm` gold bullet connectors + heatshrink (`3` per motor, `U/V/W` silicone leads) | **3 + 3** | **0** |
 | Printed Winder Shafts & C-Clips | `winder_petg_shaft_*` (`Ø6.0 × 5.2 mm` flat D-shafts) + `winder_petg_cclip` | **Printed** | **+1 Bay PETG shaft + C-clip** |
-| Fasteners | `2× M3×30` (TT cradle), `3× M4×16` (gang bar carriage & bay lap joint) | **5 bolts** | **+1× M4×16** |
+| Winder Fasteners | `2× M3×30` (TT cradle), `3× M4×16` (gang bar carriage & bay lap joint) | **5 bolts** | **+1× M4×16** |
 | Magnet Wire | **AWG 25** Enameled Copper (1 single spool winds both motors: `~10 m` needed) | **1 spool** | — |
-| N52 Magnets | `24× Ø10×4 mm` (`AF-6212-VTOL`) + `24× Ø7×3 mm` (`AF-4408-QUAD`) | **24 + 24** | — |
+| N52 Magnets | `24× Ø10×4 mm` (`AF-6212-VTOL`, 12/side) + `24× Ø7×3 mm` (`AF-4408-QUAD`, 12/side) | **24 + 24** | — |
 
 ### B. 3D-Printed Parts (`03-cad-winder-jig/stl/` in PETG & `02-cad-motors/stl/` in CF-PETG)
-*Every STL verified watertight single-shell (`shells == 1`) with `z_min == 0.0` (support-free flat-bed printing).*
+*Every STL verified watertight single-shell (`shells == 1`) with `z_min == 0.0` (support-free flat-bed printing). Note: `02-cad-motors/stl/` exports 24 total STLs (12/motor = 6 printable CF-PETG structural STLs + 6 metal/copper/hardware assembly reference STLs).*
 
 | STL File | Role | Qty | Solid Vol (`cm³`) | ~Mass @40% infill (`g`) |
 |---|---|---|---|---|
@@ -96,5 +100,6 @@
 | `winder_mandrel_vtol_left/right.stl` | Split-cheek removable mandrel (`6.2 mm` VTOL, PETG D-bore) | 1 pair | 2.52 pair | ~3 g pair |
 | `winder_mandrel_quad_left/right.stl` | Split-cheek removable mandrel (`4.0 mm` QUAD, PETG D-bore) | 1 pair | 1.84 pair | ~2 g pair |
 | `winder_spool_holder.stl` | Copper supply spool stand + tensioner pad | 2+ | 24.72 | ~18 g ea |
-| `af6212_*.stl` (5 parts, CF-PETG) | `Ø68 mm` VTOL stator, top/bot rotor cups, flux ring, coil pack | 1 set | 34.85 set | ~32 g motor |
-| `af4408_*.stl` (5 parts, CF-PETG) | `Ø48 mm` QUAD stator, top/bot rotor cups, flux ring, coil pack | 1 set | 15.37 set | ~15 g motor |
+| `af6212_{mount_base,stator_carrier,bearing_spacer,rotor_bottom,rotor_top,prop_hub}.stl` | `Ø68 mm` VTOL printed CF-PETG set (standoff mount, dual-bearing stator, spacer, vented bells, impeller prop hub) | 6 STLs | 42.79 set | ~40 g motor |
+| `af4408_{mount_base,stator_carrier,bearing_spacer,rotor_bottom,rotor_top,prop_hub}.stl` | `Ø48 mm` QUAD printed CF-PETG set (standoff mount, dual-bearing stator, spacer, vented bells, impeller prop hub) | 6 STLs | 20.11 set | ~19 g motor |
+| `<p>_{flux_ring,winding_coil_pack,hw_bearing,hw_magnet_n52,hw_shaft_m5,hw_prop_nut}.stl` | Metal/copper hardware assembly STLs (`12` total across both motors; non-printed BOM parts) | 6 STLs / motor | — | Metal / Cu |

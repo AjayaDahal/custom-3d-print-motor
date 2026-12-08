@@ -28,7 +28,7 @@
       "active_inner_radius": 17.5,
       "active_outer_radius": 27.5,
       "mandrel_core_span_mm": 14.0,
-      "bearing_spec": "625ZZ (5x16x5mm)",
+      "bearing_spec": "2x 685ZZ (5x11x5mm)",
       "shaft_diameter_mm": 5.0
     },
     "winding_plan": {
@@ -136,7 +136,7 @@
       "active_inner_radius": 13.5,
       "active_outer_radius": 19.5,
       "mandrel_core_span_mm": 10.5,
-      "bearing_spec": "625ZZ (5x16x5mm)",
+      "bearing_spec": "2x MR105ZZ (5x10x4mm)",
       "shaft_diameter_mm": 5.0
     },
     "winding_plan": {

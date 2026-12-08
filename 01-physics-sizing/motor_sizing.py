@@ -8,7 +8,7 @@ Electromagnetic, thermal, and coil-winding sizing calculator for two
 
 Both motors share:
   - Pure air-core trapezoidal coils (zero laminated silicon steel needed)
-  - 9N12P dual-rotor topology with M5 stainless steel shaft + dual 625ZZ bearings
+  - 9N12P dual-rotor topology with M5 stainless steel bolt shaft + dual bearings (685ZZ / MR105ZZ)
   - Supple AWG 25 magnet wire sized for >= 2.0x Yellow TT geared motor torque margin
 
 Standard library only. Python 3.10+.
@@ -421,7 +421,7 @@ def make_af_6212_vtol() -> MotorSpec:
         active_inner_radius=17.5,
         active_outer_radius=27.5,
         mandrel_core_span_mm=14.0,
-        bearing_spec="625ZZ (5x16x5mm)",
+        bearing_spec="2x 685ZZ (5x11x5mm)",
         shaft_diameter_mm=5.0,
     )
 
@@ -456,7 +456,7 @@ def make_af_4408_quad() -> MotorSpec:
         active_inner_radius=13.5,
         active_outer_radius=19.5,
         mandrel_core_span_mm=10.5,
-        bearing_spec="625ZZ (5x16x5mm)",
+        bearing_spec="2x MR105ZZ (5x10x4mm)",
         shaft_diameter_mm=5.0,
     )
 
