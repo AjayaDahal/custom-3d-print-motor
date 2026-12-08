@@ -126,7 +126,7 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         "12-pole N52 alignment ring seated flush in bottom cup")
     add(P, "af6212_stator_carrier", "9N Coreless Stator Carrier", af, "CF-PETG", afg, afs,
         "af6212_stator_carrier.stl", [-135, 0, 6.95], [0, 0, 0], [0, 0, 0], "#3b82f6",
-        "9-pocket epoxy coil carrier + 685ZZ bearing + recessed star-bus wire channel")
+        "9-pocket epoxy coil carrier + 1x 685ZZ bearing + recessed star-bus wire channel")
     add(P, "af6212_winding_coil_pack", "9-Coil Bifilar AWG 25 Pack", af, "Copper (Enamel)", afg, afs,
         "af6212_winding_coil_pack.stl", [-135, 0, 7.25], [0, 0, 0], [0, 0, 14], "#d97724",
         "9x trapezoidal air-core coils (10 turns, 2-strand bifilar AWG 25, Wye)")
@@ -208,9 +208,9 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         "winder_wire_nozzle.stl", [ox + 69.0, 48, 97], [180, 0, 0], [26, 26, 12], "#ef4444",
         "Vertical PTFE-lined copper wire nozzle tracking cam stroke over Bay #2")
 
-    add(P, "winder_encoder_1", "20-Slot Optical Encoder", wj, wjm, wjg, wjs,
+    add(P, "winder_encoder_1", "20-Slot IR Encoder Disc (Bay #1)", wj, wjm, wjg, wjs,
         "winder_encoder_wheel_20slot.stl", [ox + 91.9, 0, 48], [0, 90, 0], [20, 0, 14], "#38bdf8",
-        "Single Ø28 mm 20-slot wheel on Bay #1 tailstock counts exact turns (INT0 D2)")
+        "Single Ø28 mm 20-slot wheel interrupted by 1x IR FC-03/ITR9608 fork sensor (INT0 D2); gear-locked +Y bays need no extra sensors")
 
     add(P, "winder_mandrel_vtol_l", "VTOL Split Mandrel (Core)", wj, wjm, wjg, wjs,
         "winder_mandrel_vtol_left.stl", [ox + 63.4, 0, 48], [0, 90, 0], [-6, 0, 18], "#d97706",
@@ -270,9 +270,9 @@ def _build_checks(motors: dict, cad_motors: dict, cad_winder: dict) -> list[dict
         },
         {
             "id": "cam_gear_sync",
-            "title": "Mechanical axial-cam traverse sync (0 sensors)",
+            "title": "45° V-Groove Barrel Cam sync (0 sensors)",
             "pass": vp.get("cam_gear_ratio") == 10.0 and qp.get("cam_gear_ratio") == 12.0,
-            "detail": "VTOL 10.0:1 (5 turns L->R + 5 R->L, 6.2 mm) · QUAD 12.0:1 (4.0 mm) · 0 leadscrews/LM8UU",
+            "detail": "VTOL 10.0:1 (5 turns L->R + 5 R->L, 6.2 mm) · QUAD 12.0:1 (4.0 mm) · positive-drive both ways",
         },
         {
             "id": "coil_fill_factor",
@@ -305,17 +305,17 @@ def _build_checklist() -> list[dict]:
             ],
         },
         {
-            "phase": "2. Print 1-Motor Geared Cam Winder (PETG)",
+            "phase": "2. Print 1-Motor V-Groove Cam Winder (PETG)",
             "items": [
                 {"id": "print_bases", "label": "Print Master Drive Base + 48 mm Add-On Bays + Dovetail Cam Carriage"},
-                {"id": "print_gears", "label": "Print 16T, 24T bays, 12T, 48T+16T cluster, 40T Axial Cam & split mandrels"},
+                {"id": "print_gears", "label": "Print 16T, 24T bays, 12T, 48T+16T cluster, 40T V-Groove Cam & split mandrels"},
             ],
         },
         {
             "phase": "3. Assemble Minimal Hardware & Wire 1 Motor",
             "items": [
-                {"id": "mount_hardware", "label": "Insert M5 shafts + 685ZZ bearings; drop in the 1 single Yellow TT motor"},
-                {"id": "wire_minimal", "label": "Wire D9 PWM (MOSFET or 1/2 L293D) + D2 20-slot optical sensor + D6 E-Stop"},
+                {"id": "mount_hardware", "label": "Insert M5 shafts (96/88/42/48 mm) + 8x 685ZZ bearings; mount the 1 Yellow TT motor"},
+                {"id": "wire_minimal", "label": "Wire D9 PWM (MOSFET or 1/2 L293D) + D2 1x IR fork sensor (FC-03/ITR9608) + D6 E-Stop"},
             ],
         },
         {
@@ -343,10 +343,10 @@ def main() -> None:
     manifest = {
         "project": "drone-motor-lab",
         "title": "Drone Motor Lab",
-        "eyebrow": "DRONE-MOTOR LAB · 9N12P CORELESS MOTORS & 1-MOTOR GEARED CAM WINDER",
+        "eyebrow": "DRONE-MOTOR LAB · 9N12P CORELESS MOTORS & 1-MOTOR V-GROOVE CAM WINDER",
         "summary": (
             f"AF-6212 ({vtol_p.get('kv', 648):.0f} Kv) · AF-4408 ({quad_p.get('kv', 1232):.0f} Kv) · "
-            "1-Motor Geared Axial-Cam Winder (0 Leadscrews, 48 mm Y-Bays)"
+            "1-Motor Geared V-Groove Cam Winder (0 Leadscrews, 48 mm Y-Bays)"
         ),
         "assemblies": [
             {"id": "all", "label": "All (Bench)"},
@@ -362,7 +362,7 @@ def main() -> None:
             {"part": "winder_tt_master", "text": "Sole Yellow TT Motor (1 Total)"},
             {"part": "winder_gear_bay_1", "text": "24T Geared Bay #1 (1.5:1)"},
             {"part": "winder_gear_bay_2", "text": "Motorless Bay #2 (48 mm)"},
-            {"part": "winder_cam_gear_c2", "text": "40T Axial-Cam Auto-Traverse"},
+            {"part": "winder_cam_gear_c2", "text": "40T V-Groove Barrel Cam"},
             {"part": "winder_cam_carriage", "text": "Printed Dovetail Follower"},
         ],
         "motors": motors,
@@ -370,7 +370,7 @@ def main() -> None:
             ["AF-6212 / AF-4408", f"{vtol_p.get('kv', 648):.0f} Kv / {quad_p.get('kv', 1232):.0f} Kv"],
             ["Drive Motors Needed", "1 Yellow TT Total"],
             ["Mechanical Cam Ratio", f"{vtol_p.get('cam_gear_ratio', 10):.0f}:1 VTOL / {quad_p.get('cam_gear_ratio', 12):.0f}:1 QUAD"],
-            ["Add-On Bay Plastic", "39.6 cm3 (48 mm wide, 0 motors)"],
+            ["Add-On Bay Plastic", "43.4 cm3 (48 mm wide, 0 motors)"],
         ],
         "checks": checks,
         "checklist": _build_checklist(),

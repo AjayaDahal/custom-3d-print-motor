@@ -1,49 +1,92 @@
-# Wiring Guide & Slashed-Resource Bill of Materials — 1-Motor Geared Axial-Cam Coil Winder
+# Wiring Guide & Verified Bill of Materials — 1-Motor V-Groove Barrel-Cam Winder
 
-> **System Concept:** ONE single Yellow TT motor drives all motorless modular `+Y` bays AND the entire automatic level-winding traverse through a 2-stage 3D-printed spur gear train and axial face-cam.  
+> **System Concept:** ONE single Yellow TT motor drives all `+Y` motorless spindle bays AND the positive-drive 45° V-Groove Barrel Cam traverse (zero 2nd motor, zero M8 leadscrew, zero LM8UU bearings, zero limit switches, zero springs).  
 > **Firmware:** [coil_winder.ino](coil_winder/coil_winder.ino) (`coil_winder_v3_single_motor`)
 
 ---
 
 ## 1. Resource Savings vs Dual-Motor Leadscrew Winder
 
-| Component | Old 2-Motor Design | **New 1-Motor Geared Cam Design** |
+| Component | Old 2-Motor Design | **Verified 1-Motor V-Groove Cam Design** |
 |---|---|---|
-| Yellow TT Geared Motors | 2 + 1 per bay | **1 TOTAL (even for 2–4 bays)** |
-| M8 Threaded Leadscrew + Brass Nut | 1× bought metal kit | **0 (eliminated)** |
-| Ø8 mm Smooth Rods + LM8UU Bearings | 2 rods + 2 LM8UU | **0 (printed 45° dovetail slide)** |
-| Limit Switches (`D4`, `D5`) | 2 switches | **0 (mechanical cam auto-reverses)** |
-| Add-On Bay Filament (`Y` pitch) | `80 mm` (`128 cm³`) | **`48 mm` (`39.6 cm³` — 69% less plastic!)** |
-| Power Driver Needed | Full L293D Dual H-Bridge | **Half L293D OR 1× logic-level MOSFET** |
+| Yellow TT Geared Motors | 2 + 1 per bay | **1 TOTAL (powers up to 4× VTOL or 9× QUAD bays)** |
+| M8 Leadscrew + Brass Nut | 1× bought metal kit | **0 (eliminated)** |
+| Ø8 mm Smooth Rods + LM8UU Bearings | 2 rods + 2 LM8UU | **0 (printed 45° dovetail slide on base)** |
+| Endstop Microswitches (`D4`, `D5`) | 2 switches | **0 (45° V-Groove cam positively reverses both ways)** |
+| Add-On Bay Filament (`Y` pitch) | `80 mm` (`128.0 cm³`) | **`48 mm` (`43.4 cm³` — ~66% less filament per bay)** |
+| Motor Power Driver | Full L293D Dual H-Bridge | **Half L293D OR 1× logic-level MOSFET** |
 
 ---
 
-## 2. Minimal Arduino Wiring (4 Signal Pins + Motor Supply)
+## 2. Sensor Clarification: IR Slotted Optical Interrupter (Not a Standalone LED)
 
-| Signal | Arduino Pin | Notes |
+- **Sensor Used:** **1× IR Slotted Optical Interrupter Module** (`FC-03` / `LM393` / `ITR9608`), mounted on the Bay #1 rear tailstock bracket (`X = 93.0 mm`).
+- **How It Works:** One side of the U-shaped fork shines an **infrared (940 nm) IR LED** through the `20` perimeter slots of the printed cyan encoder disc (`winder_encoder_wheel_20slot.stl`); the opposite side holds an **IR phototransistor** feeding an LM393 comparator (`OUT -> Arduino D2 / INT0`).
+  - *(Note: The small sphere shown above the fork in the 3D viewer represents the module's status indicator LED blinking with each slot pulse—not the IR beam itself.)*
+- **Why Only Bay #1 Needs the Encoder Wheel:** Because Bays `#1, #2, #3...` are **mechanically gear-locked `1:1`** via meshing `24T, m = 2.0` spur gears along `+Y`, they cannot slip out of phase. Every turn on Bay #1 is guaranteed identical to every other bay (with alternating CW/CCW direction), so **1 sensor on Bay #1 counts every bay simultaneously** and keeps the tailstock compact.
+
+---
+
+## 3. Minimal Arduino Wiring (4 Signal Pins + Motor Rail)
+
+| Signal | Arduino Pin | Connection / Notes |
 |---|---|---|
-| Motor Speed PWM | **D9** | Drives L293D Pin 1 (`EN1,2`) OR IRLZ44N MOSFET Gate (+10 kΩ pulldown) |
+| Motor Speed PWM | **D9** | Drives L293D Pin 1 (`EN1,2`) OR `IRLZ44N` MOSFET Gate (+`10 kΩ` gate-to-GND pulldown + `1N4007` flyback diode across motor) |
 | Motor Dir / Dynamic Brake | **D8 (`IN1`), D7 (`IN2`)** | Optional (L293D only): `IN1=H, IN2=L` spin; `IN1=H, IN2=H` active brake |
-| 20-Slot Optical Fork Encoder | **D2 (`INT0`)** | ITR9608 / LM393 sensor on Bay #1 rear tailstock (`X = 84 mm`) |
-| Emergency Stop Button | **D6 (`INPUT_PULLUP`)** | Active LOW latching push-button -> instant PWM zero |
+| 20-Slot IR Fork Sensor | **D2 (`INT0`)** | `FC-03` / `ITR9608` `VCC -> 5V`, `GND -> GND`, `DO/OUT -> D2` |
+| Emergency Stop Button | **D6 (`INPUT_PULLUP`)** | Active LOW latching push-button to `GND` -> immediate PWM zero |
 
-**Motor Power (`Vcc2`):** External `7.4 V (2S LiPo)` or `6–9 V 2 A` supply on L293D Pin 8 (`Vcc2`) sharing **Common GND** with Arduino + `100 µF` decoupling cap. Single TT draw under `3–4` bay load stays ~`320–450 mA` (within L293D `600 mA` continuous rating).
-
----
-
-## 3. Printable Gear Train & Mechanical Traverse Timing
-
-1. **Main Power Bus (`X = 9 mm`, `m = 2.0`):** `16T` TT pinion -> `24T` Bay #1 (`1.5:1` torque boost -> **`0.108 N·m`** at Bay #1) -> meshes tooth-for-tooth (`48 mm` pitch diameter == `BAY_PITCH`) with Bay #2, #3, ... `24T` gears along `+Y`.
-2. **Stage-1 Reduction (`X = 27 mm`, `m = 1.5`, `C = 45.0 mm`):** `12T` on Bay #1 -> `48T` on Compound Layshaft `L1` (`4.000:1`).
-3. **Stage-2 + Integrated Axial Face-Cam (`X = 36 mm`, `m = 1.5`, `C = 42.0 mm`):**
-   - **VTOL Mode (`10.000:1` exact = 5 turns L→R + 5 turns R→L):** `16T` -> `40T` with `6.2 mm` linear-pitch face cam.
-   - **QUAD Mode (`12.000:1` exact = 6 turns L→R + 6 turns R→L):** `14T` -> `42T` with `4.0 mm` linear-pitch face cam.
+**Motor Power (`Vcc2`):** Connect external `7.4 V (2S LiPo)` or `6–9 V 2 A` DC supply to L293D Pin 8 (`Vcc2`) sharing **Common GND** with Arduino + `100 µF` electrolytic capacitor across `Vcc2–GND`. Single TT motor draw across `2–3` bays stays ~`320–450 mA` (within L293D `600 mA` continuous limit).
 
 ---
 
-## 4. Hardware BOM (Winder + Both 9N12P Axial Motors)
+## 4. Printable Gear Train & 45° V-Groove Barrel Cam Mechanics
 
-- **1x Yellow TT Geared Motor** (`1:48`, `0.080 N·m`), **1x Arduino Uno/Nano**, **1x L293D IC (or 1x IRLZ44N MOSFET)**, **1x ITR9608 Optical Sensor**, **1x E-Stop switch**
-- **Short Ø5 mm Shafting & `685ZZ (5x11x5 mm)` Bearings** (no `Ø8 mm` rods, no `M8` leadscrew, no `LM8UU` bearings!)
-- **1 Spool AWG 25 Enamel Copper Magnet Wire** (feeds both `AF-6212-VTOL` bifilar & `AF-4408-QUAD` single-strand)
-- **Motor Magnets & Bearings:** `24x N52 Ø10x4 mm` + `2x 685ZZ` (`AF-6212-VTOL`), `24x N52 Ø7x3 mm` + `2x MR105ZZ` (`AF-4408-QUAD`)
+1. **Main Power Bus (`X = 9.0 mm`, `m = 2.0`):** `16T` TT pinion -> `24T` Bay #1 (`C = 40.0 mm`, **`1.5:1` torque boost -> `0.108 N·m`**) -> meshes tooth-for-tooth (`Dp = 48.0 mm == BAY_PITCH`) with Bay `#2, #3...` `24T` gears along `+Y`.
+2. **Stage-1 Reduction (`X = 27.5 mm`, `m = 1.5`, `C = 45.0 mm`):** `12T` on Bay #1 -> `48T` on Compound Layshaft `L1` (`4.000:1`).
+3. **Stage-2 + Coaxial 45° V-Groove Barrel Cam (`X = 36.5 mm`, `m = 1.5`, `C = 42.0 mm`):**
+   - **VTOL Mode (`10.000:1` exact = 5 turns L→R + 5 R→L):** `16T` (`L1`) -> `40T` drum with `6.2 mm` stroke 45° V-Groove (`R_out = 21.0`, `R_groove = 17.8`).
+   - **QUAD Mode (`12.000:1` exact = 6 turns L→R + 6 R→L):** Swap in `14T` (`48T+14T` cluster) -> `42T` drum with `4.0 mm` stroke 45° V-Groove.
+   - Conical follower pin on `winder_cam_follower_carriage.stl` rides inside the V-groove (`Z = 66.2..71.2`), sliding the `45°` dovetail carriage and lap-jointed overhead gang bar (`Z = 88 mm`) Left ↔ Right without springs.
+
+---
+
+## 5. Complete Verified Bill of Materials (2-Bay Winder + Both Motors)
+
+### A. Off-the-Shelf Hardware & Electronics
+| Item | Spec / Cut List | Qty (2-Bay Setup + Motors) | Per Extra Bay |
+|---|---|---|---|
+| Drive Motor | Yellow TT Dual-Shaft Geared DC Motor (`1:48`, `~0.08 N·m`) | **1** | **0** |
+| MCU & Driver | Arduino Uno/Nano + (`L293D` IC or `IRLZ44N` MOSFET + `1N4007`) | **1 + 1** | **0** |
+| IR Encoder & E-Stop | `FC-03` / `ITR9608` IR Slotted Sensor + Latching E-Stop Switch | **1 + 1** | **0** |
+| Bearings (`685ZZ`) | `5 × 11 × 5 mm` shielded (Bay #1 `×2`, Bay #2 `×2`, `L1 ×2`, `C2 ×2`, `AF-6212 ×1` -> 1× 10-pack covers all!) | **9** | **+2** |
+| Bearing (`MR105ZZ`) | `5 × 10 × 4 mm` (`AF-4408-QUAD` stator carrier) | **1** | — |
+| M5 Stainless Rod (`1× 1 m`) | Cut: `1× 96 mm` (Bay #1 + enc), `1× 88 mm` (Bay #2), `1× 42 mm` (`L1`), `1× 48 mm` (`C2`) + M5 nuts | **1 rod** | **+88 mm rod** |
+| Fasteners | `2× M3×30` (TT cradle), `3× M4×16` (gang bar carriage & bay lap joint) | **5 bolts** | **+1× M4×16** |
+| Magnet Wire | **AWG 25** Enameled Copper (1 single spool winds both motors: `~10 m` needed) | **1 spool** | — |
+| N52 Magnets | `24× Ø10×4 mm` (`AF-6212-VTOL`) + `24× Ø7×3 mm` (`AF-4408-QUAD`) | **24 + 24** | — |
+
+### B. 3D-Printed Parts (`03-cad-winder-jig/stl/` in PETG & `02-cad-motors/stl/` in CF-PETG)
+*Every STL verified watertight single-shell (`shells == 1`) with `z_min == 0.0` (support-free flat-bed printing).*
+
+| STL File | Role | Qty | Solid Vol (`cm³`) | ~Mass @40% infill (`g`) |
+|---|---|---|---|---|
+| `winder_master_drive_base.stl` | Single-motor base + `L1`/`C2` posts + dovetail rail + Bay #1 | 1 | 248.94 | ~145 g |
+| `winder_addon_bay_base.stl` | Compact `48 mm` motorless add-on bay (`+Y` dovetail) | 1+ | 43.43 | ~25 g / bay |
+| `winder_gear_tt_16t.stl` | `16T, m=2.0` TT flat-D motor pinion | 1 | 5.61 | ~5 g |
+| `winder_gear_spindle_24t.stl` | `24T, m=2.0` Bay spur gear (`Dp = 48 mm`) | 2+ | 13.25 | ~11 g ea |
+| `winder_gear_red1_12t.stl` | `12T, m=1.5` Stage-1 pinion on Bay #1 | 1 | 1.38 | ~1.5 g |
+| `winder_gear_cluster_48t_16t.stl` | Compound `48T + 16T` Layshaft cluster (`10:1` VTOL) | 1 | 30.10 | ~22 g |
+| `winder_gear_cluster_48t_14t.stl` | Swappable `48T + 14T` cluster (`12:1` QUAD) | 1 | 29.41 | ~21 g |
+| `winder_cam_gear_vtol_40t.stl` | `40T` + `6.2 mm` 45° V-Groove Barrel Cam (`VTOL`) | 1 | 38.94 | ~28 g |
+| `winder_cam_gear_quad_42t.stl` | Swappable `42T` + `4.0 mm` 45° V-Groove Barrel Cam (`QUAD`) | 1 | 38.56 | ~27 g |
+| `winder_cam_follower_carriage.stl` | 45° dovetail slide + conical cam follower pin | 1 | 25.99 | ~19 g |
+| `winder_gang_bar_master.stl` | Master overhead bridge linking carriage to Bay #1 | 1 | 13.60 | ~10 g |
+| `winder_gang_bar_arm.stl` | Modular `48 mm` overhead lap-jointed arm | 1+ | 5.79 | ~5 g / bay |
+| `winder_wire_nozzle.stl` | Vertical wire guide nozzle (`Z = 97 -> 64 mm`) | 2+ | 1.24 | ~1.5 g ea |
+| `winder_encoder_wheel_20slot.stl` | `20-slot` IR optical interrupter wheel (Bay #1 only) | 1 | 1.33 | ~1.5 g |
+| `winder_mandrel_vtol_left/right.stl` | Split-cheek removable mandrel (`6.2 mm` VTOL) | 1 pair | 2.59 pair | ~3 g pair |
+| `winder_mandrel_quad_left/right.stl` | Split-cheek removable mandrel (`4.0 mm` QUAD) | 1 pair | 1.69 pair | ~2 g pair |
+| `winder_spool_holder.stl` | Copper supply spool stand + tensioner pad | 2+ | 24.72 | ~18 g ea |
+| `af6212_*.stl` (5 parts, CF-PETG) | `Ø68 mm` VTOL stator, top/bot rotor cups, flux ring, coil pack | 1 set | 34.85 set | ~32 g motor |
+| `af4408_*.stl` (5 parts, CF-PETG) | `Ø48 mm` QUAD stator, top/bot rotor cups, flux ring, coil pack | 1 set | 15.37 set | ~15 g motor |

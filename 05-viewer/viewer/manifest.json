@@ -1,8 +1,8 @@
 {
   "project": "drone-motor-lab",
   "title": "Drone Motor Lab",
-  "eyebrow": "DRONE-MOTOR LAB \u00b7 9N12P CORELESS MOTORS & 1-MOTOR GEARED CAM WINDER",
-  "summary": "AF-6212 (648 Kv) \u00b7 AF-4408 (1232 Kv) \u00b7 1-Motor Geared Axial-Cam Winder (0 Leadscrews, 48 mm Y-Bays)",
+  "eyebrow": "DRONE-MOTOR LAB \u00b7 9N12P CORELESS MOTORS & 1-MOTOR V-GROOVE CAM WINDER",
+  "summary": "AF-6212 (648 Kv) \u00b7 AF-4408 (1232 Kv) \u00b7 1-Motor Geared V-Groove Cam Winder (0 Leadscrews, 48 mm Y-Bays)",
   "assemblies": [
     {
       "id": "all",
@@ -167,7 +167,7 @@
         74.39,
         6.4
       ],
-      "note": "9-pocket epoxy coil carrier + 685ZZ bearing + recessed star-bus wire channel"
+      "note": "9-pocket epoxy coil carrier + 1x 685ZZ bearing + recessed star-bus wire channel"
     },
     {
       "name": "af6212_winding_coil_pack",
@@ -906,7 +906,7 @@
     },
     {
       "name": "winder_encoder_1",
-      "label": "20-Slot Optical Encoder",
+      "label": "20-Slot IR Encoder Disc (Bay #1)",
       "assembly": "winder",
       "kind": "printed",
       "material": "PETG",
@@ -937,7 +937,7 @@
         27.87,
         7.0
       ],
-      "note": "Single \u00d828 mm 20-slot wheel on Bay #1 tailstock counts exact turns (INT0 D2)"
+      "note": "Single \u00d828 mm 20-slot wheel interrupted by 1x IR FC-03/ITR9608 fork sensor (INT0 D2); gear-locked +Y bays need no extra sensors"
     },
     {
       "name": "winder_mandrel_vtol_l",
@@ -1169,7 +1169,7 @@
     },
     {
       "part": "winder_cam_gear_c2",
-      "text": "40T Axial-Cam Auto-Traverse"
+      "text": "40T V-Groove Barrel Cam"
     },
     {
       "part": "winder_cam_carriage",
@@ -1409,7 +1409,7 @@
     ],
     [
       "Add-On Bay Plastic",
-      "39.6 cm3 (48 mm wide, 0 motors)"
+      "43.4 cm3 (48 mm wide, 0 motors)"
     ]
   ],
   "checks": [
@@ -1433,9 +1433,9 @@
     },
     {
       "id": "cam_gear_sync",
-      "title": "Mechanical axial-cam traverse sync (0 sensors)",
+      "title": "45\u00b0 V-Groove Barrel Cam sync (0 sensors)",
       "pass": true,
-      "detail": "VTOL 10.0:1 (5 turns L->R + 5 R->L, 6.2 mm) \u00b7 QUAD 12.0:1 (4.0 mm) \u00b7 0 leadscrews/LM8UU"
+      "detail": "VTOL 10.0:1 (5 turns L->R + 5 R->L, 6.2 mm) \u00b7 QUAD 12.0:1 (4.0 mm) \u00b7 positive-drive both ways"
     },
     {
       "id": "coil_fill_factor",
@@ -1471,7 +1471,7 @@
       ]
     },
     {
-      "phase": "2. Print 1-Motor Geared Cam Winder (PETG)",
+      "phase": "2. Print 1-Motor V-Groove Cam Winder (PETG)",
       "items": [
         {
           "id": "print_bases",
@@ -1479,7 +1479,7 @@
         },
         {
           "id": "print_gears",
-          "label": "Print 16T, 24T bays, 12T, 48T+16T cluster, 40T Axial Cam & split mandrels"
+          "label": "Print 16T, 24T bays, 12T, 48T+16T cluster, 40T V-Groove Cam & split mandrels"
         }
       ]
     },
@@ -1488,11 +1488,11 @@
       "items": [
         {
           "id": "mount_hardware",
-          "label": "Insert M5 shafts + 685ZZ bearings; drop in the 1 single Yellow TT motor"
+          "label": "Insert M5 shafts (96/88/42/48 mm) + 8x 685ZZ bearings; mount the 1 Yellow TT motor"
         },
         {
           "id": "wire_minimal",
-          "label": "Wire D9 PWM (MOSFET or 1/2 L293D) + D2 20-slot optical sensor + D6 E-Stop"
+          "label": "Wire D9 PWM (MOSFET or 1/2 L293D) + D2 1x IR fork sensor (FC-03/ITR9608) + D6 E-Stop"
         }
       ]
     },
