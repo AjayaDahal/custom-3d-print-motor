@@ -36,14 +36,24 @@
     "y_c2": -87.0,
     "x_gear_main": 9.0,
     "x_front_tower": 18.0,
-    "x_red1": 27.0,
-    "x_red2": 36.0,
-    "x_wind": 56.0,
-    "x_tail_tower": 76.0,
-    "x_encoder": 84.0,
+    "x_red1": 27.5,
+    "x_red2": 36.5,
+    "x_cam_mid": 49.1,
+    "x_wind": 69.0,
+    "x_tail_tower": 86.0,
+    "x_encoder": 93.0,
     "gang_bar_z": 88.0,
     "nozzle_top_z": 97.0,
-    "nozzle_tip_z": 61.5,
+    "nozzle_tip_z": 64.0,
+    "barrel_cam": {
+      "r_in": 8.0,
+      "r_out": 21.0,
+      "r_groove": 17.8,
+      "vtol_stroke_mm": 6.2,
+      "quad_stroke_mm": 4.0,
+      "follower_pin_rel_x": -19.9,
+      "follower_pin_z_bot": 66.2
+    },
     "gear_ratios": {
       "motor_to_bay1": 1.5,
       "bay1_to_l1": 4.0,
@@ -79,13 +89,13 @@
         -28
       ],
       "color": "#64748b",
-      "mass_g": 14.8,
-      "volume_cm3": 11.64,
-      "triangles": 5866,
+      "mass_g": 11.9,
+      "volume_cm3": 9.41,
+      "triangles": 3306,
       "bbox_mm": [
         68.0,
         68.0,
-        5.78
+        5.08
       ],
       "note": "Lower dual-rotor cup: 12x N52 \u00d810x4 magnets + M5 hub collar"
     },
@@ -101,7 +111,7 @@
       "pos": [
         -135,
         0,
-        1.2
+        2.25
       ],
       "rot": [
         0,
@@ -122,7 +132,7 @@
         56.8,
         1.2
       ],
-      "note": "12-pole N52 alignment ring & magnetic flux return seat"
+      "note": "12-pole N52 alignment ring seated flush in bottom cup"
     },
     {
       "name": "af6212_stator_carrier",
@@ -136,7 +146,7 @@
       "pos": [
         -135,
         0,
-        6.2
+        6.95
       ],
       "rot": [
         0,
@@ -149,15 +159,15 @@
         0
       ],
       "color": "#3b82f6",
-      "mass_g": 15.6,
-      "volume_cm3": 12.24,
-      "triangles": 3280,
+      "mass_g": 14.1,
+      "volume_cm3": 11.09,
+      "triangles": 3288,
       "bbox_mm": [
         72.73,
         74.39,
-        10.4
+        6.4
       ],
-      "note": "9-pocket epoxy coil carrier + dual 685ZZ bearings + M3 frame lugs"
+      "note": "9-pocket epoxy coil carrier + 685ZZ bearing + recessed star-bus wire channel"
     },
     {
       "name": "af6212_winding_coil_pack",
@@ -171,7 +181,7 @@
       "pos": [
         -135,
         0,
-        6.5
+        7.25
       ],
       "rot": [
         0,
@@ -184,13 +194,13 @@
         14
       ],
       "color": "#d97724",
-      "mass_g": 38.3,
-      "volume_cm3": 4.3,
-      "triangles": 868,
+      "mass_g": 26.4,
+      "volume_cm3": 2.96,
+      "triangles": 906,
       "bbox_mm": [
-        57.44,
-        58.33,
-        5.8
+        55.11,
+        55.96,
+        5.6
       ],
       "note": "9x trapezoidal air-core coils (10 turns, 2-strand bifilar AWG 25, Wye)"
     },
@@ -206,7 +216,7 @@
       "pos": [
         -135,
         0,
-        19.55
+        20.3
       ],
       "rot": [
         180,
@@ -219,13 +229,13 @@
         32
       ],
       "color": "#64748b",
-      "mass_g": 14.8,
-      "volume_cm3": 11.67,
-      "triangles": 5866,
+      "mass_g": 11.9,
+      "volume_cm3": 9.41,
+      "triangles": 3306,
       "bbox_mm": [
         68.0,
         68.0,
-        5.98
+        5.08
       ],
       "note": "Upper dual-rotor cup: 12x N52 magnets facing coils across 0.75 mm airgap"
     },
@@ -254,13 +264,13 @@
         -22
       ],
       "color": "#64748b",
-      "mass_g": 6.8,
-      "volume_cm3": 5.38,
-      "triangles": 5852,
+      "mass_g": 5.5,
+      "volume_cm3": 4.32,
+      "triangles": 3292,
       "bbox_mm": [
         48.0,
         48.0,
-        4.86
+        4.16
       ],
       "note": "Lower cup: 12x N52 \u00d87x3 mm magnets + M5 shaft boss"
     },
@@ -276,7 +286,7 @@
       "pos": [
         -55,
         0,
-        1.0
+        2.05
       ],
       "rot": [
         0,
@@ -297,7 +307,7 @@
         41.8,
         1.2
       ],
-      "note": "12-pole radial magnet indexing washer"
+      "note": "12-pole radial magnet indexing washer seated inside rotor cup"
     },
     {
       "name": "af4408_stator_carrier",
@@ -311,7 +321,7 @@
       "pos": [
         -55,
         0,
-        4.8
+        5.65
       ],
       "rot": [
         0,
@@ -324,15 +334,15 @@
         0
       ],
       "color": "#3b82f6",
-      "mass_g": 6.9,
-      "volume_cm3": 5.46,
-      "triangles": 3280,
+      "mass_g": 5.9,
+      "volume_cm3": 4.62,
+      "triangles": 3304,
       "bbox_mm": [
         53.6,
         54.3,
-        7.6
+        4.5
       ],
-      "note": "48 mm 9-pocket stator carrier + dual MR105ZZ (5x10x4) bearings"
+      "note": "48 mm 9-pocket stator carrier + MR105ZZ (5x10x4) bearing + recessed bus channel"
     },
     {
       "name": "af4408_winding_coil_pack",
@@ -346,7 +356,7 @@
       "pos": [
         -55,
         0,
-        5.1
+        5.95
       ],
       "rot": [
         0,
@@ -359,13 +369,13 @@
         11
       ],
       "color": "#d97724",
-      "mass_g": 14.2,
-      "volume_cm3": 1.59,
-      "triangles": 874,
+      "mass_g": 9.1,
+      "volume_cm3": 1.03,
+      "triangles": 910,
       "bbox_mm": [
-        41.76,
-        42.4,
-        3.9
+        39.36,
+        39.97,
+        3.7
       ],
       "note": "9x trapezoidal air-core coils (12 turns AWG 25, Wye)"
     },
@@ -381,7 +391,7 @@
       "pos": [
         -55,
         0,
-        14.95
+        15.8
       ],
       "rot": [
         180,
@@ -394,13 +404,13 @@
         26
       ],
       "color": "#64748b",
-      "mass_g": 6.9,
-      "volume_cm3": 5.4,
-      "triangles": 5852,
+      "mass_g": 5.5,
+      "volume_cm3": 4.32,
+      "triangles": 3292,
       "bbox_mm": [
         48.0,
         48.0,
-        5.06
+        4.16
       ],
       "note": "Upper rotor cup facing stator coils across 0.65 mm airgap"
     },
@@ -429,13 +439,13 @@
         0
       ],
       "color": "#334155",
-      "mass_g": 299.9,
-      "volume_cm3": 236.14,
-      "triangles": 3292,
+      "mass_g": 316.2,
+      "volume_cm3": 248.94,
+      "triangles": 3124,
       "bbox_mm": [
-        116.0,
+        127.0,
         154.5,
-        61.5
+        64.0
       ],
       "note": "Holds the 1 single Yellow TT motor, L1 layshaft, C2 cam pedestal, X-dovetail rail & Bay #1"
     },
@@ -460,15 +470,15 @@
       ],
       "explode": [
         0,
-        22,
+        26,
         0
       ],
       "color": "#334155",
-      "mass_g": 50.3,
-      "volume_cm3": 39.57,
-      "triangles": 1220,
+      "mass_g": 55.2,
+      "volume_cm3": 43.43,
+      "triangles": 1204,
       "bbox_mm": [
-        80.0,
+        90.0,
         54.5,
         57.0
       ],
@@ -494,16 +504,16 @@
         0
       ],
       "explode": [
-        -24,
+        0,
         -14,
-        12
+        42
       ],
       "color": "#eab308",
-      "mass_g": 29.7,
-      "volume_cm3": 25.83,
-      "triangles": 996,
+      "mass_g": 29.4,
+      "volume_cm3": 25.6,
+      "triangles": 820,
       "bbox_mm": [
-        33.5,
+        25.8,
         64.5,
         22.4
       ],
@@ -524,23 +534,23 @@
         48
       ],
       "rot": [
-        0,
+        11.25,
         90,
         0
       ],
       "explode": [
+        0,
         -14,
-        -14,
-        12
+        52
       ],
       "color": "#f59e0b",
-      "mass_g": 8.1,
-      "volume_cm3": 6.39,
-      "triangles": 638,
+      "mass_g": 7.1,
+      "volume_cm3": 5.61,
+      "triangles": 628,
       "bbox_mm": [
-        35.33,
-        35.33,
-        11.0
+        34.84,
+        34.84,
+        9.0
       ],
       "note": "16T pinion on TT dual-flat shaft boosting torque 1.5x into Bay #1 24T gear"
     },
@@ -566,16 +576,16 @@
       "explode": [
         -12,
         0,
-        12
+        14
       ],
       "color": "#38bdf8",
-      "mass_g": 18.2,
-      "volume_cm3": 14.36,
-      "triangles": 836,
+      "mass_g": 16.8,
+      "volume_cm3": 13.25,
+      "triangles": 828,
       "bbox_mm": [
-        51.35,
-        51.35,
-        11.0
+        50.86,
+        50.86,
+        9.0
       ],
       "note": "24T Bay #1 main gear (Dp = 48 mm) meshing directly with 16T motor & Bay #2 24T"
     },
@@ -594,23 +604,23 @@
         48
       ],
       "rot": [
-        0,
+        7.5,
         90,
         0
       ],
       "explode": [
         -12,
-        22,
-        12
+        26,
+        14
       ],
       "color": "#0ea5e9",
-      "mass_g": 18.2,
-      "volume_cm3": 14.36,
-      "triangles": 836,
+      "mass_g": 16.8,
+      "volume_cm3": 13.25,
+      "triangles": 828,
       "bbox_mm": [
-        51.35,
-        51.35,
-        11.0
+        50.86,
+        50.86,
+        9.0
       ],
       "note": "24T Bay #2 gear driven tooth-for-tooth from Bay #1 (zero motor needed)"
     },
@@ -624,7 +634,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_gear_red1_12t.stl",
       "download": "../../03-cad-winder-jig/stl/winder_gear_red1_12t.stl",
       "pos": [
-        98.5,
+        99.0,
         0,
         48
       ],
@@ -634,18 +644,18 @@
         0
       ],
       "explode": [
-        -6,
         0,
-        14
+        0,
+        22
       ],
       "color": "#14b8a6",
-      "mass_g": 2.1,
-      "volume_cm3": 1.68,
-      "triangles": 662,
+      "mass_g": 1.8,
+      "volume_cm3": 1.38,
+      "triangles": 648,
       "bbox_mm": [
-        20.48,
-        20.48,
-        9.0
+        20.12,
+        20.12,
+        7.5
       ],
       "note": "12T m=1.5 Stage-1 pinion on Bay #1 driving L1 48T compound gear"
     },
@@ -659,34 +669,34 @@
       "stl": "../../03-cad-winder-jig/stl/winder_gear_cluster_48t_16t.stl",
       "download": "../../03-cad-winder-jig/stl/winder_gear_cluster_48t_16t.stl",
       "pos": [
-        98.5,
+        99.0,
         -45,
         48
       ],
       "rot": [
-        0,
+        3.75,
         90,
         0
       ],
       "explode": [
         0,
-        -18,
-        16
+        -14,
+        28
       ],
       "color": "#2dd4bf",
-      "mass_g": 39.7,
-      "volume_cm3": 31.22,
+      "mass_g": 38.2,
+      "volume_cm3": 30.1,
       "triangles": 1598,
       "bbox_mm": [
-        74.53,
-        74.53,
+        74.15,
+        74.15,
         16.0
       ],
       "note": "48T Stage-1 (4:1) + 16T Stage-2 compound cluster at Y=-45 (swaps with 48T+14T for QUAD)"
     },
     {
       "name": "winder_cam_gear_c2",
-      "label": "40T Gear + 6.2 mm Axial Face Cam",
+      "label": "40T Gear + 45\u00b0 V-Groove Barrel Cam",
       "assembly": "winder",
       "kind": "printed",
       "material": "PETG",
@@ -694,34 +704,34 @@
       "stl": "../../03-cad-winder-jig/stl/winder_cam_gear_vtol_40t.stl",
       "download": "../../03-cad-winder-jig/stl/winder_cam_gear_vtol_40t.stl",
       "pos": [
-        107.5,
+        108.0,
         -87,
         48
       ],
       "rot": [
-        0,
+        183.0,
         90,
         0
       ],
       "explode": [
-        8,
-        -28,
+        6,
+        -46,
         18
       ],
       "color": "#a855f7",
-      "mass_g": 30.0,
-      "volume_cm3": 23.62,
-      "triangles": 1526,
+      "mass_g": 49.5,
+      "volume_cm3": 38.94,
+      "triangles": 2138,
       "bbox_mm": [
-        62.53,
-        62.53,
-        15.2
+        62.15,
+        62.15,
+        25.5
       ],
-      "note": "10:1 exact VTOL cam gear (1 rev = 5 turns L->R + 5 turns R->L); replaces leadscrew & motor #2"
+      "note": "10:1 VTOL V-Groove Barrel Cam (1 rev = 5 L->R + 5 R->L, positive-drive both ways)"
     },
     {
       "name": "winder_cam_carriage",
-      "label": "Dovetail Cam-Follower Carriage",
+      "label": "Dovetail V-Groove Follower",
       "assembly": "winder",
       "kind": "printed",
       "material": "PETG",
@@ -729,7 +739,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_cam_follower_carriage.stl",
       "download": "../../03-cad-winder-jig/stl/winder_cam_follower_carriage.stl",
       "pos": [
-        131.0,
+        144.0,
         0,
         8.2
       ],
@@ -739,20 +749,20 @@
         0
       ],
       "explode": [
-        0,
-        -24,
-        24
+        26,
+        -26,
+        20
       ],
       "color": "#ef4444",
-      "mass_g": 43.3,
-      "volume_cm3": 34.11,
-      "triangles": 670,
+      "mass_g": 33.0,
+      "volume_cm3": 25.99,
+      "triangles": 596,
       "bbox_mm": [
-        35.0,
+        32.5,
         32.0,
         79.8
       ],
-      "note": "Printed 45-deg X-dovetail linear slide + follower arm riding on axial face cam"
+      "note": "Printed 45-deg X-dovetail linear slide + conical follower pin engaging V-groove cam"
     },
     {
       "name": "winder_gang_bar_master",
@@ -764,7 +774,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_gang_bar_master.stl",
       "download": "../../03-cad-winder-jig/stl/winder_gang_bar_master.stl",
       "pos": [
-        131.0,
+        144.0,
         0,
         88
       ],
@@ -774,9 +784,9 @@
         0
       ],
       "explode": [
+        26,
         0,
-        0,
-        38
+        56
       ],
       "color": "#64748b",
       "mass_g": 17.3,
@@ -799,7 +809,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_gang_bar_arm.stl",
       "download": "../../03-cad-winder-jig/stl/winder_gang_bar_arm.stl",
       "pos": [
-        131.0,
+        144.0,
         48,
         88
       ],
@@ -809,9 +819,9 @@
         0
       ],
       "explode": [
-        0,
-        22,
-        38
+        26,
+        26,
+        56
       ],
       "color": "#64748b",
       "mass_g": 7.4,
@@ -834,7 +844,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
       "download": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
       "pos": [
-        131.0,
+        144.0,
         0,
         97
       ],
@@ -844,18 +854,18 @@
         0
       ],
       "explode": [
+        26,
         0,
-        0,
-        48
+        12
       ],
       "color": "#ef4444",
-      "mass_g": 1.7,
-      "volume_cm3": 1.34,
+      "mass_g": 1.6,
+      "volume_cm3": 1.24,
       "triangles": 768,
       "bbox_mm": [
         10.4,
         10.4,
-        35.5
+        33.0
       ],
       "note": "Vertical PTFE-lined copper wire nozzle tracking cam stroke over Bay #1"
     },
@@ -869,7 +879,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
       "download": "../../03-cad-winder-jig/stl/winder_wire_nozzle.stl",
       "pos": [
-        131.0,
+        144.0,
         48,
         97
       ],
@@ -879,18 +889,18 @@
         0
       ],
       "explode": [
-        0,
-        22,
-        48
+        26,
+        26,
+        12
       ],
       "color": "#ef4444",
-      "mass_g": 1.7,
-      "volume_cm3": 1.34,
+      "mass_g": 1.6,
+      "volume_cm3": 1.24,
       "triangles": 768,
       "bbox_mm": [
         10.4,
         10.4,
-        35.5
+        33.0
       ],
       "note": "Vertical PTFE-lined copper wire nozzle tracking cam stroke over Bay #2"
     },
@@ -904,7 +914,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_encoder_wheel_20slot.stl",
       "download": "../../03-cad-winder-jig/stl/winder_encoder_wheel_20slot.stl",
       "pos": [
-        155.5,
+        166.9,
         0,
         48
       ],
@@ -914,7 +924,7 @@
         0
       ],
       "explode": [
-        18,
+        20,
         0,
         14
       ],
@@ -939,7 +949,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_left.stl",
       "download": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_left.stl",
       "pos": [
-        125.4,
+        138.4,
         0,
         48
       ],
@@ -956,11 +966,11 @@
       "color": "#d97706",
       "mass_g": 2.0,
       "volume_cm3": 1.58,
-      "triangles": 492,
+      "triangles": 496,
       "bbox_mm": [
         22.0,
         20.0,
-        11.2
+        10.5
       ],
       "note": "Bay #1 fixed cheek + 6.2 mm drafted core for AF-6212-VTOL"
     },
@@ -974,7 +984,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_right.stl",
       "download": "../../03-cad-winder-jig/stl/winder_mandrel_vtol_right.stl",
       "pos": [
-        134.1,
+        147.1,
         0,
         48
       ],
@@ -1009,7 +1019,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_mandrel_quad_left.stl",
       "download": "../../03-cad-winder-jig/stl/winder_mandrel_quad_left.stl",
       "pos": [
-        126.5,
+        139.5,
         48,
         48
       ],
@@ -1020,17 +1030,17 @@
       ],
       "explode": [
         -6,
-        22,
+        26,
         18
       ],
       "color": "#d97706",
       "mass_g": 1.2,
-      "volume_cm3": 0.96,
+      "volume_cm3": 0.95,
       "triangles": 564,
       "bbox_mm": [
         19.0,
         17.0,
-        9.0
+        8.3
       ],
       "note": "Bay #2 fixed cheek + 4.0 mm drafted core for AF-4408-QUAD"
     },
@@ -1044,7 +1054,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_mandrel_quad_right.stl",
       "download": "../../03-cad-winder-jig/stl/winder_mandrel_quad_right.stl",
       "pos": [
-        133.0,
+        146.0,
         48,
         48
       ],
@@ -1055,7 +1065,7 @@
       ],
       "explode": [
         8,
-        22,
+        26,
         18
       ],
       "color": "#f59e0b",
@@ -1079,7 +1089,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
       "download": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
       "pos": [
-        200.0,
+        210.0,
         0,
         0
       ],
@@ -1089,7 +1099,7 @@
         -90
       ],
       "explode": [
-        26,
+        28,
         0,
         0
       ],
@@ -1114,7 +1124,7 @@
       "stl": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
       "download": "../../03-cad-winder-jig/stl/winder_spool_holder.stl",
       "pos": [
-        200.0,
+        210.0,
         48,
         0
       ],
@@ -1124,8 +1134,8 @@
         -90
       ],
       "explode": [
+        28,
         26,
-        22,
         0
       ],
       "color": "#475569",

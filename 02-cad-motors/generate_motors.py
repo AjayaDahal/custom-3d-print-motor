@@ -63,10 +63,10 @@ VTOL_PARAMS = AxialMotorCADParams(
     stator_od=68.0,
     stator_thickness=6.4,
     hub_od=21.2,               # Wall around 11.2mm 685ZZ bore = (21.2 - 11.2)/2 = 5.0 mm >= 4.9 mm
-    hub_height=10.4,           # Two 5mm 685ZZ pockets (4.5mm each + 1.4mm center shoulder)
+    hub_height=6.4,            # Flush within stator_thickness so both rotors clear by full airgap
     bearing_od=11.2,           # 11.0 mm 685ZZ + 0.2 mm print fit
-    bearing_pocket_depth=4.5,
-    bearing_spec="2x 685ZZ (5x11x5mm)",
+    bearing_pocket_depth=5.1,  # Flush single 685ZZ pocket + 1.3 mm retaining shoulder
+    bearing_spec="685ZZ (5x11x5mm)",
     shaft_bore=5.15,           # M5 stainless steel shaft
     rim_width=4.0,             # Outer stiffening ring r = 30.0..34.0
     spoke_width=3.2,           # 9 radial spokes bridging hub to outer rim
@@ -90,10 +90,10 @@ QUAD_PARAMS = AxialMotorCADParams(
     stator_od=48.0,
     stator_thickness=4.5,
     hub_od=20.0,               # Wall around 10.2mm MR105ZZ bore = (20.0 - 10.2)/2 = 4.9 mm >= 4.9 mm
-    hub_height=7.6,            # Two 4mm MR105ZZ pockets (3.3mm each + 1.0mm center shoulder)
+    hub_height=4.5,            # Flush within stator_thickness so both rotors clear cleanly
     bearing_od=10.2,           # 10.0 mm MR105ZZ + 0.2 mm print fit
-    bearing_pocket_depth=3.3,
-    bearing_spec="2x MR105ZZ (5x10x4mm)",
+    bearing_pocket_depth=4.0,
+    bearing_spec="MR105ZZ (5x10x4mm)",
     shaft_bore=5.15,           # M5 stainless steel shaft
     rim_width=3.2,             # Outer stiffening ring r = 20.8..24.0
     spoke_width=2.5,
@@ -237,44 +237,48 @@ def build_stator_carrier(p: AxialMotorCADParams) -> Manifold:
     for nxt in parts[1:]:
         solid = solid + nxt
 
-    # Carve central shaft clearance + bottom & top bearing pockets leaving center shoulder
+    # Carve central shaft clearance + bearing pocket + bottom star-bus wire routing groove
     r_brg = p.bearing_od / 2.0
     r_shaft_clear = (p.shaft_bore / 2.0) + 0.9  # Inner race clearance hole (no rub!)
     center_hole = _cyl(r_shaft_clear, p.hub_height + 0.6).translate([0.0, 0.0, -0.3])
-    bot_pocket = _cyl(r_brg, p.bearing_pocket_depth + 0.2).translate([0.0, 0.0, -0.2])
     top_pocket = _cyl(r_brg, p.bearing_pocket_depth + 0.2).translate(
         [0.0, 0.0, p.hub_height - p.bearing_pocket_depth]
     )
+    # Recessed annular phase/neutral star-bus channel at Z = 0..1.9 so winding pack sits flush
+    r_bus_in = p.coil_inner_r - 1.6
+    r_bus_out = p.coil_inner_r + 0.8
+    wire_channel = _ring(r_bus_out, r_bus_in, 2.0).translate([0.0, 0.0, -0.1])
 
-    return solid - center_hole - bot_pocket - top_pocket
+    return solid - center_hole - top_pocket - wire_channel
 
 
 def build_rotor_cup(p: AxialMotorCADParams, top: bool) -> Manifold:
     """
     Rotor bell cup with:
       - Intact solid backplate (Z = 0 .. rotor_back_t)
-      - Outer magnet retaining lip + central M5 shaft collet boss
-      - 12 pockets cut to depth `magnet_t` WITHOUT piercing the backplate
-      - M5 center shaft bore + 4x prop mounting holes (top) or 4x dynamic balance/collet holes (bottom)
+      - Outer magnet retaining lip + flush M5 shaft collet boss
+      - Dedicated 1.3 mm annular seat for flux_ring + 12 magnet pockets above seat
     """
     r_outer = p.rotor_od / 2.0
-    pocket_depth = p.magnet_t * 0.72  # Positive magnet pocket retention lip
+    pocket_depth = p.magnet_t * 0.72
     wall_h = p.rotor_back_t + pocket_depth
 
     base_disc = _cyl(r_outer, p.rotor_back_t)
     outer_lip = _ring(r_outer, r_outer - 1.6, wall_h)
-    # Central M5 shaft boss (raised inward to interface cleanly with inner bearing race)
     boss_r = 7.2 if p.stator_od >= 60.0 else 6.0
-    boss_h = wall_h + (0.9 if top else 0.7)
+    boss_h = wall_h
     shaft_boss = _cyl(boss_r, boss_h)
-    # Backing ring bed seat for 12 magnets
     mag_ring = _ring(p.magnet_pcd_r + p.magnet_dia / 2.0 + 1.2, max(boss_r - 0.5, p.magnet_pcd_r - p.magnet_dia / 2.0 - 1.2), wall_h)
 
     solid = base_disc + outer_lip + shaft_boss + mag_ring
 
-    # Carve 12 blind magnet pockets starting at Z = rotor_back_t (leaving intact floor!)
+    # Carve flush annular flux_ring seat (clears rotor_back_t floor completely!)
+    seat_r_out = p.magnet_pcd_r + p.magnet_dia / 2.0 + 1.0
+    seat_r_in = max(p.shaft_bore / 2.0 + 1.6, p.magnet_pcd_r - p.magnet_dia / 2.0 - 1.0)
+    seat_cut = _ring(seat_r_out, seat_r_in, pocket_depth + 0.5).translate([0.0, 0.0, p.rotor_back_t])
+
     r_mag = p.magnet_dia / 2.0
-    cuts: list[Manifold] = [_cyl(p.shaft_bore / 2.0, boss_h + 1.0).translate([0.0, 0.0, -0.5])]
+    cuts: list[Manifold] = [_cyl(p.shaft_bore / 2.0, boss_h + 1.0).translate([0.0, 0.0, -0.5]), seat_cut]
 
     for i in range(p.magnet_count):
         ang = math.radians(i * (360.0 / p.magnet_count))
@@ -317,13 +321,13 @@ def build_flux_ring(p: AxialMotorCADParams) -> Manifold:
 def build_winding_coil_pack(p: AxialMotorCADParams) -> Manifold:
     """
     9-coil trapezoidal air-core copper winding array joined by a continuous
-    thin star/neutral bus collector ring (shells == 1) for visual CAD & explode inspection.
+    star/neutral bus collector ring (shells == 1), sized strictly inside stator windows.
     """
-    coil_h = p.stator_thickness - 0.6
-    r_in = p.coil_inner_r - 1.8
-    r_out = p.coil_outer_r + 1.8
-    half_ang_out = math.radians(15.5)
-    half_ang_in = math.radians(13.5)
+    coil_h = p.stator_thickness - 0.8
+    r_in = p.coil_inner_r - 0.5
+    r_out = p.coil_outer_r + 0.5
+    half_ang_out = math.radians(12.2)
+    half_ang_in = math.radians(10.5)
 
     pts_outer = [
         (r_in * math.cos(-half_ang_in), r_in * math.sin(-half_ang_in)),
@@ -331,11 +335,11 @@ def build_winding_coil_pack(p: AxialMotorCADParams) -> Manifold:
         (r_out * math.cos(half_ang_out), r_out * math.sin(half_ang_out)),
         (r_in * math.cos(half_ang_in), r_in * math.sin(half_ang_in)),
     ]
-    wall = 1.8 if p.stator_od >= 60.0 else 1.4
+    wall = 1.6 if p.stator_od >= 60.0 else 1.2
     r_in_hole = r_in + wall
     r_out_hole = r_out - wall
-    ha_in_h = half_ang_in * 0.55
-    ha_out_h = half_ang_out * 0.65
+    ha_in_h = half_ang_in * 0.52
+    ha_out_h = half_ang_out * 0.62
     pts_inner = [
         (r_in_hole * math.cos(-ha_in_h), r_in_hole * math.sin(-ha_in_h)),
         (r_out_hole * math.cos(-ha_out_h), r_out_hole * math.sin(-ha_out_h)),
@@ -347,11 +351,11 @@ def build_winding_coil_pack(p: AxialMotorCADParams) -> Manifold:
     coil_hole = CrossSection([pts_inner]).extrude(coil_h + 0.4).translate([0.0, 0.0, -0.2])
     single_coil = coil_outer - coil_hole
 
-    # Continuous star/neutral collector bus ring touching inner face of all 9 coils
-    bus_ring = _ring(r_in + 0.9, r_in - 0.7, 1.4)
+    # Star/neutral collector bus sits inside stator bottom wire channel (Z=0..1.4)
+    bus_ring = _ring(p.coil_inner_r + 0.3, p.coil_inner_r - 1.2, 1.4)
     solid = bus_ring
     for i in range(p.coil_count):
-        ang = (i + 0.5) * (360.0 / p.coil_count)  # Placed centered inside the 9 spoke windows!
+        ang = (i + 0.5) * (360.0 / p.coil_count)
         solid = solid + single_coil.rotate([0.0, 0.0, ang])
 
     return solid

@@ -3,6 +3,7 @@
 import json
 import os
 import struct
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -71,7 +72,7 @@ def test_motor_stls_single_shell_and_flat():
 
 def test_winder_jig_single_motor_geared_cam_stls():
     manifest = _load("03-cad-winder-jig/manifest.json")
-    assert manifest["architecture"] == "single_motor_geared_axial_cam_y_bays"
+    assert manifest["architecture"] == "single_motor_geared_vgroove_barrel_cam_y_bays"
     coords = manifest["coordinates"]
     assert coords["bay_pitch_mm"] == 48.0
     assert coords["gear_ratios"]["motor_to_bay1"] == 1.5
@@ -124,3 +125,16 @@ def test_viewer_standard_bundle_and_links():
     for p in manifest["parts"]:
         stl_path = os.path.normpath(os.path.join(ROOT, "05-viewer/viewer", p["stl"]))
         assert os.path.isfile(stl_path), f"Missing viewer STL link: {p['stl']}"
+
+
+def test_3d_boolean_kinematics_and_collisions():
+    venv_py = "/home/ai-is-taking-over/Projects/3D Print/fpv-drone/.venv/bin/python"
+    if not os.path.isfile(venv_py):
+        venv_py = os.sys.executable
+    res = subprocess.run(
+        [venv_py, "-m", "pytest", "-q", os.path.join(ROOT, "tests", "test_kinematics_collisions.py")],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert res.returncode == 0, f"Collision suite failed:\n{res.stdout}\n{res.stderr}"

@@ -122,16 +122,16 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         "af6212_rotor_bottom.stl", [-135, 0, 0], [0, 0, 0], [0, 0, -28], "#64748b",
         "Lower dual-rotor cup: 12x N52 Ø10x4 magnets + M5 hub collar")
     add(P, "af6212_flux_ring", "Magnet Indexing Flux Ring", af, "Steel / PETG Jig", afg, afs,
-        "af6212_flux_ring.stl", [-135, 0, 1.2], [0, 0, 0], [0, 0, -16], "#94a3b8",
-        "12-pole N52 alignment ring & magnetic flux return seat")
+        "af6212_flux_ring.stl", [-135, 0, 2.25], [0, 0, 0], [0, 0, -16], "#94a3b8",
+        "12-pole N52 alignment ring seated flush in bottom cup")
     add(P, "af6212_stator_carrier", "9N Coreless Stator Carrier", af, "CF-PETG", afg, afs,
-        "af6212_stator_carrier.stl", [-135, 0, 6.2], [0, 0, 0], [0, 0, 0], "#3b82f6",
-        "9-pocket epoxy coil carrier + dual 685ZZ bearings + M3 frame lugs")
+        "af6212_stator_carrier.stl", [-135, 0, 6.95], [0, 0, 0], [0, 0, 0], "#3b82f6",
+        "9-pocket epoxy coil carrier + 685ZZ bearing + recessed star-bus wire channel")
     add(P, "af6212_winding_coil_pack", "9-Coil Bifilar AWG 25 Pack", af, "Copper (Enamel)", afg, afs,
-        "af6212_winding_coil_pack.stl", [-135, 0, 6.5], [0, 0, 0], [0, 0, 14], "#d97724",
+        "af6212_winding_coil_pack.stl", [-135, 0, 7.25], [0, 0, 0], [0, 0, 14], "#d97724",
         "9x trapezoidal air-core coils (10 turns, 2-strand bifilar AWG 25, Wye)")
     add(P, "af6212_rotor_top", "Top Rotor Cup", af, "CF-PETG", afg, afs,
-        "af6212_rotor_top.stl", [-135, 0, 19.55], [180, 0, 0], [0, 0, 32], "#64748b",
+        "af6212_rotor_top.stl", [-135, 0, 20.30], [180, 0, 0], [0, 0, 32], "#64748b",
         "Upper dual-rotor cup: 12x N52 magnets facing coils across 0.75 mm airgap")
 
     # ── AF-4408-QUAD (X = -55, Y = 0) ─────────────────────────────────
@@ -141,19 +141,19 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         "af4408_rotor_bottom.stl", [-55, 0, 0], [0, 0, 0], [0, 0, -22], "#64748b",
         "Lower cup: 12x N52 Ø7x3 mm magnets + M5 shaft boss")
     add(P, "af4408_flux_ring", "Magnet Indexing Ring", qd, "Steel / PETG Jig", qdg, afs,
-        "af4408_flux_ring.stl", [-55, 0, 1.0], [0, 0, 0], [0, 0, -12], "#94a3b8",
-        "12-pole radial magnet indexing washer")
+        "af4408_flux_ring.stl", [-55, 0, 2.05], [0, 0, 0], [0, 0, -12], "#94a3b8",
+        "12-pole radial magnet indexing washer seated inside rotor cup")
     add(P, "af4408_stator_carrier", "9N Coreless Stator Carrier", qd, "CF-PETG", qdg, afs,
-        "af4408_stator_carrier.stl", [-55, 0, 4.8], [0, 0, 0], [0, 0, 0], "#3b82f6",
-        "48 mm 9-pocket stator carrier + dual MR105ZZ (5x10x4) bearings")
+        "af4408_stator_carrier.stl", [-55, 0, 5.65], [0, 0, 0], [0, 0, 0], "#3b82f6",
+        "48 mm 9-pocket stator carrier + MR105ZZ (5x10x4) bearing + recessed bus channel")
     add(P, "af4408_winding_coil_pack", "9-Coil AWG 25 Pack", qd, "Copper (Enamel)", qdg, afs,
-        "af4408_winding_coil_pack.stl", [-55, 0, 5.1], [0, 0, 0], [0, 0, 11], "#d97724",
+        "af4408_winding_coil_pack.stl", [-55, 0, 5.95], [0, 0, 0], [0, 0, 11], "#d97724",
         "9x trapezoidal air-core coils (12 turns AWG 25, Wye)")
     add(P, "af4408_rotor_top", "Top Rotor Cup", qd, "CF-PETG", qdg, afs,
-        "af4408_rotor_top.stl", [-55, 0, 14.95], [180, 0, 0], [0, 0, 26], "#64748b",
+        "af4408_rotor_top.stl", [-55, 0, 15.80], [180, 0, 0], [0, 0, 26], "#64748b",
         "Upper rotor cup facing stator coils across 0.65 mm airgap")
 
-    # ── 1-Motor Geared Axial-Cam Winder (OX = +75, SPINDLE_Z = 48) ────
+    # ── 1-Motor Geared V-Groove Barrel-Cam Winder (OX = +75, Z = 48) ──
     wj = "winder"
     wjm = "PETG"
     wjg = "1-Motor Geared Winder"
@@ -164,73 +164,73 @@ def _build_parts(cad_motors: dict, cad_winder: dict) -> list[dict]:
         "winder_master_drive_base.stl", [ox, 0, 0], [0, 0, 0], [0, 0, 0], "#334155",
         "Holds the 1 single Yellow TT motor, L1 layshaft, C2 cam pedestal, X-dovetail rail & Bay #1")
     add(P, "winder_addon_bay_2", "Bay #2 Motorless Base (48 mm)", wj, wjm, wjg, wjs,
-        "winder_addon_bay_base.stl", [ox, 48, 0], [0, 0, 0], [0, 22, 0], "#334155",
+        "winder_addon_bay_base.stl", [ox, 48, 0], [0, 0, 0], [0, 26, 0], "#334155",
         "Compact 48 mm motorless dovetail bay (~69% less plastic; expands along +Y)")
 
     add(P, "winder_tt_master", "Single Yellow TT Motor (Only 1!)", wj, "Hardware Proxy", wjg, wjs,
-        "winder_motor_proxy_tt.stl", [ox - 10.5, -40, 36.8], [0, 0, 0], [-24, -14, 12], "#eab308",
+        "winder_motor_proxy_tt.stl", [ox - 10.5, -40, 36.8], [0, 0, 0], [0, -14, 42], "#eab308",
         "Sole Yellow TT drive motor: powers all geared bays + cam traverse with 1.5:1 torque boost", kind="hardware")
 
     add(P, "winder_gear_tt_16t", "16T Motor Pinion (m=2.0)", wj, wjm, wjg, wjs,
-        "winder_gear_tt_16t.stl", [ox + 5.0, -40, 48], [0, 90, 0], [-14, -14, 12], "#f59e0b",
+        "winder_gear_tt_16t.stl", [ox + 5.0, -40, 48], [11.25, 90, 0], [0, -14, 52], "#f59e0b",
         "16T pinion on TT dual-flat shaft boosting torque 1.5x into Bay #1 24T gear")
     add(P, "winder_gear_bay_1", "Bay #1 Spur Gear (24T, m=2.0)", wj, wjm, wjg, wjs,
-        "winder_gear_spindle_24t.stl", [ox + 5.0, 0, 48], [0, 90, 0], [-12, 0, 12], "#38bdf8",
+        "winder_gear_spindle_24t.stl", [ox + 5.0, 0, 48], [0, 90, 0], [-12, 0, 14], "#38bdf8",
         "24T Bay #1 main gear (Dp = 48 mm) meshing directly with 16T motor & Bay #2 24T")
     add(P, "winder_gear_bay_2", "Bay #2 Spur Gear (24T, m=2.0)", wj, wjm, wjg, wjs,
-        "winder_gear_spindle_24t.stl", [ox + 5.0, 48, 48], [0, 90, 0], [-12, 22, 12], "#0ea5e9",
+        "winder_gear_spindle_24t.stl", [ox + 5.0, 48, 48], [7.5, 90, 0], [-12, 26, 14], "#0ea5e9",
         "24T Bay #2 gear driven tooth-for-tooth from Bay #1 (zero motor needed)")
 
     add(P, "winder_gear_red1_12t", "Stage-1 12T Pinion (4:1)", wj, wjm, wjg, wjs,
-        "winder_gear_red1_12t.stl", [ox + 23.5, 0, 48], [0, 90, 0], [-6, 0, 14], "#14b8a6",
+        "winder_gear_red1_12t.stl", [ox + 24.0, 0, 48], [0, 90, 0], [0, 0, 22], "#14b8a6",
         "12T m=1.5 Stage-1 pinion on Bay #1 driving L1 48T compound gear")
     add(P, "winder_gear_cluster_l1", "Compound L1 48T+16T Cluster", wj, wjm, wjg, wjs,
-        "winder_gear_cluster_48t_16t.stl", [ox + 23.5, -45, 48], [0, 90, 0], [0, -18, 16], "#2dd4bf",
+        "winder_gear_cluster_48t_16t.stl", [ox + 24.0, -45, 48], [3.75, 90, 0], [0, -14, 28], "#2dd4bf",
         "48T Stage-1 (4:1) + 16T Stage-2 compound cluster at Y=-45 (swaps with 48T+14T for QUAD)")
-    add(P, "winder_cam_gear_c2", "40T Gear + 6.2 mm Axial Face Cam", wj, wjm, wjg, wjs,
-        "winder_cam_gear_vtol_40t.stl", [ox + 32.5, -87, 48], [0, 90, 0], [8, -28, 18], "#a855f7",
-        "10:1 exact VTOL cam gear (1 rev = 5 turns L->R + 5 turns R->L); replaces leadscrew & motor #2")
+    add(P, "winder_cam_gear_c2", "40T Gear + 45° V-Groove Barrel Cam", wj, wjm, wjg, wjs,
+        "winder_cam_gear_vtol_40t.stl", [ox + 33.0, -87, 48], [183.0, 90, 0], [6, -46, 18], "#a855f7",
+        "10:1 VTOL V-Groove Barrel Cam (1 rev = 5 L->R + 5 R->L, positive-drive both ways)")
 
-    add(P, "winder_cam_carriage", "Dovetail Cam-Follower Carriage", wj, wjm, wjg, wjs,
-        "winder_cam_follower_carriage.stl", [ox + 56, 0, 8.2], [0, 0, 0], [0, -24, 24], "#ef4444",
-        "Printed 45-deg X-dovetail linear slide + follower arm riding on axial face cam")
+    add(P, "winder_cam_carriage", "Dovetail V-Groove Follower", wj, wjm, wjg, wjs,
+        "winder_cam_follower_carriage.stl", [ox + 69.0, 0, 8.2], [0, 0, 0], [26, -26, 20], "#ef4444",
+        "Printed 45-deg X-dovetail linear slide + conical follower pin engaging V-groove cam")
     add(P, "winder_gang_bar_master", "Master Overhead Gang Bar", wj, wjm, wjg, wjs,
-        "winder_gang_bar_master.stl", [ox + 56, 0, 88], [0, 0, 0], [0, 0, 38], "#64748b",
+        "winder_gang_bar_master.stl", [ox + 69.0, 0, 88], [0, 0, 0], [26, 0, 56], "#64748b",
         "Links cam follower carriage (Y=-87) over to Bay #1 nozzle turret (Y=0)")
     add(P, "winder_gang_bar_2", "Bay #2 Gang Bar Arm (48 mm)", wj, wjm, wjg, wjs,
-        "winder_gang_bar_arm.stl", [ox + 56, 48, 88], [0, 0, 0], [0, 22, 38], "#64748b",
+        "winder_gang_bar_arm.stl", [ox + 69.0, 48, 88], [0, 0, 0], [26, 26, 56], "#64748b",
         "Modular 48 mm M4 lap-jointed bridge arm reaching Bay #2 nozzle")
 
     add(P, "winder_nozzle_1", "Wire Guide Nozzle #1", wj, wjm, wjg, wjs,
-        "winder_wire_nozzle.stl", [ox + 56, 0, 97], [180, 0, 0], [0, 0, 48], "#ef4444",
+        "winder_wire_nozzle.stl", [ox + 69.0, 0, 97], [180, 0, 0], [26, 0, 12], "#ef4444",
         "Vertical PTFE-lined copper wire nozzle tracking cam stroke over Bay #1")
     add(P, "winder_nozzle_2", "Wire Guide Nozzle #2", wj, wjm, wjg, wjs,
-        "winder_wire_nozzle.stl", [ox + 56, 48, 97], [180, 0, 0], [0, 22, 48], "#ef4444",
+        "winder_wire_nozzle.stl", [ox + 69.0, 48, 97], [180, 0, 0], [26, 26, 12], "#ef4444",
         "Vertical PTFE-lined copper wire nozzle tracking cam stroke over Bay #2")
 
     add(P, "winder_encoder_1", "20-Slot Optical Encoder", wj, wjm, wjg, wjs,
-        "winder_encoder_wheel_20slot.stl", [ox + 80.5, 0, 48], [0, 90, 0], [18, 0, 14], "#38bdf8",
+        "winder_encoder_wheel_20slot.stl", [ox + 91.9, 0, 48], [0, 90, 0], [20, 0, 14], "#38bdf8",
         "Single Ø28 mm 20-slot wheel on Bay #1 tailstock counts exact turns (INT0 D2)")
 
     add(P, "winder_mandrel_vtol_l", "VTOL Split Mandrel (Core)", wj, wjm, wjg, wjs,
-        "winder_mandrel_vtol_left.stl", [ox + 50.4, 0, 48], [0, 90, 0], [-6, 0, 18], "#d97706",
+        "winder_mandrel_vtol_left.stl", [ox + 63.4, 0, 48], [0, 90, 0], [-6, 0, 18], "#d97706",
         "Bay #1 fixed cheek + 6.2 mm drafted core for AF-6212-VTOL")
     add(P, "winder_mandrel_vtol_r", "VTOL Removable Cheek", wj, wjm, wjg, wjs,
-        "winder_mandrel_vtol_right.stl", [ox + 59.1, 0, 48], [0, 90, 0], [8, 0, 18], "#f59e0b",
+        "winder_mandrel_vtol_right.stl", [ox + 72.1, 0, 48], [0, 90, 0], [8, 0, 18], "#f59e0b",
         "Removable cheek slides off M5 shaft for intact epoxy coil release")
 
     add(P, "winder_mandrel_quad_l", "QUAD Split Mandrel (Core)", wj, wjm, wjg, wjs,
-        "winder_mandrel_quad_left.stl", [ox + 51.5, 48, 48], [0, 90, 0], [-6, 22, 18], "#d97706",
+        "winder_mandrel_quad_left.stl", [ox + 64.5, 48, 48], [0, 90, 0], [-6, 26, 18], "#d97706",
         "Bay #2 fixed cheek + 4.0 mm drafted core for AF-4408-QUAD")
     add(P, "winder_mandrel_quad_r", "QUAD Removable Cheek", wj, wjm, wjg, wjs,
-        "winder_mandrel_quad_right.stl", [ox + 58.0, 48, 48], [0, 90, 0], [8, 22, 18], "#f59e0b",
+        "winder_mandrel_quad_right.stl", [ox + 71.0, 48, 48], [0, 90, 0], [8, 26, 18], "#f59e0b",
         "Bay #2 removable slip-off cheek")
 
     add(P, "winder_spool_1", "Spool & Tensioner #1", wj, wjm, wjg, wjs,
-        "winder_spool_holder.stl", [ox + 125, 0, 0], [0, 0, -90], [26, 0, 0], "#475569",
+        "winder_spool_holder.stl", [ox + 135, 0, 0], [0, 0, -90], [28, 0, 0], "#475569",
         "Copper wire spool + felt tensioner stand aligned with gang-bar feed")
     add(P, "winder_spool_2", "Spool & Tensioner #2", wj, wjm, wjg, wjs,
-        "winder_spool_holder.stl", [ox + 125, 48, 0], [0, 0, -90], [26, 22, 0], "#475569",
+        "winder_spool_holder.stl", [ox + 135, 48, 0], [0, 0, -90], [28, 26, 0], "#475569",
         "Bay #2 copper wire supply stand")
 
     return P

@@ -3,15 +3,15 @@
     "params": {
       "stator_od_mm": 68.0,
       "stator_thickness_mm": 6.4,
-      "hub_height_mm": 10.4,
-      "bearing_spec": "2x 685ZZ (5x11x5mm)",
+      "hub_height_mm": 6.4,
+      "bearing_spec": "685ZZ (5x11x5mm)",
       "magnets": "24x N52 10x4mm (12/side)"
     },
     "parts": {
       "af6212_stator_carrier.stl": {
         "file": "stl/af6212_stator_carrier.stl",
-        "triangles": 3280,
-        "volume_mm3": 12244.68,
+        "triangles": 3288,
+        "volume_mm3": 11090.97,
         "shells": 1,
         "bbox": [
           -34.0,
@@ -19,13 +19,13 @@
           0.0,
           38.7297,
           34.0,
-          10.4
+          6.4
         ]
       },
       "af6212_rotor_top.stl": {
         "file": "stl/af6212_rotor_top.stl",
-        "triangles": 5866,
-        "volume_mm3": 11670.01,
+        "triangles": 3306,
+        "volume_mm3": 9405.15,
         "shells": 1,
         "bbox": [
           -34.0,
@@ -33,13 +33,13 @@
           0.0,
           34.0,
           34.0,
-          5.98
+          5.08
         ]
       },
       "af6212_rotor_bottom.stl": {
         "file": "stl/af6212_rotor_bottom.stl",
-        "triangles": 5866,
-        "volume_mm3": 11642.22,
+        "triangles": 3306,
+        "volume_mm3": 9405.15,
         "shells": 1,
         "bbox": [
           -34.0,
@@ -47,7 +47,7 @@
           0.0,
           34.0,
           34.0,
-          5.78
+          5.08
         ]
       },
       "af6212_flux_ring.stl": {
@@ -66,16 +66,16 @@
       },
       "af6212_winding_coil_pack.stl": {
         "file": "stl/af6212_winding_coil_pack.stl",
-        "triangles": 868,
-        "volume_mm3": 4301.68,
+        "triangles": 906,
+        "volume_mm3": 2962.59,
         "shells": 1,
         "bbox": [
-          -28.2344,
-          -29.1651,
+          -27.3676,
+          -27.9794,
           0.0,
-          29.2097,
-          29.1651,
-          5.8
+          27.7409,
+          27.9794,
+          5.6
         ]
       }
     }
@@ -84,15 +84,15 @@
     "params": {
       "stator_od_mm": 48.0,
       "stator_thickness_mm": 4.5,
-      "hub_height_mm": 7.6,
-      "bearing_spec": "2x MR105ZZ (5x10x4mm)",
+      "hub_height_mm": 4.5,
+      "bearing_spec": "MR105ZZ (5x10x4mm)",
       "magnets": "24x N52 7x3mm (12/side)"
     },
     "parts": {
       "af4408_stator_carrier.stl": {
         "file": "stl/af4408_stator_carrier.stl",
-        "triangles": 3280,
-        "volume_mm3": 5464.75,
+        "triangles": 3304,
+        "volume_mm3": 4620.8,
         "shells": 1,
         "bbox": [
           -24.4999,
@@ -100,13 +100,13 @@
           0.0,
           29.0979,
           24.0,
-          7.6
+          4.5
         ]
       },
       "af4408_rotor_top.stl": {
         "file": "stl/af4408_rotor_top.stl",
-        "triangles": 5852,
-        "volume_mm3": 5396.68,
+        "triangles": 3292,
+        "volume_mm3": 4317.06,
         "shells": 1,
         "bbox": [
           -24.0,
@@ -114,13 +114,13 @@
           0.0,
           24.0,
           24.0,
-          5.06
+          4.16
         ]
       },
       "af4408_rotor_bottom.stl": {
         "file": "stl/af4408_rotor_bottom.stl",
-        "triangles": 5852,
-        "volume_mm3": 5379.7,
+        "triangles": 3292,
+        "volume_mm3": 4317.06,
         "shells": 1,
         "bbox": [
           -24.0,
@@ -128,7 +128,7 @@
           0.0,
           24.0,
           24.0,
-          4.86
+          4.16
         ]
       },
       "af4408_flux_ring.stl": {
@@ -147,16 +147,16 @@
       },
       "af4408_winding_coil_pack.stl": {
         "file": "stl/af4408_winding_coil_pack.stl",
-        "triangles": 874,
-        "volume_mm3": 1591.72,
+        "triangles": 910,
+        "volume_mm3": 1026.39,
         "shells": 1,
         "bbox": [
-          -20.5253,
-          -21.2019,
+          -19.5483,
+          -19.9853,
           0.0,
-          21.2343,
-          21.2019,
-          3.9
+          19.815,
+          19.9853,
+          3.7
         ]
       }
     }

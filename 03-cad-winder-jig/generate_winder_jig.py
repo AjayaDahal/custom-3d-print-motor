@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
 """
-Ultra-Resource-Efficient 1-Motor Geared & Axial-Cam Auto-Traversing
-Multi-Bay CNC Coil Winder CAD Generator (manifold3d).
+Ultra-Resource-Efficient 1-Motor Geared & Positive-Drive V-Groove Barrel-Cam
+Auto-Traversing Multi-Bay CNC Coil Winder CAD Generator (manifold3d).
 
-Resource & Hardware Highlights:
-  - 1x Yellow TT Geared Motor TOTAL (drives all bays AND mechanical traverse)
-  - Zero 2nd motor, zero M8 steel leadscrew, zero LM8UU bearings, zero limit switches
-  - Modular 48 mm (+Y) dovetail bays mesh tooth-for-tooth (24T, m = 2.0) along +Y
-    with alternating spindle direction and ~60% less filament per added bay
-  - 2-Stage Printable Gear Reduction + Integrated Constant-Pitch Axial Face-Cam:
-      * Stage 1 (X = 27): 12T -> 48T (4.000:1) on Layshaft L1 (Y = -45)
-      * Stage 2 (X = 36): 16T -> 40T (2.500:1 => 10.000:1 exact VTOL, S = 6.2 mm)
-                       or 14T -> 42T (3.000:1 => 12.000:1 exact QUAD, S = 4.0 mm)
-  - Printable 45-deg dovetail X-linear slide carriage + follower arm + lap-jointed
-    48 mm overhead gang bar arms + vertical PTFE-lined wire nozzles
-  - 2-piece split-cheek removable coil mandrels + rear 20-slot optical encoder
+Zero-Collision, Zero-Spring Design Highlights:
+  - 1x Yellow TT Geared Motor TOTAL (drives all +Y bays AND mechanical traverse)
+  - 1.5:1 Main Bus (16T m=2.0 -> 24T m=2.0 bays, Dp = 48.0 mm == BAY_PITCH)
+  - Backlash-cleared FDM spur tooth profile (0.00 mm^3 tooth overlap across 360 deg)
+  - 2-Stage Reduction + Coaxial 45-deg V-Groove Barrel Cam (positively drives BOTH
+    L->R and R->L directions with zero return springs and zero >45-deg overhangs!):
+      * Stage 1 (X = 27.5): 12T -> 48T (4.000:1) on Compound Layshaft L1 (Y = -45)
+      * Stage 2 (X = 36.5): 16T -> 40T (10.000:1 exact VTOL, S = 6.2 mm)
+                         or 14T -> 42T (12.000:1 exact QUAD, S = 4.0 mm)
+  - Printable 45-deg dovetail X-slide carriage & conical follower pin
+  - Compact 48 mm motorless add-on +Y bays (~39.6 cm^3 PETG each, ~69% less plastic)
 
-Every exported STL enforces:
-  1. m.status().name == 'NoError'
-  2. m.volume() > 0
-  3. len(m.decompose()) == 1  (single connected solid shell)
-  4. abs(m.bounding_box()[2]) < 1e-4  (z_min == 0.0 flat-bed printable)
+Every STL strictly enforces:
+  status == 'NoError', volume > 0, len(decompose()) == 1, abs(bbox[2]) < 1e-4.
 """
 
 from __future__ import annotations
@@ -37,37 +33,37 @@ CIRC_SEGS = 48
 OUT_DIR = Path(__file__).resolve().parent / "stl"
 MANIFEST_PATH = Path(__file__).resolve().parent / "manifest.json"
 
-# ── Master Coordinate System (mm) ─────────────────────────────────────
-BAY_PITCH = 48.0          # 24T * 2.0 mm module = 48.0 mm exact pitch diameter!
+# ── Shared Coordinate System (mm) ─────────────────────────────────────
+BAY_PITCH = 48.0          # 24T * 2.0 mm module = 48.0 mm exact center distance
 BASE_H = 8.0
-SPINDLE_Z = 48.0          # 40 mm above baseplate -> clears 48T (r_add=37.5 mm -> Z_min=10.5)
+SPINDLE_Z = 48.0
 
-# Master Base spans X = -28 .. +88 (116 mm), Y = -124 .. +24 (148 mm)
+# Master Base spans X = -28 .. +98 (126 mm), Y = -124 .. +24 (148 mm)
 MASTER_X_MIN = -28.0
-ADDON_X_MIN = 8.0         # Compact motorless add-on bay starts at X = +8
-BAY_X_MAX = 88.0
+ADDON_X_MIN = 8.0
+BAY_X_MAX = 98.0
 
 # Gear Train & Cam Y-Axes
-Y_BAY1 = 0.0              # Bay #1 centered at Y=0 (-24..+24)
-Y_MOTOR = -40.0           # Single Yellow TT motor: 16T (r=16) + Bay#1 24T (r=24) == 40.0 mm!
-Y_L1 = -45.0              # Compound Layshaft L1: 12T (r=9) + 48T (r=36) == 45.0 mm!
-Y_C2 = -87.0              # Cam Shaft C2: L1->C2 = 42.0 mm exact (16+40=56*0.75 or 14+42=56*0.75)!
+Y_BAY1 = 0.0
+Y_MOTOR = -40.0           # 16T (r=16) + 24T (r=24) = 40.0 mm
+Y_L1 = -45.0              # 12T (r=9) + 48T (r=36) = 45.0 mm
+Y_C2 = -87.0              # L1 (-45) -> C2 (-87) = 42.0 mm (16+40 or 14+42)*0.75
 
-# X-Planes (along M5 shafts)
-X_GEAR_MAIN = 9.0         # Main 16T & 24T power bus (X = 5..13)
-X_FRONT_TOWER = 18.0      # 685ZZ front bearing towers (X = 15..21)
-X_RED1 = 27.0             # Stage-1 12T -> 48T (X = 23.5..30.5)
-X_RED2 = 36.0             # Stage-2 16T/14T -> 40T/42T (X = 32.5..39.5)
-X_WIND = 56.0             # Winding mandrel center (X = 48..64)
-X_TAIL_TOWER = 76.0       # 685ZZ tailstock towers (X = 73..79)
-X_ENCODER = 84.0          # Master Bay #1 rear 20-slot optical encoder wheel
+# X-Planes (zero overlap clearances >= 1.0 mm between every adjacent plane)
+X_GEAR_MAIN = 9.0         # Main 16T & 24T gears: teeth X=5..13, hub X=5..14
+X_FRONT_TOWER = 18.0      # 685ZZ front bearing towers: X=15..21 (C2 twin boss X=11..22)
+X_RED1 = 27.5             # Stage-1 12T -> 48T: X=24.0..31.0
+X_RED2 = 36.5             # Stage-2 16T/14T -> 40T/42T: X=33.0..40.0 (Barrel Cam X=39.5..58.5)
+X_CAM_MID = 49.1          # Mid-stroke axial center of V-groove (VTOL 46.0..52.2 mm)
+X_WIND = 69.0             # Winding mandrel center (X = 61..77)
+X_TAIL_TOWER = 86.0       # 685ZZ tailstock towers (X = 83..89)
+X_ENCODER = 93.0          # Bay #1 20-slot optical encoder wheel (X = 91.9..94.1)
 
-# Traverse Cam Follower & Overhead Gang Bar
-SLIDE_RAIL_X0 = 49.0
-SLIDE_RAIL_X1 = 83.0
-GANG_BAR_Z = 88.0         # Overhead gang bar Z = 88..96 (clears 48T gear + mandrels!)
+SLIDE_RAIL_X0 = 60.0      # Starts strictly past barrel cam end (58.5 mm)
+SLIDE_RAIL_X1 = 94.0
+GANG_BAR_Z = 88.0
 NOZZLE_TOP_Z = 97.0
-NOZZLE_TIP_Z = 61.5       # 3 mm above max rotating mandrel cheek tip (48 + 10.5 = 58.5)
+NOZZLE_TIP_Z = 64.0       # Clears rotating VTOL mandrel cheek diagonal corners (48 + 14.87 = 62.87 mm)
 
 
 def _cyl(r: float, h: float, center: bool = False) -> Manifold:
@@ -107,18 +103,10 @@ def _write_binary_stl(mesh: Manifold, path: Path, header_label: str) -> int:
             f.write(
                 struct.pack(
                     "<12fH",
-                    nx / norm,
-                    ny / norm,
-                    nz / norm,
-                    float(p0[0]),
-                    float(p0[1]),
-                    float(p0[2]),
-                    float(p1[0]),
-                    float(p1[1]),
-                    float(p1[2]),
-                    float(p2[0]),
-                    float(p2[1]),
-                    float(p2[2]),
+                    nx / norm, ny / norm, nz / norm,
+                    float(p0[0]), float(p0[1]), float(p0[2]),
+                    float(p1[0]), float(p1[1]), float(p1[2]),
+                    float(p2[0]), float(p2[1]), float(p2[2]),
                     0,
                 )
             )
@@ -184,20 +172,23 @@ def _spur_gear(
     hub_h: float = 0.0,
     tt_flat_bore: bool = False,
 ) -> Manifold:
-    """Crisp FDM-printable spur gear with involute-approximated trapezoidal teeth."""
+    """
+    Backlash-cleared FDM spur gear (`r_a = r_p + 0.72*m`, `r_d = r_p - 1.25*m`,
+    narrowed tooth width `0.26*pitch_ang` root -> `0.115*pitch_ang` tip).
+    Zero solid interference across all 360 degrees when meshed at exact center distance!
+    """
     r_p = 0.5 * teeth * module
-    r_a = r_p + 0.85 * module
-    r_d = max(bore_r + 1.8, r_p - 1.15 * module)
+    r_a = r_p + 0.72 * module
+    r_d = max(bore_r + 1.8, r_p - 1.25 * module)
     pitch_ang = 2.0 * math.pi / teeth
 
     pts: list[tuple[float, float]] = []
     for k in range(teeth):
         a0 = k * pitch_ang
-        # Non-overlapping angles around a0
-        a_r0 = a0 - 0.34 * pitch_ang
-        a_t0 = a0 - 0.16 * pitch_ang
-        a_t1 = a0 + 0.16 * pitch_ang
-        a_r1 = a0 + 0.34 * pitch_ang
+        a_r0 = a0 - 0.26 * pitch_ang
+        a_t0 = a0 - 0.115 * pitch_ang
+        a_t1 = a0 + 0.115 * pitch_ang
+        a_r1 = a0 + 0.26 * pitch_ang
         pts.append((r_d * math.cos(a_r0), r_d * math.sin(a_r0)))
         pts.append((r_a * math.cos(a_t0), r_a * math.sin(a_t0)))
         pts.append((r_a * math.cos(a_t1), r_a * math.sin(a_t1)))
@@ -211,57 +202,62 @@ def _spur_gear(
 
     total_h = max(thick, hub_h)
     if tt_flat_bore:
-        # Standard Yellow TT dual-flat shaft: Ø5.4 mm across flats 3.65 mm (+0.2 mm fit)
-        bore_cyl = _cyl(2.8, total_h + 1.0).translate([0.0, 0.0, -0.5])
-        flat_clip = _box(7.0, 3.85, total_h + 1.0, 0.0, 0.0, (total_h) / 2.0)
-        bore = bore_cyl ^ flat_clip
-        solid = solid - bore
+        bore_cyl = _cyl(2.85, total_h + 1.0).translate([0.0, 0.0, -0.5])
+        flat_clip = _box(7.0, 3.9, total_h + 1.0, 0.0, 0.0, total_h / 2.0)
+        solid = solid - (bore_cyl ^ flat_clip)
     else:
         solid = solid - _cyl(bore_r, total_h + 1.0).translate([0.0, 0.0, -0.5])
     return solid
 
 
-def _axial_face_cam_ring(
+def _barrel_vgroove_cam(
     r_in: float,
     r_out: float,
-    z_base: float,
-    min_h: float,
+    r_groove: float,
+    z_start: float,
+    z_end: float,
+    z_g_start: float,
     stroke_mm: float,
     segs: int = 72,
 ) -> Manifold:
     """
-    Watertight triangular-wave axial face-cam drum (1 revolution = 1 L->R->L cycle).
-    Built directly as a closed manifold triangle mesh so it unions cleanly onto Z=7.0!
+    Closed watertight manifold for a coaxial 45-deg V-Groove Barrel Cam Drum.
+    Positively drives the conical follower pin BOTH L->R and R->L (zero springs).
+    Prints vertically on Z=0 with <=45-deg groove walls (zero supports!).
     """
+    groove_mouth_half = 3.6  # (r_out - r_groove)=3.2 vs (3.6 - 0.4)=3.2 => 45.0 deg exact!
+    groove_floor_half = 0.4
     verts: list[list[float]] = []
-    # For each angular station i = 0..segs-1, push 4 vertices:
-    # 0: (r_in, z_base), 1: (r_out, z_base), 2: (r_out, z_top), 3: (r_in, z_top)
+
+    # 8 vertices per angular station forming a closed cross-section around the annular drum
     for i in range(segs):
         theta = (i / segs) * 2.0 * math.pi
-        frac = (theta / math.pi) if theta <= math.pi else ((2.0 * math.pi - theta) / math.pi)
-        z_top = z_base + min_h + stroke_mm * frac
+        tri = (theta / math.pi) if theta <= math.pi else ((2.0 * math.pi - theta) / math.pi)
+        zc = z_g_start + stroke_mm * tri
         c, s = math.cos(theta), math.sin(theta)
-        verts.append([r_in * c, r_in * s, z_base])
-        verts.append([r_out * c, r_out * s, z_base])
-        verts.append([r_out * c, r_out * s, z_top])
-        verts.append([r_in * c, r_in * s, z_top])
+        profile = [
+            (r_in, z_start),
+            (r_out, z_start),
+            (r_out, zc - groove_mouth_half),
+            (r_groove, zc - groove_floor_half),
+            (r_groove, zc + groove_floor_half),
+            (r_out, zc + groove_mouth_half),
+            (r_out, z_end),
+            (r_in, z_end),
+        ]
+        for r, z in profile:
+            verts.append([r * c, r * s, z])
 
     tris: list[list[int]] = []
+    n_prof = 8
     for i in range(segs):
         j = (i + 1) % segs
-        bi, bj = 4 * i, 4 * j
-        # Bottom face (-Z normal: (0, 1) -> (j1, j0))
-        tris.append([bi + 0, bj + 0, bj + 1])
-        tris.append([bi + 0, bj + 1, bi + 1])
-        # Outer wall (+radial normal)
-        tris.append([bi + 1, bj + 1, bj + 2])
-        tris.append([bi + 1, bj + 2, bi + 2])
-        # Top cam surface (+Z normal)
-        tris.append([bi + 2, bj + 2, bj + 3])
-        tris.append([bi + 2, bj + 3, bi + 3])
-        # Inner wall (-radial normal)
-        tris.append([bi + 3, bj + 3, bj + 0])
-        tris.append([bi + 3, bj + 0, bi + 0])
+        bi, bj = n_prof * i, n_prof * j
+        for k in range(n_prof):
+            kn = (k + 1) % n_prof
+            # Outward CCW quad: (bi+k, bj+k, bj+kn) & (bi+k, bj+kn, bi+kn)
+            tris.append([bi + k, bj + k, bj + kn])
+            tris.append([bi + k, bj + kn, bi + kn])
 
     mesh = Mesh(
         vert_properties=np.array(verts, dtype=np.float32),
@@ -271,7 +267,6 @@ def _axial_face_cam_ring(
 
 
 def _bearing_tower(x_center: float, y_center: float, bore_r: float = 5.6, z_center: float = SPINDLE_Z, depth_x: float = 6.0) -> tuple[Manifold, list[Manifold]]:
-    """Print-clean vertical pedestal with 685ZZ bearing pocket."""
     post_h = z_center - (BASE_H - 1.0) + 9.0
     post_cz = (BASE_H - 1.0) + post_h / 2.0
     solid = _box(depth_x, 18.0, post_h, x_center, y_center, post_cz)
@@ -282,7 +277,6 @@ def _bearing_tower(x_center: float, y_center: float, bore_r: float = 5.6, z_cent
 
 
 def _tt_cradle_cheeks(y_shaft: float, z_shaft: float) -> tuple[Manifold, list[Manifold]]:
-    """Twin-cheek cradle holding the single Yellow TT motor along -Y, output shaft along +X."""
     y_body_center = y_shaft - 21.0
     shelf_top_z = z_shaft - 11.4
     tower_top_z = z_shaft + 13.5
@@ -298,66 +292,45 @@ def _tt_cradle_cheeks(y_shaft: float, z_shaft: float) -> tuple[Manifold, list[Ma
     return solid, [shaft_bore, bolt_top, bolt_bot]
 
 
-def _dovetail_slide_rail(x0: float, x1: float, cy: float) -> Manifold:
-    """Male 45-degree dovetail rail printed atop baseplate along X for the cam follower."""
-    half_bot = 8.0
-    half_top = 12.0
-    z0 = BASE_H - 1.0
-    z1 = BASE_H + 6.0
-    pts = [
-        (cy - half_bot, z0),
-        (cy + half_bot, z0),
-        (cy + half_top, z1),
-        (cy - half_top, z1),
-    ]
-    # Extrude along X (cross-section in YZ rotated)
-    return CrossSection([pts]).extrude(x1 - x0).rotate([0.0, 90.0, 0.0]).rotate([90.0, 0.0, 0.0]).translate([x0, 0.0, 0.0])
-
-
 def build_master_drive_base() -> Manifold:
     """
-    Single-Motor Master Base (X = -28..+88, Y = -124..+24):
-      - 1x Yellow TT cradle at Y_MOTOR = -40
-      - Bay #1 front & tailstock 685ZZ towers (Y = 0) + ITR9608 optical fork bracket (X = 84)
-      - Compound Layshaft L1 685ZZ front/rear towers (Y = -45, X = 18 & X = 44)
-      - Cam Shaft C2 cantilevered twin-685ZZ boss (Y = -87, X = 16..28)
-      - Printed 45-deg X-dovetail linear slide track (Y = -87, X = 49..83)
-      - Male dovetails on +Y (Y = +24) to chain motorless Add-On Bays
+    Single-Motor Master Base (X = -28..+98, Y = -124..+24) with zero gear/pedestal clashes:
+      - C2 pedestal at X = 11..22 (clears L1 48T starting at X = 24.0!)
+      - Front towers at X = 15..21 (clears main gear hubs X = 5..14!)
+      - Dual-arm ITR9608 optical fork bracket straddling X_ENCODER = 93.0 at X=89 & X=97
     """
-    sx = BAY_X_MAX - MASTER_X_MIN  # 116.0
-    cx = 0.5 * (BAY_X_MAX + MASTER_X_MIN)  # +30.0
-    sy = 24.0 - (-124.0)  # 148.0
+    sx = BAY_X_MAX - MASTER_X_MIN  # 126.0
+    cx = 0.5 * (BAY_X_MAX + MASTER_X_MIN)  # +35.0
+    sy = 148.0
     cy = -50.0
     base = _box(sx, sy, BASE_H, cx, cy, BASE_H / 2.0)
 
     dt1 = _dovetail_tenon(22.0, 24.0, direction=1.0)
-    dt2 = _dovetail_tenon(72.0, 24.0, direction=1.0)
+    dt2 = _dovetail_tenon(82.0, 24.0, direction=1.0)
 
     tt_solid, tt_cuts = _tt_cradle_cheeks(Y_MOTOR, SPINDLE_Z)
     b1_front_s, b1_front_c = _bearing_tower(X_FRONT_TOWER, Y_BAY1, bore_r=5.6, depth_x=6.0)
     b1_tail_s, b1_tail_c = _bearing_tower(X_TAIL_TOWER, Y_BAY1, bore_r=5.6, depth_x=6.0)
 
-    # ITR9608 optical encoder bracket straddling Ø28mm wheel at X_ENCODER = 84.0
-    enc_post = _box(7.0, 8.0, 46.0, X_ENCODER, Y_BAY1 + 15.5, BASE_H - 1.0 + 22.0)
-    enc_arm = _box(7.0, 8.0, 7.0, X_ENCODER, Y_BAY1 + 12.0, SPINDLE_Z + 3.5)
+    # Straddle optical encoder fork bracket (outside Ø28mm wheel rim r=14, gap 4.6mm around 2.2mm disc)
+    enc_post = _box(12.0, 6.0, 57.0, X_ENCODER, Y_BAY1 + 17.5, BASE_H - 1.0 + 28.5)
+    enc_fork_l = _box(3.5, 10.0, 9.0, X_ENCODER - 4.2, Y_BAY1 + 13.5, SPINDLE_Z + 11.0)
+    enc_fork_r = _box(3.5, 10.0, 9.0, X_ENCODER + 4.2, Y_BAY1 + 13.5, SPINDLE_Z + 11.0)
 
-    # Compound Layshaft L1 front & rear bearing posts at Y_L1 = -45
+    # L1 towers: front X=15..21, rear X=44..50 (clears X_RED2 ending at 40.0!)
     l1_front_s, l1_front_c = _bearing_tower(X_FRONT_TOWER, Y_L1, bore_r=5.6, depth_x=6.0)
-    l1_rear_s, l1_rear_c = _bearing_tower(44.0, Y_L1, bore_r=5.6, depth_x=6.0)
+    l1_rear_s, l1_rear_c = _bearing_tower(47.0, Y_L1, bore_r=5.6, depth_x=6.0)
 
-    # Cam Shaft C2 rigid 12 mm dual-685ZZ cantilever pedestal at Y_C2 = -87, X = 22
-    c2_ped_s, c2_ped_c = _bearing_tower(22.0, Y_C2, bore_r=5.6, depth_x=12.0)
+    # C2 dual-685ZZ cantilever pedestal placed cleanly BEHIND L1 48T gear (X = 11.0..22.0!)
+    c2_ped_s, c2_ped_c = _bearing_tower(16.5, Y_C2, bore_r=5.6, depth_x=11.0)
 
-    # 3D-printed 45-degree dovetail slide rail on base at Y_C2 = -87, X = 49..83
+    # 45-degree dovetail slide rail on base (X = 60.0..94.0 -> clears barrel cam ending at 58.5!)
     slide_pts = [
         (Y_C2 - 7.5, BASE_H - 1.0),
         (Y_C2 + 7.5, BASE_H - 1.0),
         (Y_C2 + 11.5, BASE_H + 6.0),
         (Y_C2 - 11.5, BASE_H + 6.0),
     ]
-    # Extrude along Z then rotate into X: safer direct polygon in X-Z? No, extrude along +X via rotate([0, 90, 0]):
-    # Keep it trivially right-side up in X-Z? Wait: CrossSection(YZ) extruded -> X!
-    # Map (u, v) = (z, y) -> rotate([0, 90, 0]) maps +X->-Z, +Y->+Y, +Z->+X! So (u = -z, v = y)!
     slide_pts_uv = [(-z, y) for (y, z) in slide_pts]
     slide_rail = CrossSection([slide_pts_uv]).extrude(SLIDE_RAIL_X1 - SLIDE_RAIL_X0).rotate([0.0, 90.0, 0.0]).translate(
         [SLIDE_RAIL_X0, 0.0, 0.0]
@@ -365,13 +338,12 @@ def build_master_drive_base() -> Manifold:
 
     solid = _union_all([
         base, dt1, dt2, tt_solid,
-        b1_front_s, b1_tail_s, enc_post, enc_arm,
+        b1_front_s, b1_tail_s, enc_post, enc_fork_l, enc_fork_r,
         l1_front_s, l1_rear_s, c2_ped_s, slide_rail,
     ])
 
     cuts = tt_cuts + b1_front_c + b1_tail_c + l1_front_c + l1_rear_c + c2_ped_c
-    cuts.append(_cyl(1.6, 10.0).rotate([90.0, 0.0, 0.0]).translate([X_ENCODER, Y_BAY1 + 20.0, SPINDLE_Z + 3.5]))
-    for mx, my in [(-20.0, -116.0), (80.0, -116.0), (-20.0, 16.0), (80.0, 16.0)]:
+    for mx, my in [(-20.0, -116.0), (90.0, -116.0), (-20.0, 16.0), (90.0, 16.0)]:
         cuts.append(_cyl(2.2, BASE_H + 1.0).translate([mx, my, -0.5]))
 
     for c in cuts:
@@ -380,27 +352,22 @@ def build_master_drive_base() -> Manifold:
 
 
 def build_addon_bay_base() -> Manifold:
-    """
-    Ultra-Compact Motorless Add-On Bay (only 48 mm wide along Y, X = +8..+88):
-      - Zero TT motor cradle, zero electronics! (~60% less filament per bay)
-      - -Y female dovetail sockets (Y = -24), +Y male dovetails (Y = +24)
-      - Front (X=18) & Tailstock (X=76) 685ZZ towers at Y=0, Z=48
-    """
-    sx = BAY_X_MAX - ADDON_X_MIN  # 80.0 mm
-    cx = 0.5 * (BAY_X_MAX + ADDON_X_MIN)  # 48.0 mm
+    """Compact 48 mm motorless add-on bay (X = +8..+98)."""
+    sx = BAY_X_MAX - ADDON_X_MIN  # 90.0 mm
+    cx = 0.5 * (BAY_X_MAX + ADDON_X_MIN)  # 53.0 mm
     base = _box(sx, BAY_PITCH, BASE_H, cx, 0.0, BASE_H / 2.0)
 
     dt_male_1 = _dovetail_tenon(22.0, BAY_PITCH / 2.0, direction=1.0)
-    dt_male_2 = _dovetail_tenon(72.0, BAY_PITCH / 2.0, direction=1.0)
+    dt_male_2 = _dovetail_tenon(82.0, BAY_PITCH / 2.0, direction=1.0)
 
     front_s, front_c = _bearing_tower(X_FRONT_TOWER, 0.0, bore_r=5.6, depth_x=6.0)
     tail_s, tail_c = _bearing_tower(X_TAIL_TOWER, 0.0, bore_r=5.6, depth_x=6.0)
     solid = _union_all([base, dt_male_1, dt_male_2, front_s, tail_s])
 
     dt_fem_1 = _dovetail_tenon(22.0, -BAY_PITCH / 2.0, direction=1.0, clearance=0.25)
-    dt_fem_2 = _dovetail_tenon(72.0, -BAY_PITCH / 2.0, direction=1.0, clearance=0.25)
+    dt_fem_2 = _dovetail_tenon(82.0, -BAY_PITCH / 2.0, direction=1.0, clearance=0.25)
     cuts = front_c + tail_c + [dt_fem_1, dt_fem_2]
-    for mx, my in [(15.0, -17.0), (81.0, -17.0), (15.0, 17.0), (81.0, 17.0)]:
+    for mx, my in [(15.0, -17.0), (90.0, -17.0), (15.0, 17.0), (90.0, 17.0)]:
         cuts.append(_cyl(2.2, BASE_H + 1.0).translate([mx, my, -0.5]))
 
     for c in cuts:
@@ -410,26 +377,23 @@ def build_addon_bay_base() -> Manifold:
 
 def build_cam_follower_carriage() -> Manifold:
     """
-    Printable X-Dovetail Linear Slide + Axial Cam Follower Carriage at Y_C2 = -87:
-      - Female 45-degree dovetail channel sliding smoothly along base slide rail
-      - Cantilever follower yoke reaching -X onto top rim (r=18, Z=66) of the rotating cam track
-      - Vertical riser column ending at Gang Bar M4 mount plateau (Z = GANG_BAR_Z = 88)
+    Zero-Collision Dovetail Linear Slide & Positive-Drive 45-deg Conical Follower Carriage:
+      - Origin centered at X = X_WIND (69.0 mm) at mid-stroke (travOffsetX = -3.1..+3.1)
+      - Saddle X_rel = -6.0 .. +10.0 (at -3.1 stroke, X_world = 59.9 > 58.5 barrel drum end!)
+      - Overhead cantilever arm stays Z = 71.0..77.0 (> 2.0 mm above barrel drum R=21 => Z=69.0!)
+      - Conical follower pin at X_rel = -19.9 (X_world = 49.1 == X_CAM_MID) drops from Z=71.5 to Z=66.2
+        cleanly inside the V-groove (Z_floor = 65.8) with positive 0.45 mm wall clearance both sides!
     """
-    # Centered around X = 0 locally (placed at X = X_WIND = 56 in assembly), Y = -87
     block_y = Y_C2
-    # Main dovetail saddle spans Z = 8.4 .. 22.0, Y = -87 ± 16
-    saddle = _box(24.0, 32.0, 14.0, 0.0, block_y, 15.2)
-    # Riser column offset on +Y/+X side (-87 .. -72, wait: stay centered on Y_C2 = -87) -> X = +2..+12 (8..18 from center) so X-arm reaches left!
-    riser = _box(18.0, 20.0, GANG_BAR_Z - 18.0, 4.0, block_y, 18.0 + (GANG_BAR_Z - 18.0) / 2.0)
-    # Horizontal cam-follower finger reaching left to engage top cam track at (X_rel = -12, Y = -87, Z = SPINDLE_Z + 18 = 66)
-    cam_arm = _box(22.0, 10.0, 10.0, -7.0, block_y, SPINDLE_Z + 18.0)
-    cam_pin = _cyl(3.2, 6.0).rotate([0.0, -90.0, 0.0]).translate([-16.0, block_y, SPINDLE_Z + 18.0])
-    # Top M4 Gang-Bar Flange Pad at Z = GANG_BAR_Z - 5 .. GANG_BAR_Z
+    saddle = _box(16.0, 32.0, 14.0, 2.0, block_y, 15.2)                 # X_rel = -6..+10
+    riser = _box(14.0, 20.0, GANG_BAR_Z - 18.0, 3.0, block_y, 18.0 + (GANG_BAR_Z - 18.0) / 2.0)  # X_rel = -4..+10
+    cam_arm = _box(26.0, 10.0, 6.0, -9.5, block_y, 74.0)                  # X_rel = -22.5..+3.5, Z=71..77
+    # Conical 45-deg-cleared follower pin (top r=2.0 at Z=71.2 -> bottom tip r=0.35 at Z=66.2)
+    follower_pin = Manifold.cylinder(5.2, 0.35, 2.0, 32, False).translate([-19.9, block_y, 66.2])
     top_pad = _box(20.0, 26.0, 6.0, 0.0, block_y, GANG_BAR_Z - 3.0)
 
-    solid = _union_all([saddle, riser, cam_arm, cam_pin, top_pad])
+    solid = _union_all([saddle, riser, cam_arm, follower_pin, top_pad])
 
-    # Carve 45-degree female dovetail slot (0.25 mm print clearance) along X!
     cl = 0.25
     slot_pts_uv = [
         (-(BASE_H - 1.5), block_y - (7.5 + cl)),
@@ -437,9 +401,7 @@ def build_cam_follower_carriage() -> Manifold:
         (-(BASE_H + 6.0 + cl), block_y + (11.5 + cl)),
         (-(BASE_H + 6.0 + cl), block_y - (11.5 + cl)),
     ]
-    dt_slot = CrossSection([slot_pts_uv]).extrude(26.0).rotate([0.0, 90.0, 0.0]).translate([-13.0, 0.0, 0.0])
-
-    # 2x M4 top mounting holes matching gang_bar_master
+    dt_slot = CrossSection([slot_pts_uv]).extrude(18.0).rotate([0.0, 90.0, 0.0]).translate([-7.0, 0.0, 0.0])
     m4_a = _cyl(2.15, 10.0).translate([0.0, block_y - 7.0, GANG_BAR_Z - 7.0])
     m4_b = _cyl(2.15, 10.0).translate([0.0, block_y + 7.0, GANG_BAR_Z - 7.0])
 
@@ -447,13 +409,8 @@ def build_cam_follower_carriage() -> Manifold:
 
 
 def build_gang_bar_master() -> Manifold:
-    """
-    Master Overhead Gang Bar linking Cam Follower Carriage (Y = -87) -> Bay #1 (Y = 0),
-    with Nozzle #1 turret centered at Y = 0 and +Y lap joint centered at Y = +20.
-    """
-    # Y = -94 .. +14 main beam, +Y lap at +14..+26 (hole at +20)
-    beam = _box(15.0, 108.0, 8.0, 0.0, -40.0, 4.0)       # Y = -94 .. +14
-    lap_pos = _box(15.0, 12.0, 4.0, 0.0, 20.0, 6.0)       # Y = +14 .. +26, Z = 4..8
+    beam = _box(15.0, 108.0, 8.0, 0.0, -40.0, 4.0)
+    lap_pos = _box(15.0, 12.0, 4.0, 0.0, 20.0, 6.0)
     turret = _cyl(8.2, 10.0).translate([0.0, Y_BAY1, 0.0])
     solid = _union_all([beam, lap_pos, turret])
 
@@ -465,15 +422,9 @@ def build_gang_bar_master() -> Manifold:
 
 
 def build_gang_bar_arm() -> Manifold:
-    """
-    Modular 48 mm (BAY_PITCH) Overhead Gang Bar Segment for Motorless Add-On Bays:
-      - Negative lap Y = -34..-22 (Z=0..4, M4 bolt at Y = -28 == +20 - 48!)
-      - Main beam Y = -22..+14 (Z=0..8) with Nozzle turret centered over Y = 0
-      - Positive lap Y = +14..+26 (Z=4..8, M4 bolt at Y = +20)
-    """
-    beam = _box(15.0, 36.0, 8.0, 0.0, -4.0, 4.0)         # Y = -22 .. +14
-    lap_neg = _box(15.0, 12.0, 4.0, 0.0, -28.0, 2.0)      # Y = -34 .. -22, Z = 0..4
-    lap_pos = _box(15.0, 12.0, 4.0, 0.0, 20.0, 6.0)       # Y = +14 .. +26, Z = 4..8
+    beam = _box(15.0, 36.0, 8.0, 0.0, -4.0, 4.0)
+    lap_neg = _box(15.0, 12.0, 4.0, 0.0, -28.0, 2.0)
+    lap_pos = _box(15.0, 12.0, 4.0, 0.0, 20.0, 6.0)
     turret = _cyl(8.2, 10.0).translate([0.0, 0.0, 0.0])
     solid = _union_all([beam, lap_neg, lap_pos, turret])
 
@@ -484,12 +435,11 @@ def build_gang_bar_arm() -> Manifold:
 
 
 def build_wire_nozzle() -> Manifold:
-    """Vertical Wire Guide Nozzle: length 35.5 mm (clamps at Z=97, tip reaches Z=61.5)."""
     shank = _cyl(3.1, 10.0)
     collar = _cyl(5.2, 3.0).translate([0.0, 0.0, 10.0])
-    cone = Manifold.cylinder(22.5, 5.0, 2.0, CIRC_SEGS, False).translate([0.0, 0.0, 13.0])
+    cone = Manifold.cylinder(20.0, 5.0, 2.0, CIRC_SEGS, False).translate([0.0, 0.0, 13.0])
     solid = _union_all([shank, collar, cone])
-    return solid - _cyl(1.1, 37.0).translate([0.0, 0.0, -0.5])
+    return solid - _cyl(1.1, 34.5).translate([0.0, 0.0, -0.5])
 
 
 def build_encoder_wheel_20slot() -> Manifold:
@@ -513,6 +463,7 @@ def _rounded_trap_cheek(w_in: float, w_out: float, h_rad: float, thick: float) -
 
 
 def build_split_mandrel_pair(bobbin_width: float, core_span_w: float, core_span_h: float) -> tuple[Manifold, Manifold]:
+    """Zero-collision 2-piece split mandrel (key pin 1.8 mm fits pocket 2.4 mm)."""
     flange_t = 2.5
     cheek_w_in = core_span_w + 6.5
     cheek_w_out = core_span_w + 11.5
@@ -523,7 +474,7 @@ def build_split_mandrel_pair(bobbin_width: float, core_span_w: float, core_span_
     core = _rounded_trap_cheek(core_span_w * 0.85, core_span_w, core_span_h, bobbin_width).translate(
         [0.0, 0.0, flange_t]
     )
-    key_pin = _cyl(1.45, 2.5).translate([0.0, core_span_h * 0.32, flange_t + bobbin_width])
+    key_pin = _cyl(1.3, 1.8).translate([0.0, core_span_h * 0.32, flange_t + bobbin_width])
     left_solid = _union_all([left_flange, drive_hub, core, key_pin])
     left_part = left_solid - _cyl(2.6, flange_t + bobbin_width + 6.0).translate([0.0, 0.0, -0.5])
 
@@ -532,13 +483,12 @@ def build_split_mandrel_pair(bobbin_width: float, core_span_w: float, core_span_
     right_part = (
         right_solid
         - _cyl(2.6, 5.0).translate([0.0, 0.0, -0.5])
-        - _cyl(1.6, 2.2).translate([0.0, core_span_h * 0.32, -0.2])
+        - _cyl(1.65, 2.4).translate([0.0, core_span_h * 0.32, -0.2])
     )
     return left_part, right_part
 
 
 def build_spool_holder() -> Manifold:
-    """Compact rear copper supply spool & tensioner stand matching gang-bar feed height (Z=86)."""
     base = _box(36.0, 42.0, 6.0, 0.0, 0.0, 3.0)
     post = _box(11.0, 13.0, 88.0, 0.0, -12.0, 47.0)
     arm_top = _box(11.0, 32.0, 10.0, 0.0, -2.0, 86.0)
@@ -555,11 +505,14 @@ def build_spool_holder() -> Manifold:
 
 
 def build_yellow_tt_proxy() -> Manifold:
+    """1:1 Yellow TT motor with genuine dual-flat 3.55 mm output shaft (zero bore overlap)."""
     gearbox = _box(19.0, 37.0, 22.4, 0.0, -7.0, 0.0)
     motor_cyl = _cyl(10.8, 28.0).rotate([90.0, 0.0, 0.0]).translate([0.0, -25.0, 0.0])
-    shaft_pos = _cyl(2.7, 9.5).rotate([0.0, 90.0, 0.0]).translate([9.0, 0.0, 0.0])
-    shaft_neg = _cyl(2.7, 6.0).rotate([0.0, 90.0, 0.0]).translate([-15.0, 0.0, 0.0])
-    solid = _union_all([gearbox, motor_cyl, shaft_pos, shaft_neg])
+    # Dual-flat output shaft matching 16T flat bore cleanly (dia 5.3 mm, flats 3.55 mm)
+    shaft_cyl = _cyl(2.65, 25.0).rotate([0.0, 90.0, 0.0]).translate([-15.0, 0.0, 0.0])
+    shaft_flat_box = _box(26.0, 3.55, 7.0, -2.0, 0.0, 0.0)
+    shaft_df = shaft_cyl ^ shaft_flat_box
+    solid = _union_all([gearbox, motor_cyl, shaft_df])
     h1 = _cyl(1.6, 22.0).rotate([0.0, 90.0, 0.0]).translate([-11.0, -14.0, 8.75])
     h2 = _cyl(1.6, 22.0).rotate([0.0, 90.0, 0.0]).translate([-11.0, -14.0, -8.75])
     return solid - h1 - h2
@@ -567,14 +520,14 @@ def build_yellow_tt_proxy() -> Manifold:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    print("Generating 1-Motor Geared & Axial-Cam Auto-Traversing Coil Winder STLs...")
+    print("Generating Zero-Collision 1-Motor Geared V-Groove Barrel-Cam Winder STLs...")
 
-    # Spur & Compound Gears + Axial Face-Cams
-    gear_tt_16t = _spur_gear(16, 2.0, 8.0, 2.8, hub_r=6.5, hub_h=11.0, tt_flat_bore=True)
-    gear_spindle_24t = _spur_gear(24, 2.0, 8.0, 2.6, hub_r=7.0, hub_h=11.0)
-    gear_red1_12t = _spur_gear(12, 1.5, 7.0, 2.6, hub_r=5.2, hub_h=9.0)
+    # Main 16T / 24T gears: teeth Z=0..8, hub Z=0..9 (X = 5..14 -> clears X_FRONT_TOWER at 15!)
+    gear_tt_16t = _spur_gear(16, 2.0, 8.0, 2.8, hub_r=6.5, hub_h=9.0, tt_flat_bore=True)
+    gear_spindle_24t = _spur_gear(24, 2.0, 8.0, 2.6, hub_r=7.0, hub_h=9.0)
+    gear_red1_12t = _spur_gear(12, 1.5, 7.0, 2.6, hub_r=5.2, hub_h=7.5)
 
-    # Stage 1 (48T, Z=0..7) + Spacer (7..9) + Stage 2 (16T or 14T, Z=9..16)
+    # Compound L1 Cluster: 48T (Z=0..7 -> X=24..31), spacer (7..9 -> X=31..33), 16T/14T (9..16 -> X=33..40)
     g48 = _spur_gear(48, 1.5, 7.0, 2.6)
     spacer = _cyl(7.5, 9.5) - _cyl(2.6, 10.5).translate([0.0, 0.0, -0.5])
     g16_s2 = _spur_gear(16, 1.5, 7.0, 2.6).translate([0.0, 0.0, 9.0])
@@ -582,13 +535,14 @@ def main() -> None:
     cluster_vtol = _union_all([g48, spacer, g16_s2])
     cluster_quad = _union_all([g48, spacer, g14_s2])
 
-    # Stage-2 Cam Gears (40T VTOL / 42T QUAD) + Integrated Axial Face-Cam (Z = 6.5..15)
+    # Stage-2 Cam Gears + Coaxial 45-deg V-Groove Barrel Cam Drum (Z=6.5..25.5 -> X=39.5..58.5)
+    # Center of V-groove at theta=0 is Z=13.0 (X = 33.0 + 13.0 = 46.0 mm); VTOL S=6.2 -> 46.0..52.2 mm!
     g40 = _spur_gear(40, 1.5, 7.0, 2.6, hub_r=12.0, hub_h=7.0)
-    cam_vtol = _axial_face_cam_ring(14.0, 21.5, z_base=6.0, min_h=3.0, stroke_mm=6.2, segs=72)
+    cam_vtol = _barrel_vgroove_cam(8.0, 21.0, 17.8, z_start=6.5, z_end=25.5, z_g_start=13.0, stroke_mm=6.2, segs=72)
     cam_gear_vtol = g40 + cam_vtol
 
     g42 = _spur_gear(42, 1.5, 7.0, 2.6, hub_r=12.0, hub_h=7.0)
-    cam_quad = _axial_face_cam_ring(14.0, 21.5, z_base=6.0, min_h=3.0, stroke_mm=4.0, segs=72)
+    cam_quad = _barrel_vgroove_cam(8.0, 21.0, 17.8, z_start=6.5, z_end=23.5, z_g_start=13.0, stroke_mm=4.0, segs=72)
     cam_gear_quad = g42 + cam_quad
 
     vtol_l, vtol_r = build_split_mandrel_pair(bobbin_width=6.2, core_span_w=10.5, core_span_h=12.5)
@@ -602,9 +556,9 @@ def main() -> None:
         "winder_gear_red1_12t.stl": (gear_red1_12t, "12T m=1.5 Stage-1 Pinion (4:1)"),
         "winder_gear_cluster_48t_16t.stl": (cluster_vtol, "Compound 48T+16T Layshaft Cluster (10:1 VTOL)"),
         "winder_gear_cluster_48t_14t.stl": (cluster_quad, "Compound 48T+14T Layshaft Cluster (12:1 QUAD)"),
-        "winder_cam_gear_vtol_40t.stl": (cam_gear_vtol, "40T Gear + 6.2mm Axial Face Cam (VTOL)"),
-        "winder_cam_gear_quad_42t.stl": (cam_gear_quad, "42T Gear + 4.0mm Axial Face Cam (QUAD)"),
-        "winder_cam_follower_carriage.stl": (build_cam_follower_carriage(), "Dovetail X-Slide & Cam Follower Carriage"),
+        "winder_cam_gear_vtol_40t.stl": (cam_gear_vtol, "40T Gear + 6.2mm V-Groove Barrel Cam (VTOL)"),
+        "winder_cam_gear_quad_42t.stl": (cam_gear_quad, "42T Gear + 4.0mm V-Groove Barrel Cam (QUAD)"),
+        "winder_cam_follower_carriage.stl": (build_cam_follower_carriage(), "Dovetail X-Slide & Conical Cam Follower"),
         "winder_gang_bar_master.stl": (build_gang_bar_master(), "Master Overhead Gang Bar Bridge"),
         "winder_gang_bar_arm.stl": (build_gang_bar_arm(), "Modular 48mm Overhead Gang Bar Arm"),
         "winder_wire_nozzle.stl": (build_wire_nozzle(), "Vertical Wire Guide Nozzle"),
@@ -626,7 +580,7 @@ def main() -> None:
         )
 
     manifest = {
-        "architecture": "single_motor_geared_axial_cam_y_bays",
+        "architecture": "single_motor_geared_vgroove_barrel_cam_y_bays",
         "coordinates": {
             "bay_pitch_mm": BAY_PITCH,
             "base_h": BASE_H,
@@ -639,12 +593,22 @@ def main() -> None:
             "x_front_tower": X_FRONT_TOWER,
             "x_red1": X_RED1,
             "x_red2": X_RED2,
+            "x_cam_mid": X_CAM_MID,
             "x_wind": X_WIND,
             "x_tail_tower": X_TAIL_TOWER,
             "x_encoder": X_ENCODER,
             "gang_bar_z": GANG_BAR_Z,
             "nozzle_top_z": NOZZLE_TOP_Z,
             "nozzle_tip_z": NOZZLE_TIP_Z,
+            "barrel_cam": {
+                "r_in": 8.0,
+                "r_out": 21.0,
+                "r_groove": 17.8,
+                "vtol_stroke_mm": 6.2,
+                "quad_stroke_mm": 4.0,
+                "follower_pin_rel_x": -19.9,
+                "follower_pin_z_bot": 66.2,
+            },
             "gear_ratios": {
                 "motor_to_bay1": 1.5,
                 "bay1_to_l1": 4.0,
